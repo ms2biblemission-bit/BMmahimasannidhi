@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BMMS Admin App</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial;background:#FFF8E1;padding:10px}
@@ -101,7 +102,6 @@ let ALL=[
 let members=JSON.parse(localStorage.getItem('bmms_members')||'[{"name":"admin","pass":"1985","role":"Super Admin","perms":["all"]}]');
 let current=null;
 function isSuper(){ return current && current.perms.includes('all'); }
-// ✅ పోసిషన్ నొక్కితే ఆటోమేటిక్ గా టిక్ పడుతుంది
 function autoPerms(){
   let r=document.getElementById('mRole').value;
   let map={
