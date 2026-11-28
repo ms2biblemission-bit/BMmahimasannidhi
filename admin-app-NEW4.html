@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin App - NEW4 - Import Old Data</title><style>
+body{font-family:system-ui;margin:0;background:#FFF8E1;padding-bottom:80px}.top{background:#7A0C1D;color:#fff;text-align:center;padding:14px}.box{max-width:650px;margin:auto;padding:12px}.card{background:#fff;border:2px solid #FFE082;border-radius:14px;padding:14px;margin:10px 0}input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}button{border:0;border-radius:10px;padding:12px;font-weight:bold;cursor:pointer}.btn{background:#7A0C1D;color:#fff;width:100%}.btn2{background:#FF7043;color:#fff;width:100%}.small{font-size:13px;color:#666;text-align:center}.item{background:#FFFDE7;border:1px solid #FFE082;border-radius:10px;padding:12px;margin:8px 0}.folder{background:#fff;border:2px solid #7A0C1D;border-radius:14px;padding:16px;margin:10px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.folder b{font-size:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.tabs button{background:#eee;color:#333;padding:9px;width:auto}.tabs button.on{background:#7A0C1D;color:#fff}.hide{display:none}.badge{background:#FF7043;color:#fff;padding:3px 8px;border-radius:20px;font-size:12px}.linkBtn{display:inline-block;background:#2196F3;color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:13px}.tok{background:#FFF3E0;border:2px dashed #FF7043}.back{background:#eee;color:#333;width:100%;margin-bottom:8px}.import{background:#E8F5E9;border:2px solid #2E7D32}
+</style></head><body>
+<div class="top"><h1 style="margin:0">👑 Admin App</h1><p style="margin:4px">BM మహిమ సన్నిధి ❤️ <span style="background:#2E7D32;padding:3px 8px;border-radius:20px;font-size:11px">NEW4 - పాత డేటా తో</span></p></div>
+<div class="box">
+<div id="loginBox" class="card"><h2 style="text-align:center;margin:0">🔐 Login</h2><input id="lName" placeholder="పేరు - admin"><input id="lPass" type="password" placeholder="పాస్ వర్డ్ - 1985"><button class="btn" onclick="login()">✅ లోపలికి వెళ్ళు</button></div>
+<div id="mainBox" class="hide">
+<div class="card" style="text-align:center"><b id="wel"></b> <span id="roleB" class="badge"></span><br><br><button onclick="logout()" style="background:#eee">🚪 Logout</button></div>
+<div class="card tok"><h3 style="text-align:center;margin:0">🔑 GitHub కనెక్షన్</h3><input id="ghToken" type="password" placeholder="GitHub Token - ghp_..."><button class="btn" onclick="saveToken()">💾 Token Save - పాటలు తెచ్చుకో</button><p id="tokStatus" class="small"></p></div>
+
+<div class="card import"><h3 style="text-align:center;margin:0">📥 పాత డేటా - ఫోన్ నుండి తెచ్చుకో</h3><p class="small">ఇది ఒక్కసారి నొక్కితే చాలు! ఫోన్ లో ఉన్న పాత వాక్యాలు + ఇమేజ్ లు + బొమ్మలు + కథలు అన్నీ GitHub లోకి వచ్చేస్తాయి!</p><button class="btn" style="background:#2E7D32" onclick="importOldData()">📥 పాత డేటా తెచ్చుకో - ఇప్పుడే!</button><p id="importStatus" class="small" style="color:#2E7D32;font-weight:bold"></p></div>
+
+<div class="card"><h3 style="text-align:center;margin:0">📊 నా పనులు</h3><div class="tabs" id="tabs"></div><p class="small" id="countInfo"></p></div>
+<div id="folderView"></div>
+<div id="insideView" class="hide"><button class="back" onclick="goBack()">⬅️ వెనక్కి - ఫోల్డర్లకి</button><div class="card" id="editCard"><h3 id="secT" style="text-align:center;margin:0"></h3><p id="editInfo" class="small" style="color:#2E7D32;font-weight:bold"></p><input id="fT" placeholder="📌 Title"><textarea id="fM" rows="6" placeholder="📝 వివరాలు"></textarea><input id="fL" placeholder="🔗 Link - YouTube / PDF / ఫోటో Link"><button class="btn2" id="saveBtn" onclick="addItem()">💾 ఈ ఫోల్డర్ లో సేవ్ చెయ్యి</button><button id="cancelBtn" onclick="cancelEdit()" style="background:#999;color:#fff;width:100%;margin-top:8px;display:none">❌ Cancel</button><input id="searchBox" oninput="showInside()" placeholder="🔍 ఈ ఫోల్డర్ లో వెతుకు..."><div id="list"></div></div></div>
+<div class="card"><h3 style="text-align:center;margin:0">📁 కొత్త ఫోల్డర్</h3><input id="newFolderName" placeholder="📁 కొత్త ఫోల్డర్ పేరు"><button class="btn" onclick="addFolder()">📁 ఫోల్డర్ యాడ్ చెయ్యి</button></div>
+<div class="card hide" id="usersCard"><h3 style="text-align:center;margin:0">👥 Admins యాడ్ చెయ్యి</h3><input id="uN" placeholder="👤 కొత్త పేరు"><input id="uP" placeholder="🔑 పాస్ వర్డ్"><select id="uR"></select><button class="btn" onclick="addUser()">➕ యాడ్ చెయ్యి</button><div id="uList"></div></div>
+</div></div>
+<script>
+let OWNER="ms2biblemission-bit",REPO="BMmahimasannidhi",BRANCH="main";
+let ROLES={"Super Admin":["songs","vakya","books","stories","drawings","gallery","prayer","members"],"Director":["songs","vakya","books","stories","prayer"],"HR":["members","prayer"],"Music Director":["songs"],"Song Admin":["songs"],"Vakya Admin":["vakya"],"Books Admin":["books"],"Kids Director":["stories","drawings"],"Stories Admin":["stories"],"Drawings Admin":["drawings"],"Media Admin":["gallery"],"Prayer Admin":["prayer"]};
+let NAMES={songs:"🎵 పాటలు",vakya:"📖 వాక్యం",books:"📚 బుక్స్",stories:"📖 కథలు",drawings:"🎨 బొమ్మలు",gallery:"📸 గ్యాలరీ",prayer:"🙏 ప్రార్థన",members:"👥 మెంబర్స్"};
+let FILEMAP={songs:"songs.json",books:"books.json",vakya:"vakya.json",stories:"stories.json",drawings:"drawings.json",gallery:"gallery.json",prayer:"prayer.json",members:"members.json"};
+let users=JSON.parse(localStorage.getItem("aa_users")||"[]");if(!users.length){users=[{n:"admin",p:"1985",r:"Super Admin"}];localStorage.setItem("aa_users",JSON.stringify(users));}
+let data=JSON.parse(localStorage.getItem("aa_data")||"{}");
+let folders=JSON.parse(localStorage.getItem("aa_folders")||"{}");
+let curUser=null,curSec="songs",curFolder=null,editIdx=-1;
+function saveUsers(){localStorage.setItem("aa_users",JSON.stringify(users));}
+function saveData(){localStorage.setItem("aa_data",JSON.stringify(data));localStorage.setItem("aa_folders",JSON.stringify(folders));}
+function getToken(){return localStorage.getItem("aa_gh_token")||"";}
+function saveToken(){let t=document.getElementById("ghToken").value.trim();if(!t){alert("Token పెట్టండి");return;}localStorage.setItem("aa_gh_token",t);document.getElementById("tokStatus").innerText="✅ Token Save అయ్యింది!";loadFromGitHub();}
+function login(){let n=document.getElementById("lName").value.trim();let p=document.getElementById("lPass").value.trim();let u=users.find(x=>x.n==n&&x.p==p);if(!u){alert("❌ తప్పు!");return;}curUser=u;document.getElementById("loginBox").classList.add("hide");document.getElementById("mainBox").classList.remove("hide");document.getElementById("wel").innerText="🙏 నమస్కారం "+u.n;document.getElementById("roleB").innerText=u.r;buildTabs();if(u.r=="Super Admin"){document.getElementById("usersCard").classList.remove("hide");buildUserForm();}if(getToken()){document.getElementById("ghToken").value=getToken();document.getElementById("tokStatus").innerText="✅ Token ఉంది";loadFromGitHub();}else{document.getElementById("tokStatus").innerText="⚠️ Token పెడితేనే పాటలు వస్తాయి";showFolders();}}
+function logout(){location.reload();}
+function buildTabs(){let secs=ROLES[curUser.r];curSec=secs[0];curFolder=null;let t=document.getElementById("tabs");t.innerHTML=secs.map(s=>`<button onclick="setSec('${s}',this)" class="${s==curSec?"on":""}">${NAMES[s]}</button>`).join("");}
+function setSec(s,b){curSec=s;curFolder=null;cancelEdit();document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");showFolders();}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function norm(x){if(typeof x==="string")return{t:x,m:"",l:"",f:"General"};return{t:x.t||x.title||x.name||"",m:x.m||x.lyrics||x.details||x.text||x.content||"",l:x.l||x.link||x.url||x.image||x.img||"",f:x.f||x.folder||x.category||"General",pages:x.pages||null};}
+// ===== పాత డేటా తెచ్చుకోవడం - ఇదే ముఖ్యం =====
+async function importOldData(){
+  document.getElementById("importStatus").innerText="⏳ ఫోన్ లో వెతుకుతున్నాను...";
+  let found={}; let totalFound=0;
+  // 1. ఫోన్ లో ఉన్న అన్ని keys చూడటం
+  for(let i=0;i<localStorage.length;i++){
+    let key=localStorage.key(i);
+    try{
+      let val=localStorage.getItem(key);
+      if(!val||val.length<10) continue;
+      let obj=JSON.parse(val);
+      // obj లో songs/vakya/gallery లాంటివి ఉంటే
+      let checkObj = obj.data||obj.items||obj;
+      if(typeof checkObj==="object"){
+        for(let sec of Object.keys(FILEMAP)){
+          let arr = checkObj[sec] || (Array.isArray(checkObj)&&sec=="songs"?checkObj:null);
+          if(Array.isArray(arr)&&arr.length){
+            if(!found[sec]) found[sec]=[];
+            arr.forEach(it=>{ found[sec].push(norm(it)); });
+          }
+        }
+        // ఒకవేళ obj నే array అయితే - ఏ విభాగమో key పేరు బట్టి
+        if(Array.isArray(obj) && (key.toLowerCase().includes("vakya")||key.toLowerCase().includes("gallery")||key.toLowerCase().includes("draw")||key.toLowerCase().includes("song")||key.toLowerCase().includes("book"))){
+          for(let sec of Object.keys(FILEMAP)){ if(key.toLowerCase().includes(sec)){ if(!found[sec])found[sec]=[]; obj.forEach(it=>found[sec].push(norm(it))); } }
+        }
+      }
+    }catch(e){}
+  }
+  // 2. aa_data లో ఉన్నది కూడా (ఇదే ముఖ్యం)
+  try{
+    let d=JSON.parse(localStorage.getItem("aa_data")||"{}");
+    for(let sec of Object.keys(FILEMAP)){ if(Array.isArray(d[sec])&&d[sec].length){ if(!found[sec])found[sec]=[]; d[sec].forEach(it=>{ if(!found[sec].some(x=>x.t==(norm(it).t))) found[sec].push(norm(it)); }); } }
+  }catch(e){}
+  let msg="";
+  for(let sec of Object.keys(found)){
+    let oldCount=(data[sec]||[]).length;
+    // GitHub దానితో కలపడం - ఒకే Title ఉంటే రెండు సార్లు రాకుండా
+    if(!data[sec]) data[sec]=[];
+    found[sec].forEach(it=>{ if(!data[sec].some(x=>x.t==it.t)) data[sec].push(it); });
+    totalFound+=found[sec].length;
+    msg+=NAMES[sec]+": "+found[sec].length+" దొరికాయి (ముందు "+oldCount+" -> ఇప్పుడు "+data[sec].length+")\n";
+  }
+  if(totalFound==0){
+    document.getElementById("importStatus").innerText="❌ ఫోన్ లో పాత డేటా దొరకలేదు! పాత Chrome Admin ఏ Browser లో ఓపెన్ చేసారో అదే Browser లో NEW4 ఓపెన్ చేయండి. Chrome లో అయితే Chrome లోనే!";
+    alert("❌ పాత డేటా దొరకలేదు!\n\nకారణం: పాత Admin ని వేరే Browser / వేరే Tab లో చూసి ఉండొచ్చు.\n\nపాత Admin ఓపెన్ చేసిన అదే Chrome లోనే NEW4 ఓపెన్ చేయండి!");
+    return;
+  }
+  saveData(); showFolders();
+  document.getElementById("importStatus").innerText="✅ వచ్చేసింది! మొత్తం "+totalFound+" దొరికాయి!\n"+msg;
+  alert("✅ వచ్చేసింది అండి!\n\n"+msg+"\n\nఇప్పుడు GitHub లో Save చేస్తున్నాను - Token ఉంటే చాలు!");
+  // GitHub లో కూడా Save చేయడం
+  for(let sec of Object.keys(found)){ await saveToGitHub(sec); }
+  document.getElementById("importStatus").innerText+="\n✅ GitHub లో కూడా Save అయ్యింది!";
+}
+function getFolders(){let arr=data[curSec]||[];let map={};if(curSec=="books"){arr.forEach((b,bi)=>{let fn=b.t||("బుక్ "+(bi+1));map[fn]={count:(b.pages||[]).length||1};});}else{arr.forEach(x=>{let fn=x.f||"General";if(!map[fn])map[fn]={count:0};map[fn].count++;});}if(folders[curSec]){folders[curSec].forEach(fn=>{if(!map[fn])map[fn]={count:0};});}return map;}
+function showFolders(){document.getElementById("folderView").classList.remove("hide");document.getElementById("insideView").classList.add("hide");let map=getFolders();let keys=Object.keys(map);document.getElementById("countInfo").innerText=NAMES[curSec]+" - ఫోల్డర్లు: "+keys.length+" - మొత్తం: "+(data[curSec]||[]).length;document.getElementById("folderView").innerHTML="<h3 style='text-align:center'>📁 ఫోల్డర్లు - నొక్కి ఓపెన్ చేయండి</h3>"+(keys.length?keys.map(fn=>`<div class="folder" onclick="openFolder('${esc(fn).replace(/'/g,"\\'")}')"><b>📁 ${esc(fn)}</b><span class="badge">${map[fn].count} ➡️</span></div>`).join(""):"<p class='small'>ఇంకా లేదు - పైన 📥 పాత డేటా నొక్కండి!</p>");}
+function openFolder(fn){curFolder=fn;cancelEdit();document.getElementById("folderView").classList.add("hide");document.getElementById("insideView").classList.remove("hide");document.getElementById("secT").innerText="📁 "+fn+" - "+NAMES[curSec];showInside();}
+function goBack(){curFolder=null;cancelEdit();showFolders();}
+function addFolder(){let fn=document.getElementById("newFolderName").value.trim();if(!fn){alert("పేరు పెట్టండి");return;}if(!folders[curSec])folders[curSec]=[];if(folders[curSec].includes(fn)){alert("ఉంది!");return;}folders[curSec].push(fn);saveData();document.getElementById("newFolderName").value="";showFolders();}
+async function loadFromGitHub(){for(let sec of Object.keys(FILEMAP)){try{let r=await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${FILEMAP[sec]}?t=`+Date.now());if(!r.ok)continue;let j=await r.json();let arr=Array.isArray(j)?j:(j.items||j.data||[]);if(arr.length){ // GitHub + ఫోన్ డేటా కలపడం
+  if(!data[sec])data[sec]=[]; arr.map(norm).forEach(it=>{ if(!data[sec].some(x=>x.t==it.t)) data[sec].push(it); });}}catch(e){}}saveData();showFolders();document.getElementById("tokStatus").innerText="✅ వచ్చాయి - పాటలు: "+(data.songs||[]).length+" - బుక్స్: "+(data.books||[]).length+" - వాక్యం: "+(data.vakya||[]).length+" - గ్యాలరీ: "+(data.gallery||[]).length;}
+async function saveToGitHub(sec){let token=getToken();if(!token){saveData();return true;}try{let file=FILEMAP[sec];let url=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}?ref=${BRANCH}`;let gr=await fetch(url,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});let sha="";if(gr.ok){sha=(await gr.json()).sha;}let content=btoa(unescape(encodeURIComponent(JSON.stringify(data[sec],null,2))));let pr=await fetch(url,{method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify({message:"Update "+sec+" from NEW4",content:content,sha:sha||undefined,branch:BRANCH})});return pr.ok;}catch(e){return false;}}
+function getInsideItems(){let arr=data[curSec]||[];if(curSec=="books"){let b=arr.find(x=>x.t==curFolder);if(!b)return[];if(b.pages&&b.pages.length)return b.pages.map((p,pi)=>({t:p.t||"",m:p.m||p.text||"",l:p.l||p.link||"",pi:pi}));return[{t:b.t||"",m:b.m||"",l:b.l||"",pi:-1}];}return arr.map((x,i)=>({...x,origIdx:i})).filter(x=>(x.f||"General")==curFolder);}
+function showInside(){let items=getInsideItems();let q=(document.getElementById("searchBox").value||"").toLowerCase();let filt=items.filter(o=>(o.t+" "+o.m).toLowerCase().includes(q));document.getElementById("list").innerHTML=filt.map(o=>{let ri=curSec=="books"?o.pi:o.origIdx;return `<div class="item"><b>${esc(o.t)}</b><p style="white-space:pre-line">${esc((o.m||"").slice(0,300))}</p>${o.l?`<a class="linkBtn" href="${esc(o.l)}" target="_blank">🔗 Link / ఫోటో చూడండి</a><br><img src="${esc(o.l)}" style="width:100%;border-radius:10px;margin-top:8px" onerror="this.style.display='none'">`:""}<div style="display:flex;gap:6px;margin-top:8px"><button onclick="editItem(${ri})" style="background:#2196F3;color:#fff;flex:1">✏️ Edit</button><button onclick="delItem(${ri})" style="background:red;color:#fff;flex:1">🗑️ Delete</button></div></div>`}).join("")||"<p class='small'>ఈ ఫోల్డర్ లో ఏమీ లేవు</p>";}
+function editItem(ri){let items=getInsideItems();let o=items.find(x=>curSec=="books"?x.pi==ri:x.origIdx==ri);if(!o)return;editIdx=ri;document.getElementById("fT").value=o.t||"";document.getElementById("fM").value=o.m||"";document.getElementById("fL").value=o.l||"";document.getElementById("editInfo").innerText="✏️ ఎడిట్: "+o.t;document.getElementById("saveBtn").innerText="💾 Update చెయ్యి";document.getElementById("saveBtn").style.background="#2E7D32";document.getElementById("cancelBtn").style.display="block";window.scrollTo(0,0);}
+function cancelEdit(){editIdx=-1;document.getElementById("fT").value="";document.getElementById("fM").value="";document.getElementById("fL").value="";document.getElementById("editInfo").innerText="";document.getElementById("saveBtn").innerText="💾 ఈ ఫోల్డర్ లో సేవ్ చెయ్యి";document.getElementById("saveBtn").style.background="#FF7043";document.getElementById("cancelBtn").style.display="none";}
+async function addItem(){let t=document.getElementById("fT").value.trim();let m=document.getElementById("fM").value.trim();let l=document.getElementById("fL").value.trim();if(!t){alert("Title పెట్టండి");return;}if(!curFolder){alert("ఫోల్డర్ ఓపెన్ చేయండి");return;}document.getElementById("saveBtn").innerText="⏳ Save...";if(curSec=="books"){if(!data.books)data.books=[];let b=data.books.find(x=>x.t==curFolder);if(!b){b={t:curFolder,m:"",l:"",pages:[]};data.books.push(b);}if(!b.pages)b.pages=[];if(editIdx>=0){let p=b.pages[editIdx];if(p){p.t=t;p.m=m;p.l=l;}}else{b.pages.unshift({t:t,m:m,l:l});}}else{if(!data[curSec])data[curSec]=[];if(editIdx>=0){let it=data[curSec][editIdx];if(it){it.t=t;it.m=m;it.l=l;it.f=curFolder;}}else{data[curSec].unshift({t:t,m:m,l:l,f:curFolder});}}let ok=await saveToGitHub(curSec);saveData();cancelEdit();showInside();if(ok)alert("✅ Save అయ్యింది! - "+t);}
+async function delItem(ri){if(!confirm("Delete చేయాలా?"))return;if(curSec=="books"){let b=(data.books||[]).find(x=>x.t==curFolder);if(b&&b.pages&&ri>=0)b.pages.splice(ri,1);}else{data[curSec].splice(ri,1);}await saveToGitHub(curSec);saveData();showInside();}
+function buildUserForm(){let s=document.getElementById("uR");s.innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");showUsers();}
+function addUser(){let n=document.getElementById("uN").value.trim();let p=document.getElementById("uP").value.trim();let r=document.getElementById("uR").value;if(!n||!p){alert("పేరు + పాస్ వర్డ్");return;}if(users.find(x=>x.n==n)){alert("ఉంది!");return;}users.push({n:n,p:p,r:r});saveUsers();document.getElementById("uN").value="";document.getElementById("uP").value="";showUsers();alert("✅ "+n+" - "+r);}
+function showUsers(){document.getElementById("uList").innerHTML=users.map((u,i)=>`<div class="item"><b>👤 ${esc(u.n)}</b> - ${esc(u.r)} - 🔑 ${esc(u.p)}<br><button onclick="editUser(${i})" style="background:#2196F3;color:#fff;margin-top:6px">✏️ Edit</button> ${u.n!="admin"?`<button onclick="delUser(${i})" style="background:red;color:#fff;margin-left:6px">🗑️ Delete</button>`:""}</div>`).join("");}
+function editUser(i){let np=prompt("కొత్త పాస్ వర్డ్ - "+users[i].n,users[i].p);if(!np)return;users[i].p=np;saveUsers();showUsers();}
+function delUser(i){if(!confirm("తీసేయాలా? "+users[i].n))return;users.splice(i,1);saveUsers();showUsers();}
+</script></body></html>
