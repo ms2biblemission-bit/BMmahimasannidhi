@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BMMS Admin App</title>
 <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a237e">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial;background:#FFF8E1;padding:10px}
@@ -212,6 +213,11 @@ function renderAll(){
   }).join('');
 }
 renderAll();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
