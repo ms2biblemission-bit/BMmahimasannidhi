@@ -2,9 +2,11 @@
   "id": "/BMmahimasannidhi/admin/",
   "name": "BMMS Admin",
   "short_name": "BMMS Admin",
-  "start_url": "/BMmahimasannidhi/admin/",
+  "start_url": "/BMmahimasannidhi/admin/index.html",
   "scope": "/BMmahimasannidhi/admin/",
   "display": "standalone",
+  "display_override": ["standalone"],
+  "orientation": "portrait",
   "background_color": "#FFF8E1",
   "theme_color": "#8B0000",
   "icons": [
