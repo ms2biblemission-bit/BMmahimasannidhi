@@ -1,7 +1,9 @@
 {
   "name": "BMMS Admin",
   "short_name": "BMMS Admin",
+  "id": "/BMmahimasannidhi/admin/",
   "start_url": "/BMmahimasannidhi/admin/",
+  "scope": "/BMmahimasannidhi/admin/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#1a237e",
