@@ -20,31 +20,8 @@
 <button type="button" onclick="setTab('videos',this)">🎥 వీడియోస్</button>
 <button type="button" onclick="setTab('prayer',this)" style="background:#075E54;color:#fff">🙏 ప్రార్థన</button>
 <button type="button" onclick="setTab('kids',this)" style="background:#FF7043;color:#fff">🎨 పిల్లలు</button>
-<button type="button" onclick="setTab('admins',this)" style="background:#000;color:#fff">👥 Admins</button>
 </div>
 <p style="font-size:13px">చాట్ 👉 <b>admin-chat.html</b> | ప్రార్థన చాట్ 👉 <b><a href="prayer-chat.html?admin=1">prayer-chat.html?admin=1</a></b></p>
-
-<div id="adminsBox" style="display:none">
-<h3>👥 Admins - మీ చేతిలోనే! మధ్యలో ఎవరూ లేరు!</h3>
-<p style="font-size:13px;color:#666">మీరే పెట్టుకోండి, మీరే తీసేయండి. 1 నిమిషం పని.</p>
-<label>👤 పేరు</label><input id="newAdminName" placeholder="ఉదా: Ravi">
-<label>🔑 పాస్</label><input id="newAdminPass" placeholder="ఉదా: 1234">
-<p><b>✅ ఏ పని ఇవ్వాలి? టిక్ పెట్టండి:</b></p>
-<div style="background:#fff;padding:10px;border-radius:10px">
-<label><input type="checkbox" id="perm_posts" checked style="width:auto"> 📝 వాక్యం</label><br>
-<label><input type="checkbox" id="perm_songs" style="width:auto"> 🎵 పాటలు</label><br>
-<label><input type="checkbox" id="perm_books" style="width:auto"> 📖 బుక్స్</label><br>
-<label><input type="checkbox" id="perm_voice" style="width:auto"> 🎙️ వాయిస్</label><br>
-<label><input type="checkbox" id="perm_gallery" style="width:auto"> 🖼️ గ్యాలరీ</label><br>
-<label><input type="checkbox" id="perm_videos" style="width:auto"> 🎥 వీడియోస్</label><br>
-<label><input type="checkbox" id="perm_prayer" style="width:auto"> 🙏 ప్రార్థన</label><br>
-<label><input type="checkbox" id="perm_kids" style="width:auto"> 🎨 పిల్లలు</label><br>
-</div>
-<button type="button" onclick="addNewAdmin()" style="background:#2E7D32;margin-top:10px">✅ ఈ Admin ని సేవ్ చేయి</button>
-<h3>📋 ఉన్న Admins</h3>
-<div id="adminsList"></div>
-<p style="font-size:12px;color:#999">గమనిక: ఈ Admins మీ ఫోన్ లో సేవ్ అవుతారు. వాళ్ళకి మీరు పెట్టిన పని మాత్రమే ఓపెన్ అవుతుంది.</p>
-</div>
 
 <div id="prayerBox" style="display:none">
 <div class="prayerCard">
@@ -58,9 +35,20 @@
 <button type="button" onclick="stopSpeaker()" style="background:#222;margin-top:8px">⏹️ ప్రార్థన ఆపు - మైక్ లాక్</button>
 <button type="button" onclick="location.href='prayer-chat.html?admin=1'" style="background:#25D366;margin-top:8px">💬 ప్రేయర్ చాట్ లోకి వెళ్ళండి 👉</button>
 </div>
-<div class="prayerCard"><h3 style="margin:0 0 8px;color:#075E54">🎤 ఇప్పుడు ప్రార్థన చేస్తున్నది: <span id="speakerName">-</span></h3><p style="font-size:13px;color:#666;margin:0">వీళ్ళు మాత్రమే మాట్లాడగలరు - మిగతా వాళ్ళ మైక్ లాక్!</p></div>
-<div class="prayerCard"><h3 style="margin:0 0 8px;color:#075E54">✋ హ్యాండ్ రైస్ చేసిన వారు - మీరు ఓకే చేయండి:</h3><div id="handList"><p style="color:#666">ఇంకా ఎవరూ హ్యాండ్ రైస్ చేయలేదు</p></div><button type="button" onclick="refreshPrayerAdmin()" style="background:#075E54;margin-top:8px">🔄 రిఫ్రెష్ - హ్యాండ్ రైస్ చూడండి</button></div>
-<div class="prayerCard"><h3 style="margin:0 0 8px;color:#C62828">🚫 బ్లాక్ చేసిన వారు</h3><div id="prayerBlockedList">ఎవరూ బ్లాక్ కాలేదు</div><button type="button" onclick="clearPrayerBlocked()" style="background:#999;margin-top:8px">✅ అందరినీ అన్‌బ్లాక్ చేయండి</button></div>
+<div class="prayerCard">
+<h3 style="margin:0 0 8px;color:#075E54">🎤 ఇప్పుడు ప్రార్థన చేస్తున్నది: <span id="speakerName">-</span></h3>
+<p style="font-size:13px;color:#666;margin:0">వీళ్ళు మాత్రమే మాట్లాడగలరు - మిగతా వాళ్ళ మైక్ లాక్!</p>
+</div>
+<div class="prayerCard">
+<h3 style="margin:0 0 8px;color:#075E54">✋ హ్యాండ్ రైస్ చేసిన వారు - మీరు ఓకే చేయండి:</h3>
+<div id="handList"><p style="color:#666">ఇంకా ఎవరూ హ్యాండ్ రైస్ చేయలేదు</p></div>
+<button type="button" onclick="refreshPrayerAdmin()" style="background:#075E54;margin-top:8px">🔄 రిఫ్రెష్ - హ్యాండ్ రైస్ చూడండి</button>
+</div>
+<div class="prayerCard">
+<h3 style="margin:0 0 8px;color:#C62828">🚫 బ్లాక్ చేసిన వారు</h3>
+<div id="prayerBlockedList">ఎవరూ బ్లాక్ కాలేదు</div>
+<button type="button" onclick="clearPrayerBlocked()" style="background:#999;margin-top:8px">✅ అందరినీ అన్‌బ్లాక్ చేయండి</button>
+</div>
 </div>
 
 <div id="kidsBox" style="display:none">
@@ -76,8 +64,10 @@
 <label>😊 బొమ్మ - Emoji</label><input id="newStoryEmoji" placeholder="ఉదా: 🦁" value="📖">
 <button type="button" onclick="saveNewStory()" style="background:#2E7D32">💾 ఈ కథ సేవ్ చేయి</button>
 <div id="myStoriesList" style="margin-top:10px"></div>
-<h3>📖 సండే స్కూల్ - 12 పేజీలు - ఉదాహరణ మాత్రమే</h3><div id="kidsSundayList"></div>
-<h3>🧠 వాక్యం నేర్చుకో - 30 వాక్యాలు</h3><div id="kidsVerseList"></div>
+<h3>📖 సండే స్కూల్ - 12 పేజీలు - ఉదాహరణ మాత్రమే</h3>
+<div id="kidsSundayList"></div>
+<h3>🧠 వాక్యం నేర్చుకో - 30 వాక్యాలు</h3>
+<div id="kidsVerseList"></div>
 </div>
 
 <div id="normalBox">
@@ -88,7 +78,12 @@
 <label>Message / వివరం</label><textarea id="msg" rows="3"></textarea>
 <label>Link - YouTube / Voice / PDF / Drive Video</label><input id="link" placeholder="https://..." oninput="previewLink()"><div id="linkPreview"></div>
 <label>Photo</label><input id="photo" type="file" accept="image/*"><img id="preview" style="display:none"><p id="photoMsg" style="font-size:13px;color:green"></p>
-<div class="sched"><b>📅 షెడ్యూల్ - ఎప్పుడు రావాలి?</b><p style="font-size:13px;color:#666;margin:4px 0">ఖాళీగా వదిలితే - వెంటనే కనబడుతుంది.</p><label>📅 తేదీ</label><input id="schedDate" type="date"><label>⏰ సమయం</label><input id="schedTime" type="time" value="10:00"></div>
+<div class="sched">
+<b>📅 షెడ్యూల్ - ఎప్పుడు రావాలి?</b>
+<p style="font-size:13px;color:#666;margin:4px 0">ఖాళీగా వదిలితే - వెంటనే కనబడుతుంది.</p>
+<label>📅 తేదీ</label><input id="schedDate" type="date">
+<label>⏰ సమయం</label><input id="schedTime" type="time" value="10:00">
+</div>
 <button type="button" onclick="savePost()" id="saveBtn">✅ సేవ్ చేయండి</button>
 <button type="button" onclick="newItem()" style="background:#4CAF50;margin-top:8px">➕ కొత్తది పెట్టండి</button>
 <h3>📂 ఈ ఫోల్డర్ లో ఉన్నవి - <span id="count"></span></h3><div id="list"></div>
@@ -101,20 +96,29 @@
 <div style="background:#fff;padding:10px;border-radius:10px;border:1px solid #ddd;margin-top:10px">
 <label>🎵 పాట పేరు</label><input id="songTitle" placeholder="పాట పేరు">
 <label>🎵 పాట - పూర్తి పాట</label><textarea id="songContent" rows="8" placeholder="పాట ఇక్కడ రాయండి..."></textarea>
-<label>▶️ YouTube / MP3 లింక్</label><input id="songLink" placeholder="https://youtube.com/..."><div id="songLinkPreview"></div>
+<label>▶️ YouTube / MP3 లింక్</label><input id="songLink" placeholder="https://youtube.com/...">
+<div id="songLinkPreview"></div>
 <label>📷 ఫోటో</label><input id="songPhoto" type="file" accept="image/*"><img id="songPreview" style="display:none"><p id="songPhotoMsg" style="font-size:13px;color:green"></p>
 <button type="button" id="songSaveBtn" onclick="saveCurrentSong()" style="background:#2196F3;font-size:18px;padding:14px">💾 ఈ పాట సేవ్ చేయండి</button>
 <button type="button" onclick="newSongInFolder()" style="background:#FF9800;margin-top:8px">➕ ఈ ఫోల్డర్ లో కొత్త పాట</button>
 <button type="button" onclick="delCurrentSong()" style="background:red;margin-top:8px">🗑️ ఈ పాట తీసేయి</button>
 </div>
-<h3>🎵 ఈ ఫోల్డర్ లో పాటలు - <span id="songCount"></span></h3><div id="songsList"></div>
+<h3>🎵 ఈ ఫోల్డర్ లో పాటలు - <span id="songCount"></span></h3>
+<div id="songsList"></div>
 </div>
 <div id="booksBox" style="display:none">
 <h3>📖 బుక్స్</h3>
 <label>బుక్ ఎంచుకోండి</label><select id="bookSelect" onchange="openBook()"></select>
 <button type="button" onclick="newBook()" style="background:#4CAF50">➕ కొత్త బుక్ పెట్టండి</button>
-<div style="margin-top:12px"><label>📖 బుక్ పేరు</label><input id="bookTitle"><label>📝 బుక్ వివరణ</label><input id="bookDesc"><button type="button" onclick="saveBookInfo()" style="background:#2196F3">💾 బుక్ పేరు / వివరణ సేవ్</button><button type="button" onclick="delBook()" style="background:red;margin-top:8px">❌ ఈ బుక్ మొత్తం తీసేయి</button></div>
-<h3>📄 ఈ బుక్ లో పేజీలు - <span id="pageCount"></span></h3><div id="pagesList"></div><button type="button" onclick="addPage()" style="background:#FF9800">➕ ఈ బుక్ లో కొత్త పేజీ</button>
+<div style="margin-top:12px">
+<label>📖 బుక్ పేరు</label><input id="bookTitle">
+<label>📝 బుక్ వివరణ</label><input id="bookDesc">
+<button type="button" onclick="saveBookInfo()" style="background:#2196F3">💾 బుక్ పేరు / వివరణ సేవ్</button>
+<button type="button" onclick="delBook()" style="background:red;margin-top:8px">❌ ఈ బుక్ మొత్తం తీసేయి</button>
+</div>
+<h3>📄 ఈ బుక్ లో పేజీలు - <span id="pageCount"></span></h3>
+<div id="pagesList"></div>
+<button type="button" onclick="addPage()" style="background:#FF9800">➕ ఈ బుక్ లో కొత్త పేజీ</button>
 </div>
 <script>
 const OWNER="ms2biblemission-bit", REPO="BMmahimasannidhi";
@@ -122,45 +126,66 @@ let cur="posts", curList=[], curSha="", books=[], booksSha="", curBookIdx=0, SAV
 let songs=[], songsSha="", curSongFolder="ఆంధ్ర క్రైస్తవ కీర్తనలు", curSongIdx=-1, SONG_IMG="";
 let files={posts:"posts.json",songs:"songs.json",books:"books.json",voice:"voice.json",gallery:"gallery.json",videos:"videos.json"};
 const PRAYER_TOPIC='ms2-prayer-chat-2026';
-// 👥 ADMINS - SUPER ADMIN మాత్రమే - మధ్యలో ఎవరూ లేరు!
-let adminsList=[]; try{adminsList=JSON.parse(localStorage.getItem('ms_admins')||'[]');}catch(e){adminsList=[];}
-function renderAdmins(){
-  let box=document.getElementById('adminsList'); if(!box) return;
-  if(!adminsList.length){ box.innerHTML='ఇంకా Admins లేరు. పైన పేరు పెట్టి Add చేయండి!'; return; }
-  box.innerHTML=adminsList.map((a,i)=>{
-    let map={posts:'📝 వాక్యం',songs:'🎵 పాటలు',books:'📖 బుక్స్',voice:'🎙️ వాయిస్',gallery:'🖼️ గ్యాలరీ',videos:'🎥 వీడియోస్',prayer:'🙏 ప్రార్థన',kids:'🎨 పిల్లలు'};
-    let permsTxt=(a.perms||[]).map(p=>map[p]||p).join(', ')||'ఏమీ లేదు';
-    return `<div class="card"><b>👤 ${a.name}</b><br><small>ఇచ్చిన పని: ${permsTxt}</small><br><button type="button" onclick="copyAdminLink('${a.name}')" style="background:#2196F3;margin-top:6px">📋 లింక్ Copy - WhatsApp లో పంపండి</button><button type="button" onclick="delAdmin(${i})" style="background:red;margin-top:6px">❌ ఈ Admin ని తీసేయి</button></div>`;
-  }).join('');
-}
-function addNewAdmin(){
-  let n=document.getElementById('newAdminName').value.trim();
-  let p=document.getElementById('newAdminPass').value.trim();
-  if(!n||!p){ alert('పేరు + పాస్ రెండూ పెట్టండి అండి!'); return; }
-  let perms=[];
-  ['posts','songs','books','voice','gallery','videos','prayer','kids'].forEach(k=>{ let el=document.getElementById('perm_'+k); if(el && el.checked) perms.push(k); });
-  if(adminsList.find(a=>a.name.toLowerCase()===n.toLowerCase())){ alert('ఈ పేరు ఇప్పటికే ఉంది అండి!'); return; }
-  adminsList.push({name:n,pass:p,perms:perms});
-  localStorage.setItem('ms_admins',JSON.stringify(adminsList));
-  document.getElementById('newAdminName').value=''; document.getElementById('newAdminPass').value='';
-  renderAdmins(); alert('✅ '+n+' గారికి - '+perms.join(', ')+' - ఇచ్చారు! ఇప్పుడు Copy Link నొక్కి WhatsApp లో పంపండి!');
-}
-function delAdmin(i){ if(!confirm('ఈ Admin ని తీసేయాలా? వెంటనే ఆగిపోతుంది!')) return; adminsList.splice(i,1); localStorage.setItem('ms_admins',JSON.stringify(adminsList)); renderAdmins(); }
-function copyAdminLink(name){ let link=location.origin+location.pathname+'?user='+encodeURIComponent(name); try{navigator.clipboard.writeText(link);}catch(e){} alert('✅ లింక్ Copy అయ్యింది! WhatsApp లో పంపండి:\n'+link); }
 function getPrayerHands(){try{return JSON.parse(localStorage.getItem('ms_prayer_hands')||'[]');}catch(e){return [];}}
 function setPrayerHands(a){localStorage.setItem('ms_prayer_hands',JSON.stringify(a));}
 function getPrayerBlocked(){try{return JSON.parse(localStorage.getItem('ms_prayer_blocked')||'[]');}catch(e){return [];}}
-async function openPrayerGroup(){ localStorage.setItem('ms_prayer_open','1'); try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_OPEN|OPEN'});}catch(e){} try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_LIVE|🙏 ప్రార్థన గ్రూప్ OPEN అయ్యింది! ఇప్పుడే జాయిన్ అవ్వండి!'});}catch(e){} updatePrayerStatus(); alert('✅ ప్రార్థన గ్రూప్ OPEN అయ్యింది!'); }
-async function closePrayerGroup(){ localStorage.setItem('ms_prayer_open','0'); try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_CLOSE|CLOSE'});}catch(e){} updatePrayerStatus(); alert('🔴 ప్రార్థన గ్రూప్ CLOSE అయ్యింది!'); }
-function updatePrayerStatus(){ let el=document.getElementById('prayerGroupStatus'); if(!el) return; let v=localStorage.getItem('ms_prayer_open'); if(v==='0'){ el.innerText='🔴 స్టేటస్: CLOSE లో ఉంది'; el.style.background='#FFEBEE'; el.style.color='#C62828'; } else { el.innerText='🟢 స్టేటస్: OPEN లో ఉంది'; el.style.background='#E8F5E9'; el.style.color='#2E7D32'; } }
+// ✅ FIX - OPEN / CLOSE - ఇదే కొత్తది!
+async function openPrayerGroup(){
+  localStorage.setItem('ms_prayer_open','1');
+  try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_OPEN|OPEN'});}catch(e){}
+  try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_LIVE|🙏 ప్రార్థన గ్రూప్ OPEN అయ్యింది! ఇప్పుడే జాయిన్ అవ్వండి!'});}catch(e){}
+  updatePrayerStatus(); alert('✅ ప్రార్థన గ్రూప్ OPEN అయ్యింది! ఇప్పుడు అందరికీ మెసేజ్ బాక్స్ వస్తుంది!');
+}
+async function closePrayerGroup(){
+  localStorage.setItem('ms_prayer_open','0');
+  try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_CLOSE|CLOSE'});}catch(e){}
+  updatePrayerStatus(); alert('🔴 ప్రార్థన గ్రూప్ CLOSE అయ్యింది! ఇప్పుడు ఎవరూ మెసేజ్ చేయలేరు!');
+}
+function updatePrayerStatus(){
+  let el=document.getElementById('prayerGroupStatus'); if(!el) return;
+  let v=localStorage.getItem('ms_prayer_open');
+  if(v==='0'){ el.innerText='🔴 స్టేటస్: CLOSE లో ఉంది - యాప్ వాళ్లకు మెసేజ్ బాక్స్ రాదు'; el.style.background='#FFEBEE'; el.style.color='#C62828'; }
+  else { el.innerText='🟢 స్టేటస్: OPEN లో ఉంది - అందరూ మెసేజ్ చేయొచ్చు'; el.style.background='#E8F5E9'; el.style.color='#2E7D32'; }
+}
 async function savePrayerTime(){let t=document.getElementById('prayerTimeInput').value||'06:00';localStorage.setItem('ms_prayer_time',t);try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_TIME|'+t});}catch(e){}alert('✅ ప్రేయర్ టైమ్ - '+t+' కి సెట్ అయ్యింది!');}
-async function startPrayerLive(){ localStorage.setItem('ms_prayer_open','1'); updatePrayerStatus(); try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_OPEN|OPEN'});}catch(e){} try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_LIVE|🙏 ప్రేయర్ స్టార్ట్ అయ్యింది! ఇప్పుడే జాయిన్ అవ్వండి!'});}catch(e){} alert('🔴 LIVE - అందరికీ నోటిఫికేషన్ వెళ్ళిపోయింది!'); }
+async function startPrayerLive(){
+  localStorage.setItem('ms_prayer_open','1'); updatePrayerStatus();
+  try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_OPEN|OPEN'});}catch(e){}
+  try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_LIVE|🙏 ప్రేయర్ స్టార్ట్ అయ్యింది! ఇప్పుడే జాయిన్ అవ్వండి!'});}catch(e){}
+  alert('🔴 LIVE - అందరికీ నోటిఫికేషన్ వెళ్ళిపోయింది! గ్రూప్ కూడా OPEN అయ్యింది!');
+}
 async function approvePrayerHand(name){localStorage.setItem('ms_prayer_speaker',name);setPrayerHands(getPrayerHands().filter(n=>n!==name));try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_APPROVE|'+name});}catch(e){}refreshPrayerAdmin();alert('✅ '+name+' కి మైక్ ఇచ్చారు!');}
 async function rejectPrayerHand(name){setPrayerHands(getPrayerHands().filter(n=>n!==name));try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_REJECT|'+name});}catch(e){}refreshPrayerAdmin();}
-async function stopSpeaker(){localStorage.removeItem('ms_prayer_speaker');setPrayerHands([]);try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_STOP|'});}catch(e){}refreshPrayerAdmin();alert('⏹️ ప్రార్థన ఆపేశారు!');}
+async function stopSpeaker(){localStorage.removeItem('ms_prayer_speaker');setPrayerHands([]);try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:'PRAYER_STOP|'});}catch(e){}refreshPrayerAdmin();alert('⏹️ ప్రార్థన ఆపేశారు - మైక్ లాక్! గ్రూప్ OPEN గానే ఉంటుంది - CLOSE చేయాలంటే పైన 🔴 CLOSE నొక్కండి');}
 function clearPrayerBlocked(){localStorage.removeItem('ms_prayer_blocked');refreshPrayerAdmin();alert('✅ అందరినీ అన్‌బ్లాక్ చేశారు!');}
-function refreshPrayerAdmin(){ let hands=getPrayerHands(); document.getElementById('speakerName').textContent=localStorage.getItem('ms_prayer_speaker')||'-'; document.getElementById('handList').innerHTML=hands.length?hands.map(n=>'<div class="handItem"><b>✋ '+n+'</b><span style="display:flex;gap:6px"><button type="button" onclick="approvePrayerHand(\''+n.replace(/'/g,'')+'\')" style="background:#25D366;width:auto;padding:10px 14px">✅ ఓకే</button><button type="button" onclick="rejectPrayerHand(\''+n.replace(/'/g,'')+'\')" style="background:#999;width:auto;padding:10px 14px">❌ వద్దు</button></span></div>').join(''):'<p style="color:#666">ఇంకా ఎవరూ హ్యాండ్ రైస్ చేయలేదు</p>'; let b=getPrayerBlocked(); document.getElementById('prayerBlockedList').innerHTML=b.length?b.map(n=>'<div>🚫 '+n+'</div>').join(''):'ఎవరూ బ్లాక్ కాలేదు'; let t=localStorage.getItem('ms_prayer_time')||'06:00'; let inp=document.getElementById('prayerTimeInput'); if(inp) inp.value=t; updatePrayerStatus(); }
-async function pollPrayerAdmin(){ try{ let r=await fetch('https://ntfy.sh/'+PRAYER_TOPIC+'/json?since=all&poll=1'); let txt=await r.text(); txt.split('\n').filter(Boolean).forEach(l=>{ try{ let j=JSON.parse(l); if(!j.message) return; if(j.message.startsWith('PRAYER_HAND|')){let n=j.message.split('|')[1]; let h=getPrayerHands(); if(n && !h.includes(n)){h.push(n); setPrayerHands(h);} refreshPrayerAdmin();} if(j.message.startsWith('PRAYER_TIME|')){let t=j.message.split('|')[1]; if(t) localStorage.setItem('ms_prayer_time',t); refreshPrayerAdmin();} if(j.message.startsWith('PRAYER_APPROVE|')){let n=j.message.split('|')[1]; localStorage.setItem('ms_prayer_speaker',n); setPrayerHands(getPrayerHands().filter(x=>x!==n)); refreshPrayerAdmin();} if(j.message.startsWith('PRAYER_STOP|')){localStorage.removeItem('ms_prayer_speaker'); setPrayerHands([]); refreshPrayerAdmin();} if(j.message.startsWith('PRAYER_OPEN|')){localStorage.setItem('ms_prayer_open','1'); updatePrayerStatus();} if(j.message.startsWith('PRAYER_CLOSE|')){localStorage.setItem('ms_prayer_open','0'); updatePrayerStatus();} if(j.message.startsWith('PRAYER_BLOCK|')){let n=j.message.split('|')[1]; let b=getPrayerBlocked(); if(n && !b.includes(n)){b.push(n); localStorage.setItem('ms_prayer_blocked',JSON.stringify(b));} refreshPrayerAdmin();} }catch(e){} }); }catch(e){} }
+function refreshPrayerAdmin(){
+ let hands=getPrayerHands();
+ document.getElementById('speakerName').textContent=localStorage.getItem('ms_prayer_speaker')||'-';
+ document.getElementById('handList').innerHTML=hands.length?hands.map(n=>'<div class="handItem"><b>✋ '+n+'</b><span style="display:flex;gap:6px"><button type="button" onclick="approvePrayerHand(\''+n.replace(/'/g,'')+'\')" style="background:#25D366;width:auto;padding:10px 14px">✅ ఓకే</button><button type="button" onclick="rejectPrayerHand(\''+n.replace(/'/g,'')+'\')" style="background:#999;width:auto;padding:10px 14px">❌ వద్దు</button></span></div>').join(''):'<p style="color:#666">ఇంకా ఎవరూ హ్యాండ్ రైస్ చేయలేదు</p>';
+ let b=getPrayerBlocked();
+ document.getElementById('prayerBlockedList').innerHTML=b.length?b.map(n=>'<div>🚫 '+n+'</div>').join(''):'ఎవరూ బ్లాక్ కాలేదు';
+ let t=localStorage.getItem('ms_prayer_time')||'06:00';
+ let inp=document.getElementById('prayerTimeInput'); if(inp) inp.value=t;
+ updatePrayerStatus();
+}
+async function pollPrayerAdmin(){
+ try{
+  let r=await fetch('https://ntfy.sh/'+PRAYER_TOPIC+'/json?since=all&poll=1');
+  let txt=await r.text();
+  txt.split('\n').filter(Boolean).forEach(l=>{
+   try{
+    let j=JSON.parse(l); if(!j.message) return;
+    if(j.message.startsWith('PRAYER_HAND|')){let n=j.message.split('|')[1]; let h=getPrayerHands(); if(n && !h.includes(n)){h.push(n); setPrayerHands(h);} refreshPrayerAdmin(); if(cur==='prayer') alert('✋ '+n+' హ్యాండ్ రైస్ చేశారు! ఓకే చేయండి!');}
+    if(j.message.startsWith('PRAYER_TIME|')){let t=j.message.split('|')[1]; if(t) localStorage.setItem('ms_prayer_time',t); refreshPrayerAdmin();}
+    if(j.message.startsWith('PRAYER_APPROVE|')){let n=j.message.split('|')[1]; localStorage.setItem('ms_prayer_speaker',n); setPrayerHands(getPrayerHands().filter(x=>x!==n)); refreshPrayerAdmin();}
+    if(j.message.startsWith('PRAYER_STOP|')){localStorage.removeItem('ms_prayer_speaker'); setPrayerHands([]); refreshPrayerAdmin();}
+    if(j.message.startsWith('PRAYER_OPEN|')){localStorage.setItem('ms_prayer_open','1'); updatePrayerStatus();}
+    if(j.message.startsWith('PRAYER_CLOSE|')){localStorage.setItem('ms_prayer_open','0'); updatePrayerStatus();}
+    if(j.message.startsWith('PRAYER_BLOCK|')){let n=j.message.split('|')[1]; let b=getPrayerBlocked(); if(n && !b.includes(n)){b.push(n); localStorage.setItem('ms_prayer_blocked',JSON.stringify(b));} refreshPrayerAdmin();}
+   }catch(e){}
+  });
+ }catch(e){}
+}
 setInterval(pollPrayerAdmin,5000); setInterval(refreshPrayerAdmin,10000);
 function todayISO(){ return new Date().toISOString().slice(0,10); }
 function fixT(s){ if(!s) return ''; try{ if(/[\u00C0-\u00FF]/.test(s) || s.indexOf('Ã')>=0){ let b=new Uint8Array([...s].map(c=>c.charCodeAt(0)&255)); let d=new TextDecoder('utf-8').decode(b); if(d.indexOf('[STRIPPED 3 bytes]')===-1) return d; } }catch(e){} return s; }
@@ -178,14 +203,48 @@ function linkHTML(l){ if(!l) return ""; let id=ytId(l); if(id) return `<a href="
 function previewLink(){ document.getElementById('linkPreview').innerHTML=linkHTML(document.getElementById('link').value.trim()); }
 async function getFreshSha(file){ try{ let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${file}`,{headers:{Authorization:"Bearer "+getToken(),Accept:"application/vnd.github+json"}}); let j=await r.json(); return j.sha||""; }catch(e){ return ""; } }
 function setSelectOptions(sel, items){ sel.innerHTML=""; items.forEach(it=>{ let o=document.createElement('option'); o.value=it.value; o.textContent=it.text; sel.appendChild(o); }); }
-async function loadCur(){ if(cur==='books'){ loadBooks(); return; } if(cur==='songs'){ loadSongs(); return; } if(cur==='prayer'){ refreshPrayerAdmin(); return; } if(cur==='kids'){ renderKidsAdmin(); return; } if(cur==='admins'){ renderAdmins(); return; } let token=getToken(); if(!token) return; document.getElementById('status').innerText="Loading "+files[cur]+"..."; try{ let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${files[cur]}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}}); let j=await r.json(); if(j.content){ curSha=j.sha; curList=JSON.parse(b64d(j.content)); } else { curSha=""; curList=[]; } }catch(e){ curSha=""; curList=[]; } curList=curList.map(p=>({title:fixT(p.title||""), msg:fixT(p.msg||p.content||""), link:p.link||p.url||"", img:getImg(p), date:p.date||"", schedDate:p.schedDate||"", schedTime:p.schedTime||p.time||"", _orig:p})); document.getElementById('status').innerText="✅ "+files[cur]+" - "+curList.length+" ఉన్నాయి"; show(); }
-function setTab(t,btn){ cur=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); document.getElementById('normalBox').style.display = (t==='books'||t==='songs'||t==='prayer'||t==='kids'||t==='admins') ? 'none':'block'; document.getElementById('booksBox').style.display = t==='books' ? 'block':'none'; document.getElementById('songsBox').style.display = t==='songs' ? 'block':'none'; document.getElementById('prayerBox').style.display = t==='prayer' ? 'block':'none'; document.getElementById('kidsBox').style.display = t==='kids' ? 'block':'none'; document.getElementById('adminsBox').style.display = t==='admins' ? 'block':'none'; document.getElementById('videoTip').style.display = t==='videos' ? 'block':'none'; if(t!=='books'&&t!=='songs'&&t!=='prayer'&&t!=='kids'&&t!=='admins'){ document.getElementById('tabName').innerText=btn.innerText; document.getElementById('folderName').innerText="Folder: "+files[cur]; newItem(); } loadCur(); }
-function renderKidsAdmin(){ let list=[]; try{ list=JSON.parse(localStorage.getItem('kids_drawings')||'[]'); }catch(e){} let box=document.getElementById('kidsDrawList'); if(!list.length){ box.innerHTML='ఇంకా బొమ్మలు లేవు - పిల్లలు గీస్తే ఇక్కడ వస్తాయి! 🎨'; } else { box.innerHTML=list.map((d,i)=>`<div class="card"><b>🎨 ${d.name}</b><br><small>📅 ${d.date||''}</small><img src="${d.img}">${d.adminMsg?`<div class="adminMsgBox">💌 <b>అడ్మిన్ మాట - ${d.name} కి:</b><br>${d.adminMsg}</div>`:''}<button type="button" onclick="delKidDraw(${i})" style="background:red">🗑️ డిలీట్</button><button type="button" onclick="msgKidDraw(${i})" style="background:#7A0C1D;margin-top:8px">💬 ${d.name} కి మెసేజ్ పెట్టు</button></div>`).join(''); } document.getElementById('kidsSundayList').innerHTML=["ఆదాము - హవ్వ","నోవహు - పెద్ద ఓడ","అబ్రాహాము","యోసేపు","మోషే - సముద్రం","దావీదు - గొల్యాతు","యోనా - పెద్ద చేప","యేసు పుట్టాడు!","యేసు - 5000 మందికి అన్నం","యేసు - తిరిగి లేచాడు!","పరిశుద్ధాత్మ","యేసు మళ్ళీ వస్తాడు!"].map((s,i)=>`<div class="card"><b>📖 పేజీ ${i+1} - ${s}</b> <span style="color:#999;font-size:12px">(ఉదాహరణ)</span></div>`).join(''); document.getElementById('kidsVerseList').innerHTML=["ప్రభువు నా కాపరి - కీర్తనలు 23:1-2","దేవుడు లోకమును ఎంతో ప్రేమించెను - యోహాను 3:16","నీ దేవుడైన యెహోవా నీకు తోడుగా ఉండును - ద్వితీయో 31:6","చిన్న పిల్లలను నా యొద్దకు రానియ్యుడి - మార్కు 10:14","యెహోవా నా వెలుగు - నా రక్షణ - కీర్తనలు 27:1"].map((v,i)=>`<div class="card"><b>${i+1}. ${v}</b></div>`).join('') + '<p style="font-size:13px;color:#666">+ ఇంకా 25 వాక్యాలు పిల్లల పేజీలో ఉన్నాయి!</p>'; renderMyStories(); }
+async function loadCur(){ if(cur==='books'){ loadBooks(); return; } if(cur==='songs'){ loadSongs(); return; } if(cur==='prayer'){ refreshPrayerAdmin(); return; } if(cur==='kids'){ renderKidsAdmin(); return; } let token=getToken(); if(!token) return; document.getElementById('status').innerText="Loading "+files[cur]+"..."; try{ let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${files[cur]}`,{headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}}); let j=await r.json(); if(j.content){ curSha=j.sha; curList=JSON.parse(b64d(j.content)); } else { curSha=""; curList=[]; } }catch(e){ curSha=""; curList=[]; } curList=curList.map(p=>({title:fixT(p.title||""), msg:fixT(p.msg||p.content||""), link:p.link||p.url||"", img:getImg(p), date:p.date||"", schedDate:p.schedDate||"", schedTime:p.schedTime||p.time||"", _orig:p})); document.getElementById('status').innerText="✅ "+files[cur]+" - "+curList.length+" ఉన్నాయి"; show(); }
+function setTab(t,btn){ cur=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); document.getElementById('normalBox').style.display = (t==='books'||t==='songs'||t==='prayer'||t==='kids') ? 'none':'block'; document.getElementById('booksBox').style.display = t==='books' ? 'block':'none'; document.getElementById('songsBox').style.display = t==='songs' ? 'block':'none'; document.getElementById('prayerBox').style.display = t==='prayer' ? 'block':'none'; document.getElementById('kidsBox').style.display = t==='kids' ? 'block':'none'; document.getElementById('videoTip').style.display = t==='videos' ? 'block':'none'; if(t!=='books'&&t!=='songs'&&t!=='prayer'&&t!=='kids'){ document.getElementById('tabName').innerText=btn.innerText; document.getElementById('folderName').innerText="Folder: "+files[cur]; newItem(); } loadCur(); }
+function renderKidsAdmin(){
+  let list=[]; try{ list=JSON.parse(localStorage.getItem('kids_drawings')||'[]'); }catch(e){}
+  let box=document.getElementById('kidsDrawList');
+  if(!list.length){ box.innerHTML='ఇంకా బొమ్మలు లేవు - పిల్లలు గీస్తే ఇక్కడ వస్తాయి! 🎨'; }
+  else { box.innerHTML=list.map((d,i)=>`<div class="card"><b>🎨 ${d.name}</b><br><small>📅 ${d.date||''}</small><img src="${d.img}">${d.adminMsg?`<div class="adminMsgBox">💌 <b>అడ్మిన్ మాట - ${d.name} కి:</b><br>${d.adminMsg}</div>`:''}<button type="button" onclick="delKidDraw(${i})" style="background:red">🗑️ డిలీట్</button><button type="button" onclick="msgKidDraw(${i})" style="background:#7A0C1D;margin-top:8px">💬 ${d.name} కి మెసేజ్ పెట్టు</button></div>`).join(''); }
+  document.getElementById('kidsSundayList').innerHTML=["ఆదాము - హవ్వ","నోవహు - పెద్ద ఓడ","అబ్రాహాము","యోసేపు","మోషే - సముద్రం","దావీదు - గొల్యాతు","యోనా - పెద్ద చేప","యేసు పుట్టాడు!","యేసు - 5000 మందికి అన్నం","యేసు - తిరిగి లేచాడు!","పరిశుద్ధాత్మ","యేసు మళ్ళీ వస్తాడు!"].map((s,i)=>`<div class="card"><b>📖 పేజీ ${i+1} - ${s}</b> <span style="color:#999;font-size:12px">(ఉదాహరణ)</span></div>`).join('');
+  document.getElementById('kidsVerseList').innerHTML=["ప్రభువు నా కాపరి - కీర్తనలు 23:1-2","దేవుడు లోకమును ఎంతో ప్రేమించెను - యోహాను 3:16","నీ దేవుడైన యెహోవా నీకు తోడుగా ఉండును - ద్వితీయో 31:6","చిన్న పిల్లలను నా యొద్దకు రానియ్యుడి - మార్కు 10:14","యెహోవా నా వెలుగు - నా రక్షణ - కీర్తనలు 27:1"].map((v,i)=>`<div class="card"><b>${i+1}. ${v}</b></div>`).join('') + '<p style="font-size:13px;color:#666">+ ఇంకా 25 వాక్యాలు పిల్లల పేజీలో ఉన్నాయి!</p>';
+  renderMyStories();
+}
 function delKidDraw(i){ if(!confirm('ఈ బొమ్మ డిలీట్ చేయాలా?')) return; let l=JSON.parse(localStorage.getItem('kids_drawings')||'[]'); l.splice(i,1); localStorage.setItem('kids_drawings',JSON.stringify(l)); renderKidsAdmin(); }
-function msgKidDraw(i){ let list=JSON.parse(localStorage.getItem('kids_drawings')||'[]'); if(!list[i]) return; let old=list[i].adminMsg||''; let m=prompt('💌 '+list[i].name+' కి మెసేజ్ పెట్టండి:', old || 'బాగుంది బొమ్మ కూడా వెయ్యి! ❤️'); if(m===null) return; list[i].adminMsg=m; localStorage.setItem('kids_drawings',JSON.stringify(list)); renderKidsAdmin(); alert('✅ మెసేజ్ - '+list[i].name+' బొమ్మ కిందకే వెళ్ళింది!'); }
+function msgKidDraw(i){
+  let list=JSON.parse(localStorage.getItem('kids_drawings')||'[]');
+  if(!list[i]) return;
+  let old=list[i].adminMsg||'';
+  let m=prompt('💌 '+list[i].name+' కి మెసేజ్ పెట్టండి:', old || 'బాగుంది బొమ్మ కూడా వెయ్యి! ❤️');
+  if(m===null) return;
+  list[i].adminMsg=m;
+  localStorage.setItem('kids_drawings',JSON.stringify(list));
+  renderKidsAdmin();
+  alert('✅ మెసేజ్ - '+list[i].name+' బొమ్మ కిందకే వెళ్ళింది!');
+}
 function getMyStories(){ try{ return JSON.parse(localStorage.getItem('kids_my_stories')||'[]'); }catch(e){ return []; } }
-function saveNewStory(){ let author=document.getElementById('newStoryAuthor').value.trim()||'అడ్మిన్'; let t=document.getElementById('newStoryTitle').value.trim(); let r=document.getElementById('newStoryRef').value.trim(); let b=document.getElementById('newStoryBody').value.trim(); let e=document.getElementById('newStoryEmoji').value.trim()||'📖'; if(!t || !b){ alert('😊 ముందు కథ పేరు + కథ రాయండి అండి!'); return; } let list=getMyStories(); list.unshift({title:t, ref:r, body:b, emoji:e, author:author, date:new Date().toLocaleString('en-GB')}); localStorage.setItem('kids_my_stories', JSON.stringify(list)); document.getElementById('newStoryAuthor').value=''; document.getElementById('newStoryTitle').value=''; document.getElementById('newStoryRef').value=''; document.getElementById('newStoryBody').value=''; document.getElementById('newStoryEmoji').value='📖'; renderMyStories(); alert('✅ కథ సేవ్ అయ్యింది!'); }
-function renderMyStories(){ let list=getMyStories(); let box=document.getElementById('myStoriesList'); if(!box) return; if(!list.length){ box.innerHTML='<p style="color:#666">మీరు రాసిన కొత్త కథలు ఇక్కడ వస్తాయి!</p>'; return; } box.innerHTML='<h4>📚 మీరు రాసిన కొత్త కథలు - '+list.length+'</h4>' + list.map((s,i)=>`<div class="card"><b>${s.emoji} ${s.title}</b><br><small>✍️ రాసింది: <b>${s.author||'అడ్మిన్'}</b> • 📍 ${s.ref||''} • 📅 ${s.date||''}</small><p style="white-space:pre-line">${s.body}</p><button type="button" onclick="delMyStory(${i})" style="background:red">🗑️ ఈ కథ తీసేయి</button></div>`).join(''); }
+function saveNewStory(){
+  let author=document.getElementById('newStoryAuthor').value.trim()||'అడ్మిన్';
+  let t=document.getElementById('newStoryTitle').value.trim();
+  let r=document.getElementById('newStoryRef').value.trim();
+  let b=document.getElementById('newStoryBody').value.trim();
+  let e=document.getElementById('newStoryEmoji').value.trim()||'📖';
+  if(!t || !b){ alert('😊 ముందు కథ పేరు + కథ రాయండి అండి!'); return; }
+  let list=getMyStories();
+  list.unshift({title:t, ref:r, body:b, emoji:e, author:author, date:new Date().toLocaleString('en-GB')});
+  localStorage.setItem('kids_my_stories', JSON.stringify(list));
+  document.getElementById('newStoryAuthor').value=''; document.getElementById('newStoryTitle').value=''; document.getElementById('newStoryRef').value=''; document.getElementById('newStoryBody').value=''; document.getElementById('newStoryEmoji').value='📖';
+  renderMyStories(); alert('✅ కథ సేవ్ అయ్యింది!');
+}
+function renderMyStories(){
+  let list=getMyStories(); let box=document.getElementById('myStoriesList'); if(!box) return;
+  if(!list.length){ box.innerHTML='<p style="color:#666">మీరు రాసిన కొత్త కథలు ఇక్కడ వస్తాయి!</p>'; return; }
+  box.innerHTML='<h4>📚 మీరు రాసిన కొత్త కథలు - '+list.length+'</h4>' + list.map((s,i)=>`<div class="card"><b>${s.emoji} ${s.title}</b><br><small>✍️ రాసింది: <b>${s.author||'అడ్మిన్'}</b> • 📍 ${s.ref||''} • 📅 ${s.date||''}</small><p style="white-space:pre-line">${s.body}</p><button type="button" onclick="delMyStory(${i})" style="background:red">🗑️ ఈ కథ తీసేయి</button></div>`).join('');
+}
 function delMyStory(i){ if(!confirm('ఈ కథ తీసేయాలా?')) return; let l=getMyStories(); l.splice(i,1); localStorage.setItem('kids_my_stories', JSON.stringify(l)); renderMyStories(); }
 function newItem(){ document.getElementById('editIdx').value="-1"; document.getElementById('title').value=""; document.getElementById('msg').value=""; document.getElementById('link').value=""; document.getElementById('linkPreview').innerHTML=""; document.getElementById('preview').style.display='none'; document.getElementById('photoMsg').innerText=""; document.getElementById('photo').value=""; SAVED_IMG=""; document.getElementById('schedDate').value=""; document.getElementById('schedTime').value="10:00"; document.getElementById('saveBtn').innerText="✅ సేవ్ చేయండి"; }
 function editOne(i){ let p=curList[i]; document.getElementById('editIdx').value=i; document.getElementById('title').value=p.title; document.getElementById('msg').value=p.msg; document.getElementById('link').value=p.link; previewLink(); SAVED_IMG=p.img||""; if(p.img){ document.getElementById('preview').src=p.img; document.getElementById('preview').style.display='block'; document.getElementById('photoMsg').innerText="✅ పాత ఫోటో ఉంది"; } document.getElementById('schedDate').value=toISODate(p.schedDate||""); document.getElementById('schedTime').value=p.schedTime||"10:00"; document.getElementById('saveBtn').innerText="💾 Update చేయండి"; window.scrollTo(0,0); }
