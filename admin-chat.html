@@ -21,12 +21,14 @@ button{padding:12px;background:#8B0000;color:white;border:none;border-radius:20p
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
-  apiKey: "మీ-ఫోటోలో-ఉన్న-AIza-కీ-ఇక్కడ-పెట్టండి",
+  apiKey: "AIzaSyB4tURHEEjunEIMO12Bf-yAfNDGXsavTco",
   authDomain: "mahima-sannidhi.firebaseapp.com",
+  databaseURL: "https://mahima-sannidhi-default-rtdb.firebaseio.com",
   projectId: "mahima-sannidhi",
   storageBucket: "mahima-sannidhi.firebasestorage.app",
   messagingSenderId: "646668774021",
-  appId: "1:646668774021:web:af80ff12ace542ae6957ec"
+  appId: "1:646668774021:web:af80fff2ace542ae6957ec",
+  measurementId: "G-0LYJ2ST7XZ"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
@@ -88,8 +90,6 @@ const db = firebase.firestore();
 const TOPIC='ms2-mahima-sannidhi-chat-2026';
 let allMsgs=[];
 let selectedReply=null;
-
-// ===== Firebase Members - App లోనే! =====
 async function addMember(){
   let name=document.getElementById('mName').value.trim();
   let pass=document.getElementById('mPass').value.trim();
@@ -110,13 +110,15 @@ async function memberLogin(){
   let name=document.getElementById('loginName').value.trim();
   let pass=document.getElementById('loginPass').value.trim();
   if(!name||!pass){ alert('పేరు + పాస్ కొట్టండి'); return; }
-  let doc=await db.collection("members").doc(name).get();
-  if(!doc.exists){ document.getElementById('loginMsg').innerText='❌ ఆ పేరు లేదు - Super Admin ముందు యాడ్ చేయాలి'; return; }
-  let m=doc.data();
-  if(m.pass!==pass){ document.getElementById('loginMsg').innerText='❌ పాస్ తప్పు'; return; }
-  localStorage.setItem('bmms_member',JSON.stringify(m));
-  document.getElementById('loginMsg').innerText='🙏 నమస్కారం '+m.name+' గారు!';
-  applyPerms(m);
+  try{
+    let doc=await db.collection("members").doc(name).get();
+    if(!doc.exists){ document.getElementById('loginMsg').innerText='❌ ఆ పేరు లేదు - Super Admin ముందు యాడ్ చేయాలి'; return; }
+    let m=doc.data();
+    if(m.pass!==pass){ document.getElementById('loginMsg').innerText='❌ పాస్ తప్పు'; return; }
+    localStorage.setItem('bmms_member',JSON.stringify(m));
+    document.getElementById('loginMsg').innerText='🙏 నమస్కారం '+m.name+' గారు!';
+    applyPerms(m);
+  }catch(e){ document.getElementById('loginMsg').innerText='❌ Firebase Rules పెట్టలేదు - Firestore Rules లో allow read, write: if true; పెట్టండి'; }
 }
 function memberLogout(){ localStorage.removeItem('bmms_member'); location.reload(); }
 function applyPerms(m){
@@ -135,14 +137,12 @@ function applyPerms(m){
   document.getElementById('mainChatWrap').style.display='none';
   document.getElementById('noPermBox').style.display='block';
 }
-// ఆటో Login - ముందు Login అయితే మళ్ళీ అడగదు
 (function(){
   try{
     let s=localStorage.getItem('bmms_member');
     if(s){ let m=JSON.parse(s); document.getElementById('loginName').value=m.name; document.getElementById('loginMsg').innerText='🙏 నమస్కారం '+m.name+' గారు!'; applyPerms(m); }
   }catch(e){}
 })();
-
 function getDeleted(){ try{return JSON.parse(localStorage.getItem('ms_admin_deleted')||'[]')}catch(e){return []} }
 function getBlocked(){ try{return JSON.parse(localStorage.getItem('ms_admin_blocked')||'[]')}catch(e){return []} }
 function getHidden(){ try{return JSON.parse(localStorage.getItem('ms_admin_hidden')||'[]')}catch(e){return []} }
