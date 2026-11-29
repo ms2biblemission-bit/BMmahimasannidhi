@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SAFE Admin - Mahima Sannidhi</title>
+<style>body{font-family:system-ui;padding:12px;max-width:650px;margin:auto;background:#fff8ec}input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}button{background:#b8860b;color:#fff;border:0;padding:12px;border-radius:8px;width:100%;font-size:16px;cursor:pointer}.tabs{display:flex;gap:5px;flex-wrap:wrap}.tabs button{width:auto;padding:8px 10px;background:#eee;color:#333}.tabs button.on{background:#b8860b;color:#fff}.card{border:1px solid #eee;padding:10px;border-radius:10px;margin:10px 0;background:#fff}.folder{background:#fff;border:2px solid #7A0C1D;border-radius:14px;padding:14px;margin:10px 0;cursor:pointer;display:flex;justify-content:space-between}.folder b{font-size:18px}.badge{background:#FF7043;color:#fff;padding:6px 10px;border-radius:20px}.small{padding:8px!important;width:auto!important;font-size:13px}.safe{background:#E8F5E9;border:1px solid #2E7D32;padding:10px;border-radius:10px;font-size:13px}</style></head><body>
+<h2>🙏 SAFE Admin - Mahima Sannidhi</h2>
+<div class="safe">✅ <b>SAFE MODE!</b> ఫార్మాట్ మారదు! తగ్గితే సేవ్ ఆగుతుంది! Backup ఆటోమేటిక్!</div>
+<p id="status">Token పెట్టండి</p><input id="token" type="password" placeholder="GitHub Token">
+<div class="tabs">
+<button onclick="setTab('songs',this)" class="on">🎵 పాటలు</button>
+<button onclick="setTab('books',this)">📖 బుక్స్</button>
+<button onclick="setTab('posts',this)">📝 వాక్యం</button>
+<button onclick="setTab('voice',this)">🎙️ వాయిస్</button>
+<button onclick="setTab('gallery',this)">🖼️ గ్యాలరీ</button>
+<button onclick="setTab('videos',this)">🎥 వీడియోస్</button>
+</div>
+<div id="info" style="background:#FFF3E0;padding:10px;border-radius:10px;margin:10px 0"></div>
+<div id="foldersView"></div>
+<div id="insideView" style="display:none">
+<button onclick="showFolders()" style="background:#eee;color:#333">⬅️ వెనక్కి - ఫోల్డర్లకి</button>
+<h3 id="folderName"></h3>
+<div id="editBox" class="card"></div>
+<h3>ఈ ఫోల్డర్ లో ఉన్నవి</h3><div id="list"></div>
+<button onclick="addNewInFolder()" style="background:#4CAF50;margin-top:8px">➕ ఈ ఫోల్డర్ లో కొత్తది</button>
+<button onclick="delFolder()" style="background:#333;margin-top:8px">❌ ఈ ఫోల్డర్ మొత్తం తీసేయి</button>
+</div>
+<div id="normalView" style="display:none"><div id="normalList"></div></div>
+<script>
+const OWNER="ms2biblemission-bit",REPO="BMmahimasannidhi";
+let cur="songs",rawData=null,rawSha="",origCount=0,origIsObj=false,curFolder="",allItems=[];
+function getToken(){let t=document.getElementById('token').value.trim();localStorage.setItem('gh_token',t);return t;}
+function b64e(s){let b=new TextEncoder().encode(s),o="";for(let i=0;i<b.length;i+=30000)o+=String.fromCharCode.apply(null,b.subarray(i,i+30000));return btoa(o);}
+function b64d(s){return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));}
+function fixT(s){if(!s)return '';try{if(s.indexOf('Ã')>=0){let b=new Uint8Array([...s].map(c=>c.charCodeAt(0)&255));let d=new TextDecoder('utf-8').decode(b);if(d.indexOf('[STRIPPED 3 bytes]')===-1)return d;}}catch(e){}return s;}
+function getTitle(it){return fixT(it.title||it.t||it.name||"");}
+function getContent(it){return fixT(it.content||it.c||it.msg||it.text||"");}
+function getFolder(it){return (it.book||it.folder||it.author||it.category||it.group||"General").trim()||"General";}
+function getLink(it){return it.link||it.url||"";}
+async function fetchFile(f){
+ let tok=getToken();
+ try{let r=await fetch('https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/main/'+f+'?v='+Date.now());if(r.ok)return {data:await r.json(),sha:""};}catch(e){}
+ try{let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${f}`,{headers:{Authorization:"Bearer "+tok}});let j=await r.json();if(j.content)return {data:JSON.parse(b64d(j.content)),sha:j.sha};}catch(e){}
+ return {data:null,sha:""};
+}
+async function loadCur(){
+ document.getElementById('status').innerText="Loading "+cur+"...";
+ let file=cur+".json";let res=await fetchFile(file);
+ if(!res.data){document.getElementById('status').innerText="⚠️ "+file+" రాలేదు";return;}
+ rawData=res.data;rawSha=res.sha;origIsObj=!Array.isArray(res.data);
+ // SAFE: మొత్తం Array గా మార్చుకోవడం UI కోసం మాత్రమే, సేవ్ చేసేటప్పుడు పాత ఫార్మాట్ లోనే సేవ్ చేస్తాం
+ allItems=[];
+ if(Array.isArray(res.data)){
+   res.data.forEach((it,i)=>{
+     if(it&&(it.songs||it.items||it.pages)){
+       let arr=it.songs||it.items||it.pages;let g=it.folder||it.book||it.title||it.name||"General";
+       arr.forEach(sub=>{allItems.push({title:getTitle(sub),content:getContent(sub),link:getLink(sub),img:sub.img||sub.image||"",folder:getFolder(sub)||g,_parentIdx:i,_isGroupChild:true,_orig:sub});});
+     } else {
+       allItems.push({title:getTitle(it),content:getContent(it),link:getLink(it),img:it.img||it.image||"",folder:getFolder(it),_parentIdx:i,_isGroupChild:false,_orig:it,pages:it.pages||null});
+     }
+   });
+ } else {
+   Object.keys(res.data).forEach(g=>{
+     (res.data[g]||[]).forEach(sub=>{
+       if(typeof sub==='string')allItems.push({title:sub,content:"",link:"",img:"",folder:g,_orig:sub});
+       else allItems.push({title:getTitle(sub),content:getContent(sub),link:getLink(sub),img:sub.img||"",folder:getFolder(sub)||g,_orig:sub,pages:sub.pages||null});
+     });
+   });
+ }
+ origCount=allItems.length;
+ document.getElementById('status').innerText="✅ "+file+" - "+origCount+" ఉన్నాయి - SAFE!";
+ document.getElementById('info').innerHTML="📁 <b>"+cur+"</b> - మొత్తం: <b>"+origCount+"</b> | ఫార్మాట్: <b>"+(origIsObj?"Group-Object":"Array")+"</b> - ఇదే ఫార్మాట్ లో సేవ్ అవుతుంది!";
+ showFolders();
+}
+function setTab(t,btn){cur=t;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');curFolder="";document.getElementById('insideView').style.display='none';document.getElementById('normalView').style.display='none';loadCur();}
+function showFolders(){
+ document.getElementById('insideView').style.display='none';
+ let folders=[...new Set(allItems.map(s=>s.folder||"General"))];
+ if(!folders.length)folders=["General"];
+ document.getElementById('foldersView').innerHTML='<h3>📁 ఫోల్డర్లు - నొక్కి ఓపెన్ చేయండి</h3>'+folders.map(f=>{let c=allItems.filter(s=>s.folder===f).length;return `<div class="folder" onclick="openFolder('${f.replace(/'/g,"")}')"><b>📁 ${f}</b><span class="badge">${c} ➡️</span></div>`}).join('')+`<button onclick="newFolder()" style="background:#4CAF50">➕ కొత్త ఫోల్డర్</button>`;
+}
+function openFolder(f){curFolder=f;document.getElementById('foldersView').innerHTML="";document.getElementById('insideView').style.display='block';document.getElementById('folderName').innerText="📁 "+f;renderList();editIdx(-1);}
+function renderList(){
+ let list=allItems.map((s,i)=>({...s,_idx:i})).filter(s=>s.folder===curFolder);
+ document.getElementById('list').innerHTML=list.map((s,pi)=>`<div class="card"><b>${pi+1}. ${s.title||'(Title లేదు)'}</b><div style="font-size:13px;color:gray;white-space:pre-line">${(s.content||"").slice(0,150)}</div><div style="display:flex;gap:6px;margin-top:8px"><button class="small" style="background:#2196F3" onclick="editIdx(${s._idx})">✏️ Edit</button><button class="small" style="background:red" onclick="delIdx(${s._idx})">🗑️ Delete</button></div></div>`).join('')||"📭 లేవు";
+}
+function editIdx(idx){
+ let box=document.getElementById('editBox');
+ if(idx<0){box.innerHTML="<b>✍️ కొత్తది / ఎడిట్ చేయడానికి పైన Edit నొక్కండి</b>";box.dataset.idx="-1";return;}
+ let s=allItems[idx];box.dataset.idx=String(idx);
+ box.innerHTML=`<label>Title</label><input id="eTitle" value="${(s.title||"").replace(/"/g,"&quot;")}"><label>Content / పాట / వాక్యం</label><textarea id="eContent" rows="8">${s.content||""}</textarea><label>Link</label><input id="eLink" value="${s.link||""}"><button onclick="saveEdit()" style="background:#2196F3">💾 ఈ ఒక్కటి సేవ్ చేయండి - మిగిలినవి పోవు!</button>`;
+ window.scrollTo(0,0);
+}
+function addNewInFolder(){allItems.push({title:"కొత్తది",content:"",link:"",img:"",folder:curFolder,_orig:{}});editIdx(allItems.length-1);renderList();}
+function newFolder(){let n=prompt("కొత్త ఫోల్డర్ పేరు:","కొత్త ఫోల్డర్");if(!n)return;curFolder=n.trim();allItems.push({title:"కొత్తది",content:"",link:"",img:"",folder:curFolder,_orig:{}});openFolder(curFolder);}
+function delIdx(idx){
+ let s=allItems[idx];
+ if(!confirm("ఈ ఒక్కటి మాత్రమే తీసేయాలా?\n"+s.title+"\nమిగిలిన "+(allItems.length-1)+" అలాగే ఉంటాయి!"))return;
+ allItems.splice(idx,1);saveAll(true);
+}
+function delFolder(){
+ if(!confirm("⚠️ "+curFolder+" ఫోల్డర్ + దాని పాటలు మొత్తం తీసేయాలా? మిగిలిన ఫోల్డర్లు పోలవు!"))return;
+ allItems=allItems.filter(s=>s.folder!==curFolder);saveAll(true);
+}
+function saveEdit(){
+ let idx=parseInt(document.getElementById('editBox').dataset.idx||"-1");
+ if(idx<0){alert("ముందు Edit / కొత్తది నొక్కండి");return;}
+ allItems[idx].title=document.getElementById('eTitle').value;
+ allItems[idx].content=document.getElementById('eContent').value;
+ allItems[idx].link=document.getElementById('eLink').value;
+ saveAll(false);
+}
+async function saveAll(isDelete){
+ // ✅ SAFE CHECK 1 - Backup
+ try{localStorage.setItem('SAFE_BACKUP_'+cur,JSON.stringify(rawData));}catch(e){}
+ // ✅ SAFE CHECK 2 - Count తగ్గితే ఆపు
+ if(!isDelete && allItems.length < origCount){
+   alert("🛑 STOP! పాతవి "+origCount+" ఉన్నాయి, ఇప్పుడు "+allItems.length+" అయ్యాయి! ఏదో తగ్గిపోయింది - సేవ్ చేయట్లేదు! పేజీ Refresh చేయండి!");
+   loadCur();return;
+ }
+ if(!confirm("✅ SAFE CHECK:\nపాతవి: "+origCount+"\nఇప్పుడు: "+allItems.length+"\nఇదే సేవ్ చేయనా? మిగిలినవి పోలవు!"))return;
+ // ✅ SAFE CHECK 3 - పాత ఫార్మాట్ లోనే తిరిగి కట్టడం
+ let toSave;
+ if(origIsObj){
+   toSave={};allItems.forEach(s=>{if(!toSave[s.folder])toSave[s.folder]=[];let o={...(s._orig||{})};o.title=s.title;o.t=s.title;o.content=s.content;o.c=s.content;o.msg=s.content;o.link=s.link;o.url=s.link;if(s.img)o.img=s.img;if(s.pages)o.pages=s.pages;toSave[s.folder].push(o);});
+ } else {
+   // Array ఫార్మాట్ - పాత Array లోని ఒక్కో ఐటం ని Update చేయడం, కొత్తది అయితే చివర్లో చేర్చడం
+   // Group-Child అయితే దాని parent లోకి తిరిగి పెట్టడం
+   let parents=JSON.parse(JSON.stringify(rawData));
+   // సింపుల్ & సేఫ్: Group-Child లేకపోతే flat array గా
+   let hasGroup=parents.some(p=>p&&(p.songs||p.items||p.pages));
+   if(!hasGroup){
+     toSave=allItems.map(s=>{let o={...(s._orig||{})};o.title=s.title;o.t=s.title;o.content=s.content;o.c=s.content;o.msg=s.content;o.link=s.link;o.url=s.link;if(s.img)o.img=s.img;if(s.pages)o.pages=s.pages;if(s.folder&&!o.folder)o.folder=s.folder;if(s.folder&&!o.book)o.book=s.folder;return o;});
+   } else {
+     // Group ఉన్న Array - parent వారీగా తిరిగి కట్టడం
+     toSave=parents.map(p=>{
+       let arrKey=p.songs?"songs":p.items?"items":"pages";
+       let g=p.folder||p.book||p.title||"General";
+       let childs=allItems.filter(s=>s.folder===g).map(s=>{let o={...(s._orig||{})};o.title=s.title;o.t=s.title;o.content=s.content;o.c=s.content;o.link=s.link;return o;});
+       return {...p,[arrKey]:childs};
+     });
+     // కొత్త ఫోల్డర్ ఉంటే కొత్త parent గా
+     let existing=new Set(toSave.map(p=>p.folder||p.book||p.title));
+     [...new Set(allItems.map(s=>s.folder))].forEach(g=>{if(!existing.has(g))toSave.push({title:g,t:g,folder:g,book:g,songs:allItems.filter(s=>s.folder===g).map(s=>({title:s.title,t:s.title,content:s.content,c:s.content,link:s.link}))});});
+   }
+ }
+ try{
+   let fresh="";try{let r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${cur}.json`,{headers:{Authorization:"Bearer "+getToken()}});let j=await r.json();fresh=j.sha||"";}catch(e){}
+   let body={message:"SAFE update "+cur+" - "+allItems.length,content:b64e(JSON.stringify(toSave))};
+   if(fresh)body.sha=fresh; else if(rawSha)body.sha=rawSha;
+   let r2=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${cur}.json`,{method:"PUT",headers:{Authorization:"Bearer "+getToken()},body:JSON.stringify(body)});
+   if(r2.ok){alert("✅ సేవ్ అయింది! పాతవి "+origCount+" + మార్పు = "+allItems.length+" - ఏదీ పోలేదు!");loadCur();}
+   else{let j=await r2.json().catch(()=>({}));alert("❌ సేవ్ కాలేదు: "+(j.message||r2.status)+" - Backup ఫోన్ లో ఉంది, భయపడొద్దు!");}
+ }catch(e){alert("❌ సేవ్ కాలేదు: "+e.message);}
+}
+document.getElementById('token').value=localStorage.getItem('gh_token')||"";loadCur();
+</script></body></html>
