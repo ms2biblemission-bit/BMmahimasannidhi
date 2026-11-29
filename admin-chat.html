@@ -17,9 +17,55 @@ button{padding:12px;background:#8B0000;color:white;border:none;border-radius:20p
 .replyBox{background:#E3F2FD;border-left:4px solid #2196F3;padding:8px;border-radius:8px;font-size:13px;margin-bottom:8px}
 .blocked{background:#FFEBEE;border:2px solid #E53935}
 </style>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "మీ-ఫోటోలో-ఉన్న-AIza-కీ-ఇక్కడ-పెట్టండి",
+  authDomain: "mahima-sannidhi.firebaseapp.com",
+  projectId: "mahima-sannidhi",
+  storageBucket: "mahima-sannidhi.firebasestorage.app",
+  messagingSenderId: "646668774021",
+  appId: "1:646668774021:web:af80ff12ace542ae6957ec"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
 </head>
 <body>
 <h2>💬 Admin Chat</h2>
+
+<!-- 🔑 LOGIN - App లోనే! -->
+<div class="box" id="loginBox" style="border:2px solid #8B0000">
+<b>🔑 Login - మీ పేరు కొట్టండి</b>
+<input id="loginName" placeholder="పేరు - ఉదా: Puah">
+<input id="loginPass" type="password" placeholder="పాస్ - ఉదా: 1234">
+<button onclick="memberLogin()">🔑 Login</button>
+<p id="loginMsg" style="font-size:13px"></p>
+<button onclick="memberLogout()" style="background:#999;margin-top:6px">🚪 Logout</button>
+</div>
+
+<!-- 👥 MEMBERS - Super కి మాత్రమే! -->
+<div class="box" id="membersBox" style="display:none;background:#E8F5E9;border:2px solid #2E7D32">
+<h3>👥 మనుషుల్ని యాడ్ చెయ్యి - App లోనే!</h3>
+<input id="mName" placeholder="కొత్త పేరు - ఉదా: Ravi">
+<input id="mPass" placeholder="పాస్ - ఉదా: 1234">
+<p><b>ఏమి చూడాలి? టిక్ పెట్టండి:</b></p>
+<label><input type="checkbox" class="perm" value="chat"> 💬 చాట్</label><br>
+<label><input type="checkbox" class="perm" value="posts"> 📝 వాక్యం</label><br>
+<label><input type="checkbox" class="perm" value="songs"> 🎵 పాటలు</label><br>
+<label><input type="checkbox" class="perm" value="books"> 📖 బుక్స్</label><br>
+<label><input type="checkbox" class="perm" value="voice"> 🎙️ వాయిస్</label><br>
+<label><input type="checkbox" class="perm" value="gallery"> 🖼️ గ్యాలరీ</label><br>
+<label><input type="checkbox" class="perm" value="videos"> 🎥 వీడియోస్</label><br>
+<label><input type="checkbox" class="perm" value="prayer"> 🙏 ప్రార్థన</label><br>
+<label><input type="checkbox" class="perm" value="kids"> 🎨 పిల్లలు</label><br>
+<label><input type="checkbox" class="perm" value="super"> ⭐ Super - అన్నీ + మెంబర్స్</label><br>
+<button onclick="addMember()" style="background:#2E7D32">💾 సేవ్ - Firebase లో</button>
+<div id="membersList"></div>
+</div>
+
+<div id="mainChatWrap" style="display:none">
 <div class="box" id="status">లోడ్ అవుతోంది...</div>
 <div class="box">
 <b>ఎవరికి రిప్లై ఇవ్వాలో ఎంచుకోండి:</b>
@@ -35,10 +81,68 @@ button{padding:12px;background:#8B0000;color:white;border:none;border-radius:20p
 <button onclick="blockUser()" style="background:#E53935;margin-top:8px">🚫 ఈ భక్తుడిని టోటల్ గా బ్లాక్ చేయి</button>
 <button onclick="deleteUser()" style="background:#FF9800;margin-top:8px">🗑️ ఈ భక్తుడిని లిస్ట్ లో నుంచి దాచేయి (మీ దాంట్లో మాత్రమే)</button>
 </div>
+</div>
+<div id="noPermBox" class="box" style="display:none;background:#FFEBEE"><b>🚫 మీకు చాట్ పర్మిషన్ లేదు అండీ!</b><br>Super Admin ని అడగండి - వాళ్ళు 💬 చాట్ టిక్ పెడితే వస్తుంది.</div>
+
 <script>
 const TOPIC='ms2-mahima-sannidhi-chat-2026';
 let allMsgs=[];
 let selectedReply=null;
+
+// ===== Firebase Members - App లోనే! =====
+async function addMember(){
+  let name=document.getElementById('mName').value.trim();
+  let pass=document.getElementById('mPass').value.trim();
+  let perms=[]; document.querySelectorAll('.perm:checked').forEach(c=>perms.push(c.value));
+  if(!name||!pass||!perms.length){ alert('పేరు, పాస్, ఒక్క టిక్ పెట్టండి అండీ!'); return; }
+  await db.collection("members").doc(name).set({name,pass,perms,createdAt:new Date().toISOString()});
+  alert('✅ '+name+' గారు యాడ్ అయ్యారు!');
+  document.getElementById('mName').value=''; document.getElementById('mPass').value='';
+  loadMembers();
+}
+async function loadMembers(){
+  let snap=await db.collection("members").get();
+  let h=''; snap.forEach(d=>{ let m=d.data(); h+='<div style="background:#fff;padding:8px;border-radius:8px;margin:6px 0"><b>'+m.name+'</b> - '+m.perms.join(', ')+' <button onclick="delMember(\''+m.name+'\')" style="background:red">❌ తీసేయి</button></div>'; });
+  document.getElementById('membersList').innerHTML=h||'ఇంకా ఎవరూ లేరు';
+}
+async function delMember(name){ if(!confirm(name+' గారిని తీసేయాలా?'))return; await db.collection("members").doc(name).delete(); loadMembers(); }
+async function memberLogin(){
+  let name=document.getElementById('loginName').value.trim();
+  let pass=document.getElementById('loginPass').value.trim();
+  if(!name||!pass){ alert('పేరు + పాస్ కొట్టండి'); return; }
+  let doc=await db.collection("members").doc(name).get();
+  if(!doc.exists){ document.getElementById('loginMsg').innerText='❌ ఆ పేరు లేదు - Super Admin ముందు యాడ్ చేయాలి'; return; }
+  let m=doc.data();
+  if(m.pass!==pass){ document.getElementById('loginMsg').innerText='❌ పాస్ తప్పు'; return; }
+  localStorage.setItem('bmms_member',JSON.stringify(m));
+  document.getElementById('loginMsg').innerText='🙏 నమస్కారం '+m.name+' గారు!';
+  applyPerms(m);
+}
+function memberLogout(){ localStorage.removeItem('bmms_member'); location.reload(); }
+function applyPerms(m){
+  let perms=m.perms||[];
+  if(perms.includes('super')){
+    document.getElementById('membersBox').style.display='block'; loadMembers();
+    document.getElementById('mainChatWrap').style.display='block';
+    document.getElementById('noPermBox').style.display='none';
+    loadAll(); return;
+  }
+  if(perms.includes('chat')){
+    document.getElementById('mainChatWrap').style.display='block';
+    document.getElementById('noPermBox').style.display='none';
+    loadAll(); return;
+  }
+  document.getElementById('mainChatWrap').style.display='none';
+  document.getElementById('noPermBox').style.display='block';
+}
+// ఆటో Login - ముందు Login అయితే మళ్ళీ అడగదు
+(function(){
+  try{
+    let s=localStorage.getItem('bmms_member');
+    if(s){ let m=JSON.parse(s); document.getElementById('loginName').value=m.name; document.getElementById('loginMsg').innerText='🙏 నమస్కారం '+m.name+' గారు!'; applyPerms(m); }
+  }catch(e){}
+})();
+
 function getDeleted(){ try{return JSON.parse(localStorage.getItem('ms_admin_deleted')||'[]')}catch(e){return []} }
 function getBlocked(){ try{return JSON.parse(localStorage.getItem('ms_admin_blocked')||'[]')}catch(e){return []} }
 function getHidden(){ try{return JSON.parse(localStorage.getItem('ms_admin_hidden')||'[]')}catch(e){return []} }
@@ -96,7 +200,7 @@ async function loadAll(){
   let sel=document.getElementById('userSelect');
   let cur=sel.value;
   sel.innerHTML='<option value="">-- ఎంచుకోండి --</option>'+Object.keys(users).map(code=>{
-    let isB=blk.includes(code)?' 🚫 BLOCKED':''; 
+    let isB=blk.includes(code)?' 🚫 BLOCKED':'';
     let cnt=allMsgs.filter(x=>String(x.userCode)===String(code)&&x.from==='user').length;
     return `<option value="${code}">${users[code].last} - ${users[code].name} ${users[code].village?'| 🏡 '+users[code].village:''} ${users[code].phone?'| 📞 '+users[code].phone:''} (${cnt} మెసేజ్ లు) - ${code}${isB}</option>`;
   }).join('');
@@ -186,8 +290,7 @@ function deleteUser(){
   document.getElementById('chatBox').innerHTML='దాచేసారు - Refresh చేసినా రారు';
   loadAll();
 }
-loadAll();
-setInterval(loadAll,15000);
+setInterval(()=>{ try{ let s=localStorage.getItem('bmms_member'); if(s) loadAll(); }catch(e){} },15000);
 </script>
 </body>
 </html>
