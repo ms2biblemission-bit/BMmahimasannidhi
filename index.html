@@ -127,7 +127,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 </style>
 </head>
 <body>
-<script>if(localStorage.getItem('ms_login')!=='1'){location.href='login.html';}</script>
 <div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
 <div class="fb-nav" id="fbNav">
 <a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
@@ -149,7 +148,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 <div class="menu-item" onclick="location.href='voice.html'">🎤 <span>Voice Gallery<small>వాయిస్ సందేశాలు</small></span></div>
 <div class="menu-item" onclick="location.href='videos.html'">🎥 <span>Videos<small>వీడియోలు</small></span></div>
 <div class="menu-item" onclick="shareAnyPage()">📤 <span>Share App</span></div>
-<div class="menu-item" onclick="localStorage.removeItem('ms_login');location.href='login.html'">🚪 <span>Logout<small>బయటకి వెళ్ళండి</small></span></div>
 </div></div>
 <div class="best-header" id="bestHeader"><div class="logo">✝️</div><div><h1>BM మహిమ సన్నిధి</h1><p>తెలుగు క్రిస్టియన్ యాప్</p></div><div class="icons"><span onclick="showPage('home');document.getElementById('todayUpdatesBox').scrollIntoView({behavior:'smooth'})">🔔</span><span onclick="showPage('home');setTimeout(()=>document.getElementById('searchBox').focus(),300)">🔍</span><span onclick="openChat()">👤</span></div></div>
 <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><div class="bible-mission">📖 బైబిల్ మిషన్</div><h1 style="margin:4px 0;font-size:24px;line-height:1.2;color:#7A0C1D">మహిమ సన్నిధి</h1><div style="font-size:12px;color:#222">సన్నిధి వర్తమానములు</div><div style="margin-top:4px;font-size:12px;color:#222">John Dalli | మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
@@ -237,8 +235,25 @@ function openPost(i){let p=allPosts[i];if(!p)return;document.getElementById('pos
 function closePost(){document.getElementById('postModal').style.display='none';unlockBody();}
 document.getElementById('postModal').addEventListener('click',e=>{if(e.target.id==='postModal')closePost();});
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e)=>{e.preventDefault();deferredPrompt = e;window.deferredPrompt = e;let b = document.getElementById('installBtn');if(b) b.style.display = 'block';let h = document.getElementById('installHint');if(h) h.textContent = "✅ యాప్ రెడీ! బటన్ నొక్కండి";});
-document.getElementById('installBtn').onclick = ()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then((r)=>{if(r.outcome === 'accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); }deferredPrompt = null;window.deferredPrompt = null;});}};
+window.addEventListener('beforeinstallprompt', (e)=>{
+e.preventDefault();
+deferredPrompt = e;
+window.deferredPrompt = e;
+let b = document.getElementById('installBtn');
+if(b) b.style.display = 'block';
+let h = document.getElementById('installHint');
+if(h) h.textContent = "✅ యాప్ రెడీ! బటన్ నొక్కండి";
+});
+document.getElementById('installBtn').onclick = ()=>{
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then((r)=>{
+if(r.outcome === 'accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); }
+deferredPrompt = null;
+window.deferredPrompt = null;
+});
+}
+};
 function installAppUniversal(){ document.getElementById('installBtn').click(); }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 const PRAYER_TOPIC='ms2-prayer-chat-2026';
