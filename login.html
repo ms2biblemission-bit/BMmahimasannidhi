@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login - BM Mahima Sannidhi</title>
+<style>body{font-family:system-ui;text-align:center;background:#FFF8E1;padding:20px}input{width:90%;padding:13px;margin:8px;border-radius:12px;border:1px solid #ccc;font-size:16px}button{width:95%;padding:13px;background:#0B3D2E;color:#fff;border:0;border-radius:25px;font-size:17px}</style></head>
+<body>
+<h2>🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏</h2>
+<p>యాడ్ అయిన వారు మాత్రమే లాగిన్ చేయండి</p>
+<input id="phone" placeholder="📞 ఫోన్ నంబర్ - 9876543210">
+<input id="pass" type="password" placeholder="🔑 పాస్వర్డ్">
+<button onclick="doLogin()">✅ లాగిన్ - యాప్ ఓపెన్ చేయండి</button>
+<p id="msg" style="color:red"></p>
+<script>
+async function doLogin(){
+  let phone=document.getElementById('phone').value.trim();
+  let pass=document.getElementById('pass').value.trim();
+  if(!phone||!pass){document.getElementById('msg').innerText='ఫోన్ + పాస్వర్డ్ వేయండి అండి!';return;}
+  let users=[];
+  try{let r=await fetch('users.json');users=await r.json();}catch(e){}
+  let found=users.find(u=>String(u.phone)===phone && String(u.password)===pass);
+  if(found){
+    localStorage.setItem('ms_login','1');
+    localStorage.setItem('ms_login_name',found.name);
+    location.href='index.html';
+  }else{
+    document.getElementById('msg').innerText='🚫 మీరు యాడ్ అవ్వలేదు అండి! అడ్మిన్ ని అడగండి!';
+  }
+}
+if(localStorage.getItem('ms_login')==='1'){location.href='index.html';}
+</script></body></html>
