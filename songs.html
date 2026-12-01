@@ -125,9 +125,20 @@ let curList=[];
 let curSongIndex = 0;
 let colors=["#FF9800","#2E7D32","#2196F3","#9C27B0","#E91E63","#009688","#FF5722","#673AB7"];
 async function load(){
-  try{let r=await fetch('songs.json?v='+Date.now()); allSongs=await r.json();}catch(e){allSongs=[];}
-  if(!allSongs.length){ try{let ls=JSON.parse(localStorage.getItem('ms_songs')||'[]'); if(ls.length) allSongs=ls;}catch(e){} }
-  else{ try{localStorage.setItem('ms_songs',JSON.stringify(allSongs));}catch(e){} }
+  let fromServer = [];
+  try{ let r = await fetch('songs.json?v='+Date.now()); fromServer = await r.json(); }catch(e){ fromServer = []; }
+  let fromLocal = [];
+  let fromAdmin = [];
+  try{ fromLocal = JSON.parse(localStorage.getItem('ms_songs')||'[]'); }catch(e){}
+  try{ fromAdmin = JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]'); }catch(e){}
+  let merged = [];
+  let seen = {};
+  [...fromAdmin, ...fromLocal, ...fromServer].forEach(function(s){
+    if(!s || !s.title) return;
+    if(!seen[s.title]){ seen[s.title]=1; merged.push(s); }
+  });
+  allSongs = merged;
+  try{ localStorage.setItem('ms_songs', JSON.stringify(allSongs)); }catch(e){}
   showFolders();
 }
 function getFolder(s){ return (s.book||s.folder||s.author||"ఆంధ్ర క్రైస్తవ కీర్తనలు").trim(); }
@@ -321,40 +332,11 @@ if(songScrollEl){
 document.addEventListener('click',e=>{ if(!e.target.closest('.searchWrap')){ let b1=document.getElementById('suggestMain'); if(b1) b1.style.display='none'; let b2=document.getElementById('suggestBox'); if(b2) b2.style.display='none'; } });
 load();
 </script>
-<!-- BMMS SONGS SYNC - ONLY ADDED - పాతది ఏమీ తీయలేదు - Admin లో ఎవరు పాట పెట్టినా ఇక్కడికి రావడానికి -->
+<!-- BMMS SONGS SYNC - ONLY ADDED - వేరే ఫోన్ లో పెట్టిన పాట కూడా రావడానికి -->
 <script>
 (function(){
   var TOPIC='bmms-sync-all-2026';
   var seen=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
-  function getAdminSongs(){ try{return JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){return [];} }
-  function saveAdminSongs(a){ try{localStorage.setItem('bmms_admin_songs',JSON.stringify(a));}catch(e){} }
-  function mergeIntoAllSongs(){
-    var admin=getAdminSongs(); if(!admin.length) return false;
-    var added=false;
-    admin.forEach(function(ns){
-      if(!allSongs.some(function(x){return (x.title||'')===(ns.title||'');})){
-        allSongs.push({title:ns.title||'',content:ns.desc||'',msg:ns.desc||'',link:ns.link||'',url:ns.link||'',folder:ns.folder||'',book:ns.folder||'',img:ns.img||'',image:ns.img||'',date:ns.date||''});
-        added=true;
-      }
-    });
-    return added;
-  }
-  function refreshView(){
-    try{
-      var modal=document.getElementById('songModal');
-      if(modal && modal.style.display==='flex') return;
-      var sv=document.getElementById('songView');
-      if(sv && sv.style.display!=='none' && curFolder){ openFolder(curFolder); }
-      else { showFolders(); }
-    }catch(e){}
-  }
-  // పేజీ ఓపెన్ అయినప్పుడు - ముందు వచ్చిన Admin పాటలను కలపడం - load() songs.json ను overwrite చేసినా పోకుండా
-  var _t=setInterval(function(){
-    if(typeof allSongs!=='undefined' && allSongs.length){
-      if(mergeIntoAllSongs()){ try{localStorage.setItem('ms_songs',JSON.stringify(allSongs));}catch(e){} refreshView(); }
-      clearInterval(_t);
-    }
-  },1000);
   async function poll(){
     try{
       var r=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1');
@@ -369,18 +351,18 @@ load();
           try{localStorage.setItem('bmms_seen_sync',JSON.stringify(seen));}catch(e){}
           if(p[2]!=='songs') return;
           var data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
-          var admin=getAdminSongs();
+          var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){}
           if(!admin.some(function(x){return x.title===data.title;})){
-            admin.unshift(data); saveAdminSongs(admin);
-          }
-          if(typeof allSongs!=='undefined' && !allSongs.some(function(x){return x.title===data.title;})){
-            allSongs.push({title:data.title||'',content:data.desc||'',msg:data.desc||'',link:data.link||'',url:data.link||'',folder:data.folder||'',book:data.folder||'',img:data.img||'',image:data.img||'',date:data.date||''});
-            try{localStorage.setItem('ms_songs',JSON.stringify(allSongs));}catch(e){}
+            admin.unshift(data);
+            try{localStorage.setItem('bmms_admin_songs',JSON.stringify(admin));}catch(e){}
             got=true;
           }
         }catch(e){}
       });
-      if(got) refreshView();
+      if(got){
+        // కొత్త పాట వచ్చింది - load() ని మళ్ళీ పిలిచి - తుడవకుండా - కలుపుతుంది
+        try{ load(); }catch(e){}
+      }
     }catch(e){}
   }
   setInterval(poll,8000); setTimeout(poll,3000);
