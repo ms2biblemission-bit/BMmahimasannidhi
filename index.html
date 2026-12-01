@@ -295,5 +295,48 @@ setTimeout(()=>{loadTodayUpdates();},2000);
 setTimeout(()=>{loadSponCarousel();},3000);
 prayerRender();
 </script>
+<!-- BMMS SYNC - ONLY ADDED - పాతది ఏమీ తీయలేదు - Admin లో ఎవరు ఏది పెట్టినా Main లోకి రావడానికి -->
+<script>
+const BMMS_SYNC_TOPIC='bmms-sync-all-2026';
+let bmmsSeenMain=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
+async function bmmsMainSync(){
+  try{
+    let r=await fetch('https://ntfy.sh/'+BMMS_SYNC_TOPIC+'/json?since=all&poll=1');
+    let txt=await r.text();
+    let changedPosts=false, changedToday=false;
+    txt.split('\n').filter(Boolean).slice(-30).forEach(l=>{
+      try{
+        let j=JSON.parse(l);
+        if(!j.message||!j.message.startsWith('BMMS_SYNC|'))return;
+        let p=j.message.split('|');
+        if(bmmsSeenMain.includes(p[1]))return;
+        bmmsSeenMain.push(p[1]);
+        if(bmmsSeenMain.length>100) bmmsSeenMain=bmmsSeenMain.slice(-100);
+        localStorage.setItem('bmms_seen_sync',JSON.stringify(bmmsSeenMain));
+        let type=p[2];
+        let data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
+        let map={vakyam:'posts.json',videos:'videos.json',voice:'voice.json',gallery:'gallery.json',kathalu:'kathalu.json',prarthana:'prarthana.json',bommalu:'bommalu.json',songs:'songs.json',books:'books.json'};
+        let file=map[type]; if(!file) return;
+        let mainObj={title:data.title,content:data.desc||'',desc:data.desc||'',date:data.date||new Date().toLocaleDateString('te-IN'),image:data.img||'',img:data.img||'',link:data.link||'',url:data.link||'',audio:data.link||'',folder:data.folder||'',pages:data.pages||undefined};
+        try{
+          let arr=JSON.parse(localStorage.getItem('cache_'+file)||'[]');
+          if(!arr.some(x=>x.title===mainObj.title && (x.content||x.desc)=== (mainObj.content||mainObj.desc))){
+            arr.unshift(mainObj); localStorage.setItem('cache_'+file, JSON.stringify(arr));
+            if(type==='vakyam'){ allPosts.unshift({title:mainObj.title,content:mainObj.content,date:mainObj.date,image:mainObj.image}); try{localStorage.setItem('ms_posts_cache',JSON.stringify(allPosts.slice(0,20)));}catch(e){} changedPosts=true; }
+            changedToday=true;
+          }
+        }catch(e){}
+        try{
+          let arr2=JSON.parse(localStorage.getItem('bmms_main_'+type)||'[]');
+          if(!arr2.some(x=>x.title===data.title)){ arr2.unshift(data); localStorage.setItem('bmms_main_'+type, JSON.stringify(arr2)); }
+        }catch(e){}
+      }catch(e){}
+    });
+    if(changedPosts){ try{renderPosts();}catch(e){} try{loadPosts();}catch(e){} }
+    if(changedToday){ try{loadTodayUpdates();}catch(e){} }
+  }catch(e){}
+}
+setInterval(bmmsMainSync,8000); bmmsMainSync();
+</script>
 </body>
-  </html>
+</html>
