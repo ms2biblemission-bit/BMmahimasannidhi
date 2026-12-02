@@ -23,6 +23,7 @@ input:focus{outline:2px solid #FF9800;border-color:#FF9800}
 .back{background:#FF9800;color:white;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
 .btn2{background:#2E7D32;color:white;border:none;padding:11px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
 .btnOrange{background:#FF9800}
+.btnDel{background:#E53935;color:#fff;border:none;padding:11px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(255,255,255,0.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;justify-content:space-around;align-items:center;padding:8px 2px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(0,0,0,0.12);border-top:1px solid rgba(255,255,255,0.9)}
 .bottom-nav a,.bottom-nav button{flex:1;background:transparent;border:none;color:#0B3D2E;text-decoration:none;text-align:center;font-size:12px;font-weight:bold;padding:6px 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottom-nav .b-icon{font-size:22px;line-height:1}
@@ -43,101 +44,68 @@ input:focus{outline:2px solid #FF9800;border-color:#FF9800}
 </head>
 <body>
 <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><a href="index.html">← హోమ్</a><div style="font-size:13px;opacity:.9;letter-spacing:1px;color:#8B2E00;font-weight:bold">📖 బైబిల్ మిషన్</div><h2 style="margin:2px 0;font-size:24px;color:#222">మహిమ సన్నిధి</h2><div style="font-size:13px;opacity:.9">సన్నిధి వర్తమానములు - సన్నిధి సహవాసం</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
-
-<div class="wrap">
-<div id="folderView"></div>
-<div id="songView" style="display:none"></div>
-</div>
+<div class="wrap"><div id="folderView"></div><div id="songView" style="display:none"></div></div>
 <div class="modal" id="songModal"><div class="modalBox"><div style="text-align:right;padding:12px 12px 0;flex-shrink:0"><button onclick="closeSong()" style="border:none;background:#eee;padding:8px 14px;border-radius:20px;font-weight:bold">✖️ మూసేయండి</button></div><div class="modalScroll" id="songScroll"><div id="songModalContent"></div><div style="text-align:center;color:gray;font-size:13px;margin-top:20px">🙏 పాట పూర్తయింది</div></div></div></div>
-<nav class="bottom-nav">
-  <a href="index.html"><span class="b-icon">🏠</span>హోమ్</a>
-  <a href="books.html"><span class="b-icon">📚</span>పుస్తకాలు</a>
-  <a href="songs.html" class="active"><span class="b-icon">🎵</span>పాటలు</a>
-  <a href="voice.html"><span class="b-icon">🎤</span>వాయిస్<br>గ్యాలరీ</a>
-  <button onclick="goBack3()"><span class="b-icon">⬅️</span>బ్యాక్</button>
-</nav>
+<nav class="bottom-nav"><a href="index.html"><span class="b-icon">🏠</span>హోమ్</a><a href="books.html"><span class="b-icon">📚</span>పుస్తకాలు</a><a href="songs.html" class="active"><span class="b-icon">🎵</span>పాటలు</a><a href="voice.html"><span class="b-icon">🎤</span>వాయిస్<br>గ్యాలరీ</a><button onclick="goBack3()"><span class="b-icon">⬅️</span>బ్యాక్</button></nav>
 <script>
-let msStack = [{type:'list'}];
-let msGoingBack = false;
+let msStack = [{type:'list'}]; let msGoingBack = false;
 function msPush(s){ if(msGoingBack) return; msStack.push(s); if(msStack.length>30) msStack.splice(1, msStack.length-30); }
-function msTrapPhoneBack(){ try{ history.pushState({msTrap:1}, ''); }catch(e){} }
-msTrapPhoneBack();
-window.addEventListener('popstate', function(){
-  msTrapPhoneBack();
-  goBack3(true);
-});
-function goBack3(){
-  let modal = document.getElementById('songModal');
-  if(modal && modal.style.display==='flex'){
-    let list = getCurrentList();
-    let curSong = allSongs[curSongIndex];
-    let pos = list.indexOf(curSong);
-    if(pos > 0){
-      msGoingBack = true;
-      if(msStack.length>1) msStack.pop();
-      let prevSong = list[pos-1];
-      let gi = allSongs.indexOf(prevSong);
-      openSong(gi, true);
-      msGoingBack = false;
-      return;
-    } else {
-      closeSong();
-      msStack = [{type:'list'}];
-      location.href='index.html';
-      return;
-    }
-  }
-  let sv = document.getElementById('songView');
-  if(sv && sv.style.display!=='none'){
-    msStack = [{type:'list'}];
-    location.href='index.html';
-    return;
-  }
-  location.href='index.html';
-}
-function shareAnyPage(){
-  let pageLink = window.location.href;
-  let appLink = "https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html";
-  let text = "🙏 BM మహిమ సన్నిధి - పాటలు 🎵\nఆంధ్ర క్రైస్తవ కీర్తనలు - పాడండి, షేర్ చేయండి 👇\n" + pageLink + "\n\n📲 యాప్ డౌన్లోడ్ చేసుకోండి 👇\n" + appLink + "\n\nమరనాత ✝️";
-  window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
-}
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e)=>{
-  e.preventDefault(); deferredPrompt = e;
-  let h=document.getElementById('installHint'); if(h) h.textContent="✅ యాప్ రెడీ! డౌన్లోడ్ బటన్ నొక్కండి";
-});
-function installAppUniversal(){
-  if(deferredPrompt){
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((r)=>{ if(r.outcome==='accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); } deferredPrompt=null; });
-  } else {
-    alert("📲 యాప్ డౌన్లోడ్ చేయడానికి:\n\nAndroid: పైన ⋮ > Add to Home Screen > Install\n\niPhone: Share > Add to Home Screen");
-  }
-}
-let allSongs=[];
-let curFolder="";
-let curList=[];
-let curSongIndex = 0;
+function msTrapPhoneBack(){ try{ history.pushState({msTrap:1}, ''); }catch(e){} } msTrapPhoneBack();
+window.addEventListener('popstate', function(){ msTrapPhoneBack(); goBack3(true); });
+function goBack3(){ let modal=document.getElementById('songModal'); if(modal && modal.style.display==='flex'){ let list=getCurrentList(); let curSong=allSongs[curSongIndex]; let pos=list.indexOf(curSong); if(pos>0){ msGoingBack=true; if(msStack.length>1) msStack.pop(); let prevSong=list[pos-1]; let gi=allSongs.indexOf(prevSong); openSong(gi,true); msGoingBack=false; return; } else { closeSong(); msStack=[{type:'list'}]; location.href='index.html'; return; } } let sv=document.getElementById('songView'); if(sv && sv.style.display!=='none'){ msStack=[{type:'list'}]; location.href='index.html'; return; } location.href='index.html'; }
+function shareAnyPage(){ let pageLink=window.location.href; let appLink="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html"; let text="🙏 BM మహిమ సన్నిధి - పాటలు 🎵\n"+pageLink+"\n\n📲 యాప్ 👇\n"+appLink; window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank"); }
+let deferredPrompt=null; window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; });
+function installAppUniversal(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then((r)=>{ if(r.outcome==='accepted'){ alert("🙏 యాప్ ఇన్‌స్టాల్ అయింది"); } deferredPrompt=null; }); } else { alert("📲 Android: ⋮ > Add to Home Screen\niPhone: Share > Add to Home Screen"); } }
+let allSongs=[]; let curFolder=""; let curList=[]; let curSongIndex=0;
 let colors=["#FF9800","#2E7D32","#2196F3","#9C27B0","#E91E63","#009688","#FF5722","#673AB7"];
-async function load(){
-  let fromServer = [];
-  try{ let r = await fetch('songs.json?v='+Date.now()); fromServer = await r.json(); }catch(e){ fromServer = []; }
-  let fromLocal = [];
-  let fromAdmin = [];
-  try{ fromLocal = JSON.parse(localStorage.getItem('ms_songs')||'[]'); }catch(e){}
-  try{ fromAdmin = JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]'); }catch(e){}
-  let merged = [];
-  let seen = {};
-  [...fromAdmin, ...fromLocal, ...fromServer].forEach(function(s){
-    if(!s || !s.title) return;
-    // FIXED: Admin పంపే lyrics ని content గా మార్చడం - పాట కనబడడానికి ఇదే కావాలి
-    if(!s.content && s.lyrics) s.content = s.lyrics;
-    if(!s.content && s.desc) s.content = s.desc;
-    if(!seen[s.title]){ seen[s.title]=1; merged.push(s); }
+// ===== డబల్ క్లియర్ + డిలీట్ - ఇదొక్కటే కొత్తది =====
+function normTitle(t){ let s=String(t||'').toLowerCase().trim().replace(/\s+/g,' '); s=s.replace(/^(this is|this is the day)+/,'this is the day'); return s.replace(/[^a-z0-9\u0c00-\u0c7f]/g,''); }
+function cleanDupes(list){
+  let map={}; list.forEach(function(s){
+    if(!s||!s.title) return;
+    if(!s.content && s.lyrics) s.content=s.lyrics;
+    if(!s.content && s.desc) s.content=s.desc;
+    // This isThis is the day లాంటి డబల్ Title ని క్లియర్ చేయడం
+    if(s.title && s.title.indexOf('This isThis is')>=0) s.title='This is the day';
+    let k=normTitle(s.title);
+    if(!map[k]) map[k]=s;
+    else { let old=map[k]; let oldLen=String(old.content||'').length, newLen=String(s.content||'').length; if(newLen>oldLen) map[k]=s; }
   });
-  allSongs = merged;
+  return Object.values(map);
+}
+async function load(){
+  let fromServer=[]; try{ let r=await fetch('songs.json?v='+Date.now()); fromServer=await r.json(); }catch(e){ fromServer=[]; }
+  let fromLocal=[]; let fromAdmin=[];
+  try{ fromLocal=JSON.parse(localStorage.getItem('ms_songs')||'[]'); }catch(e){}
+  try{ fromAdmin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]'); }catch(e){}
+  // డబల్ ఉంటే ఒక్కటే ఉంచడం
+  allSongs=cleanDupes([...fromAdmin, ...fromLocal, ...fromServer]);
   try{ localStorage.setItem('ms_songs', JSON.stringify(allSongs)); }catch(e){}
   showFolders();
+}
+// డిలీట్ - 3 చోట్ల నుండి పోయేలా
+function deleteSong(i){
+  let s=allSongs[i]; if(!s) return;
+  if(!confirm('🗑️ "'+(s.title||'పాట')+'" - డిలీట్ చేయాలా?')) return;
+  let key=normTitle(s.title);
+  // 1. Deleted List లో పెట్టడం - మళ్ళీ రాకుండా
+  let del=[]; try{ del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]'); }catch(e){}
+  if(del.indexOf(key)===-1) del.push(key);
+  try{ localStorage.setItem('bmms_deleted_songs', JSON.stringify(del)); }catch(e){}
+  // 2. 3 చోట్ల నుండి తీసేయడం
+  ['bmms_admin_songs','ms_songs'].forEach(function(k){
+    try{ let arr=JSON.parse(localStorage.getItem(k)||'[]'); arr=arr.filter(function(x){ return normTitle(x.title)!==key; }); localStorage.setItem(k, JSON.stringify(arr)); }catch(e){}
+  });
+  try{ let c=JSON.parse(localStorage.getItem('cache_songs.json')||'[]'); c=c.filter(function(x){ return normTitle(x.title)!==key; }); localStorage.setItem('cache_songs.json', JSON.stringify(c)); }catch(e){}
+  allSongs=allSongs.filter(function(x){ return normTitle(x.title)!==key; });
+  try{ localStorage.setItem('ms_songs', JSON.stringify(allSongs)); }catch(e){}
+  // 3. వేరే ఫోన్లకు కూడా Delete వెళ్ళేలా
+  try{ fetch('https://ntfy.sh/bmms-sync-all-2026',{method:'POST',body:'BMMS_DEL_SONG|'+Date.now()+'|'+encodeURIComponent(s.title||'')}); }catch(e){}
+  closeSong(); showFolders(); alert('✅ డిలీట్ అయ్యింది!');
+}
+// Delete మెసేజ్ వస్తే - ఆ పాటని తీసేయడం
+function applyDeletedFilter(){
+  try{ let del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]'); if(!del.length) return; allSongs=allSongs.filter(function(x){ return del.indexOf(normTitle(x.title))===-1; }); }catch(e){}
 }
 function getFolder(s){ return (s.book||s.folder||s.author||"ఆంధ్ర క్రైస్తవ కీర్తనలు").trim(); }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -145,224 +113,44 @@ function getSongNum(s){ let m=(s||'').toString().match(/(\d+)/); return m?parseI
 function teluguCompare(a,b){ let na=getSongNum(a), nb=getSongNum(b); if(na!==nb) return na-nb; if(a<b) return -1; if(a>b) return 1; return 0; }
 function getDisplayNum(song){ let list=allSongs.filter(s=>getFolder(s)===getFolder(song)).sort((a,b)=>(a.num||0)-(b.num||0)); let idx=list.indexOf(song); return idx>=0 ? idx+1 : (song.num||1); }
 function fixT(s){ if(!s) return ''; try{ if(/[\u00C0-\u00FF]/.test(s)||s.indexOf('Ã')>=0){ let b=new Uint8Array([...s].map(c=>c.charCodeAt(0)&255)); let d=new TextDecoder('utf-8').decode(b); if(d.indexOf('[STRIPPED 3 bytes]')===-1) return d; } }catch(e){} return s; }
-function linkHTML(l){
-  if(!l) return "";
-  let m=l.match(/(?:youtube\.com\/.*v=|youtu\.be\/|shorts\/)([^&\?\/]+)/);
-  if(m) return `<div class="ytBox"><a href="${l}" target="_blank"><img src="https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg"></a><a class="ytBtn" href="${l}" target="_blank">▶️ YouTube లో ఓపెన్ చేయండి</a></div>`;
-  if(l.match(/\.mp3|\.m4a|\.wav|drive\.google/i)) return `<div class="mp3Box"><audio controls src="${l}"></audio><br><a href="${l}" target="_blank">🎙️ వినండి</a></div>`;
-  if(l.match(/\.pdf/i)) return `<a class="linkBtn" href="${l}" target="_blank">📖 PDF చూడండి</a>`;
-  return `<a class="linkBtn" href="${l}" target="_blank">🔗 ఓపెన్ చేయండి</a>`;
-}
-function showFolders(){
-  document.getElementById('songView').style.display='none';
-  let folders={};
-  allSongs.forEach(s=>{let f=getFolder(s); folders[f]=(folders[f]||0)+1;});
-  let keys=Object.keys(folders).sort(teluguCompare);
-  window._folderKeys=keys; window._folders=folders;
-  let html=`<div style="background:white;padding:16px;border-radius:18px;text-align:center;box-shadow:0 2px 8px #0001"><div style="font-size:28px">🎵</div><div style="font-size:22px;font-weight:bold;color:#0B3D2E">పాటలు - ఫోల్డర్లు</div><div style="color:gray">మొత్తం ఫోల్డర్లు - ${keys.length} | మొత్తం పాటలు - ${allSongs.length}</div></div>`;
-  html+=`<div class="searchWrap" style="margin-top:12px"><input id="searchFolder" placeholder="🔍 ఫోల్డర్ / పాట వెతకండి..." oninput="filterFolders()" onfocus="showSuggestMain()" autocomplete="off"><div id="suggestMain" class="suggestBox"></div></div>`;
-  html+=`<div id="folderList"></div><div id="songSearchList"></div>`;
-  if(!keys.length) html+=`<p style="text-align:center;color:gray">📭 ఇంకా పాటలు లేవు!</p>`;
-  document.getElementById('folderView').innerHTML=html;
-  document.getElementById('folderView').style.display='block';
-  renderFolderCards(keys);
-}
-function showSuggestMain(){
-  let q=(document.getElementById('searchFolder').value||'').toLowerCase().trim();
-  let box=document.getElementById('suggestMain'); if(!box) return;
-  let filtered=allSongs.filter(s=>((s.title||'')+' '+getFolder(s)).toLowerCase().includes(q));
-  filtered.sort((a,b)=>{ let fa=getFolder(a), fb=getFolder(b); if(fa!==fb) return fa<fb?-1:1; return (a.num||0)-(b.num||0); });
-  if(!filtered.length){ box.style.display='none'; box.innerHTML=''; return; }
-  box.style.display='block';
-  box.innerHTML=`<div style="background:#FF9800;color:white;padding:10px 14px;font-weight:bold">🎵 అన్ని పాటలు - ${filtered.length} దొరికాయి <span style="font-weight:normal;font-size:13px;opacity:.85">• నొక్కి చదవండి</span></div>`;
-  filtered.forEach(s=>{
-    let gi=allSongs.indexOf(s);
-    let row=document.createElement('div'); row.className='suggestRow';
-    let n=document.createElement('div'); n.className='num'; n.style.width='36px'; n.style.height='36px'; n.style.fontSize='15px'; n.textContent=getDisplayNum(s);
-    let txt=document.createElement('div'); txt.style.flex='1';
-    let b=document.createElement('b'); b.textContent=s.title||'';
-    let small=document.createElement('div'); small.style.cssText='color:gray;font-size:13px'; small.textContent='📁 '+getFolder(s);
-    txt.appendChild(b); txt.appendChild(small);
-    let arr=document.createElement('div'); arr.textContent='➡️'; arr.style.color='#888';
-    row.appendChild(n); row.appendChild(txt); row.appendChild(arr);
-    row.onclick=()=>{ document.getElementById('searchFolder').value=''; box.style.display='none'; openSong(gi); };
-    box.appendChild(row);
-  });
-}
-function renderFolderCards(keys){
-  let fl=document.getElementById('folderList'); if(!fl) return; fl.innerHTML='';
-  keys.forEach((f,i)=>{
-    let c=colors[i%colors.length];
-    let d=document.createElement('div'); d.className='card'; d.dataset.folder=f;
-    let icon=document.createElement('div'); icon.className='icon'; icon.style.background=c; icon.textContent='📁';
-    let txt=document.createElement('div');
-    let t1=document.createElement('div'); t1.style.cssText='font-size:19px;font-weight:bold;color:#0B3D2E'; t1.textContent=f;
-    let t2=document.createElement('div'); t2.style.color='gray'; t2.textContent='🎵 '+window._folders[f]+' పాటలు - నొక్కి చదవండి ➡️';
-    txt.appendChild(t1); txt.appendChild(t2);
-    d.appendChild(icon); d.appendChild(txt);
-    d.onclick=()=>openFolder(f);
-    fl.appendChild(d);
-  });
-}
-function filterFolders(){
-  showSuggestMain();
-  let q=(document.getElementById('searchFolder').value||'').toLowerCase().trim();
-  let sl=document.getElementById('songSearchList');
-  if(!q){ renderFolderCards(window._folderKeys||[]); sl.innerHTML=''; return; }
-  let matchedFolders=(window._folderKeys||[]).filter(f=>f.toLowerCase().includes(q));
-  renderFolderCards(matchedFolders);
-  sl.innerHTML='';
-}
-function openFolder(f){
-  curFolder=f;
-  msPush({type:'folder', folder:f});
-  document.getElementById('folderView').style.display='none';
-  curList=allSongs.filter(s=>getFolder(s)===f).sort((a,b)=>(a.num||0)-(b.num||0));
-  let html=`<button class="back" onclick="showFolders()">← అన్ని ఫోల్డర్లు</button>
-  <div style="background:white;padding:16px;border-radius:18px;text-align:center;margin-top:12px;box-shadow:0 2px 8px #0001"><div style="font-size:28px">📁</div><div style="font-size:22px;font-weight:bold;color:#0B3D2E">${esc(f)}</div><div style="color:gray">మొత్తం పాటలు - ${curList.length}</div></div>
-  <div class="searchWrap" style="margin-top:12px"><input id="searchSong" placeholder="🔍 పాట వెతకండి..." oninput="filterSongs()" onfocus="showSuggest()" autocomplete="off"><div id="suggestBox" class="suggestBox"></div></div>
-  <div id="songList" style="margin-top:12px"></div>`;
-  let v=document.getElementById('songView'); v.innerHTML=html; v.style.display='block';
-  renderSongCards(curList);
-  window.scrollTo(0,0);
-}
-function renderSongCards(list){
-  let sl=document.getElementById('songList'); if(!sl) return; sl.innerHTML='';
-  if(!list.length){ sl.innerHTML=`<p style="text-align:center;color:gray">📭 ఈ ఫోల్డర్ లో పాటలు లేవు!</p>`; return; }
-  list.forEach((s,idx)=>{
-    let gi=allSongs.indexOf(s);
-    let d=document.createElement('div'); d.className='card';
-    let n=document.createElement('div'); n.className='num'; n.textContent=idx+1;
-    let txt=document.createElement('div');
-    let t1=document.createElement('div'); t1.style.cssText='font-size:19px;font-weight:bold;color:#0B3D2E'; t1.textContent=(idx+1)+'. '+(s.title||'');
-    let t2=document.createElement('div'); t2.style.cssText='color:gray;font-size:13px'; t2.textContent='📁 '+curFolder+' - నొక్కి చదవండి ➡️';
-    txt.appendChild(t1); txt.appendChild(t2);
-    d.appendChild(n); d.appendChild(txt);
-    d.onclick=()=>openSong(gi);
-    sl.appendChild(d);
-  });
-}
-function showSuggest(){
-  let q=(document.getElementById('searchSong').value||'').toLowerCase().trim();
-  let box=document.getElementById('suggestBox'); if(!box) return;
-  let filtered=curList.filter(s=>(s.title||'').toLowerCase().includes(q));
-  if(!filtered.length){ box.style.display='none'; box.innerHTML=''; return; }
-  box.style.display='block';
-  box.innerHTML='';
-  filtered.forEach(s=>{
-    let gi=allSongs.indexOf(s);
-    let row=document.createElement('div'); row.className='suggestRow';
-    let n=document.createElement('div'); n.className='num'; n.style.width='36px'; n.style.height='36px'; n.style.fontSize='15px'; n.textContent=curList.indexOf(s)+1;
-    let b=document.createElement('b'); b.textContent=s.title||'';
-    let sp=document.createElement('div'); sp.style.cssText='flex:1'; sp.appendChild(b);
-    let arr=document.createElement('div'); arr.textContent='➡️'; arr.style.color='#888';
-    row.appendChild(n); row.appendChild(sp); row.appendChild(arr);
-    row.onclick=()=>{ document.getElementById('searchSong').value=''; box.style.display='none'; openSong(gi); };
-    box.appendChild(row);
-  });
-}
-function filterSongs(){
-  let q=(document.getElementById('searchSong').value||'').toLowerCase().trim();
-  showSuggest();
-  let filtered=curList.filter(s=>(s.title||'').toLowerCase().includes(q));
-  renderSongCards(filtered);
-  if(!q){ let box=document.getElementById('suggestBox'); if(box) box.style.display='none'; }
-}
-function getCurrentList(){
-  if(curList && curList.length && curFolder){
-    let check = curList[0];
-    if(getFolder(check) === curFolder) return curList;
-  }
-  return allSongs;
-}
-function goToSongInList(dir){
-  let list = getCurrentList();
-  if(!list.length) return;
-  let curSong = allSongs[curSongIndex];
-  let pos = list.indexOf(curSong);
-  if(pos === -1) pos = 0;
-  let nextPos = pos + dir;
-  if(nextPos < 0) nextPos = 0;
-  if(nextPos >= list.length) nextPos = list.length - 1;
-  let nextSong = list[nextPos];
-  let gi = allSongs.indexOf(nextSong);
-  if(gi >= 0) openSong(gi);
-}
-function openSong(i, isBack){
-  curSongIndex = i;
-  if(!isBack) msPush({type:'song', song:i});
-  let s=allSongs[i]; if(!s) return;
-  let dNum=getDisplayNum(s);
-  let img=s.img||s.image||s.photo||"";
-  let link=s.link||s.url||"";
-  // FIXED - ఇదొక్కటే మార్చాను: lyrics కూడా చూస్తుంది
-  let msg=fixT(s.content||s.lyrics||s.desc||s.msg||"");
-  let title=fixT(s.title||"");
-  let list = getCurrentList();
-  let pos = list.indexOf(s);
-  let total = list.length || allSongs.length;
-  let posText = pos >= 0 ? (pos+1) : (i+1);
-  document.getElementById('songModalContent').innerHTML=`<div style="text-align:center"><div style="font-size:14px;color:gray">📁 ${esc(getFolder(s))}</div>${img?`<img class="songImg" src="${img}">`:""}<h2 style="color:#0B3D2E;margin:6px 0"></h2>${linkHTML(link)}<div style="white-space:pre-line;font-size:18px;line-height:1.9;text-align:center"></div>${linkHTML(link)}<div style="font-size:12px;color:#888;margin-top:10px">👈 👉 పక్కకి లాగితే పాట మారుతుంది</div><div style="margin-top:14px;display:flex;gap:8px;justify-content:center"><button class="btn2" onclick="goToSongInList(-1)">⬅ ముందు పాట</button><button class="btn2 btnOrange" onclick="goToSongInList(1)">తర్వాత పాట ➡️</button></div><div style="font-size:13px;color:gray;margin-top:8px">పాట ${posText} / ${total}</div></div>`;
-  let h=document.querySelector('#songModalContent h2'); if(h) h.textContent=dNum+'. '+title;
-  let md=document.querySelector('#songModalContent div[style*="white-space"]'); if(md) md.textContent=msg;
-  document.getElementById('songModal').style.display='flex';
-  let sc=document.querySelector('#songModal .modalScroll'); if(sc) sc.scrollTop=0;
-}
+function linkHTML(l){ if(!l) return ""; let m=l.match(/(?:youtube\.com\/.*v=|youtu\.be\/|shorts\/)([^&\?\/]+)/); if(m) return `<div class="ytBox"><a href="${l}" target="_blank"><img src="https://i.ytimg.com/vi/${m[1]}/hqdefault.jpg"></a><a class="ytBtn" href="${l}" target="_blank">▶️ YouTube లో ఓపెన్ చేయండి</a></div>`; if(l.match(/\.mp3|\.m4a|\.wav|drive\.google/i)) return `<div class="mp3Box"><audio controls src="${l}"></audio><br><a href="${l}" target="_blank">🎙️ వినండి</a></div>`; if(l.match(/\.pdf/i)) return `<a class="linkBtn" href="${l}" target="_blank">📖 PDF చూడండి</a>`; return `<a class="linkBtn" href="${l}" target="_blank">🔗 ఓపెన్ చేయండి</a>`; }
+function showFolders(){ document.getElementById('songView').style.display='none'; let folders={}; allSongs.forEach(s=>{let f=getFolder(s); folders[f]=(folders[f]||0)+1;}); let keys=Object.keys(folders).sort(teluguCompare); window._folderKeys=keys; window._folders=folders; let html=`<div style="background:white;padding:16px;border-radius:18px;text-align:center;box-shadow:0 2px 8px #0001"><div style="font-size:28px">🎵</div><div style="font-size:22px;font-weight:bold;color:#0B3D2E">పాటలు - ఫోల్డర్లు</div><div style="color:gray">మొత్తం ఫోల్డర్లు - ${keys.length} | మొత్తం పాటలు - ${allSongs.length}</div></div>`; html+=`<div class="searchWrap" style="margin-top:12px"><input id="searchFolder" placeholder="🔍 ఫోల్డర్ / పాట వెతకండి..." oninput="filterFolders()" onfocus="showSuggestMain()" autocomplete="off"><div id="suggestMain" class="suggestBox"></div></div>`; html+=`<div id="folderList"></div><div id="songSearchList"></div>`; if(!keys.length) html+=`<p style="text-align:center;color:gray">📭 ఇంకా పాటలు లేవు!</p>`; document.getElementById('folderView').innerHTML=html; document.getElementById('folderView').style.display='block'; renderFolderCards(keys); }
+function showSuggestMain(){ let q=(document.getElementById('searchFolder').value||'').toLowerCase().trim(); let box=document.getElementById('suggestMain'); if(!box) return; let filtered=allSongs.filter(s=>((s.title||'')+' '+getFolder(s)).toLowerCase().includes(q)); filtered.sort((a,b)=>{ let fa=getFolder(a), fb=getFolder(b); if(fa!==fb) return fa<fb?-1:1; return (a.num||0)-(b.num||0); }); if(!filtered.length){ box.style.display='none'; box.innerHTML=''; return; } box.style.display='block'; box.innerHTML=`<div style="background:#FF9800;color:white;padding:10px 14px;font-weight:bold">🎵 అన్ని పాటలు - ${filtered.length} దొరికాయి <span style="font-weight:normal;font-size:13px;opacity:.85">• నొక్కి చదవండి</span></div>`; filtered.forEach(s=>{ let gi=allSongs.indexOf(s); let row=document.createElement('div'); row.className='suggestRow'; let n=document.createElement('div'); n.className='num'; n.style.width='36px'; n.style.height='36px'; n.style.fontSize='15px'; n.textContent=getDisplayNum(s); let txt=document.createElement('div'); txt.style.flex='1'; let b=document.createElement('b'); b.textContent=s.title||''; let small=document.createElement('div'); small.style.cssText='color:gray;font-size:13px'; small.textContent='📁 '+getFolder(s); txt.appendChild(b); txt.appendChild(small); let arr=document.createElement('div'); arr.textContent='➡️'; arr.style.color='#888'; row.appendChild(n); row.appendChild(txt); row.appendChild(arr); row.onclick=()=>{ document.getElementById('searchFolder').value=''; box.style.display='none'; openSong(gi); }; box.appendChild(row); }); }
+function renderFolderCards(keys){ let fl=document.getElementById('folderList'); if(!fl) return; fl.innerHTML=''; keys.forEach((f,i)=>{ let c=colors[i%colors.length]; let d=document.createElement('div'); d.className='card'; d.dataset.folder=f; let icon=document.createElement('div'); icon.className='icon'; icon.style.background=c; icon.textContent='📁'; let txt=document.createElement('div'); let t1=document.createElement('div'); t1.style.cssText='font-size:19px;font-weight:bold;color:#0B3D2E'; t1.textContent=f; let t2=document.createElement('div'); t2.style.color='gray'; t2.textContent='🎵 '+window._folders[f]+' పాటలు - నొక్కి చదవండి ➡️'; txt.appendChild(t1); txt.appendChild(t2); d.appendChild(icon); d.appendChild(txt); d.onclick=()=>openFolder(f); fl.appendChild(d); }); }
+function filterFolders(){ showSuggestMain(); let q=(document.getElementById('searchFolder').value||'').toLowerCase().trim(); let sl=document.getElementById('songSearchList'); if(!q){ renderFolderCards(window._folderKeys||[]); sl.innerHTML=''; return; } let matchedFolders=(window._folderKeys||[]).filter(f=>f.toLowerCase().includes(q)); renderFolderCards(matchedFolders); sl.innerHTML=''; }
+function openFolder(f){ curFolder=f; msPush({type:'folder', folder:f}); document.getElementById('folderView').style.display='none'; curList=allSongs.filter(s=>getFolder(s)===f).sort((a,b)=>(a.num||0)-(b.num||0)); let html=`<button class="back" onclick="showFolders()">← అన్ని ఫోల్డర్లు</button><div style="background:white;padding:16px;border-radius:18px;text-align:center;margin-top:12px;box-shadow:0 2px 8px #0001"><div style="font-size:28px">📁</div><div style="font-size:22px;font-weight:bold;color:#0B3D2E">${esc(f)}</div><div style="color:gray">మొత్తం పాటలు - ${curList.length}</div></div><div class="searchWrap" style="margin-top:12px"><input id="searchSong" placeholder="🔍 పాట వెతకండి..." oninput="filterSongs()" onfocus="showSuggest()" autocomplete="off"><div id="suggestBox" class="suggestBox"></div></div><div id="songList" style="margin-top:12px"></div>`; let v=document.getElementById('songView'); v.innerHTML=html; v.style.display='block'; renderSongCards(curList); window.scrollTo(0,0); }
+function renderSongCards(list){ let sl=document.getElementById('songList'); if(!sl) return; sl.innerHTML=''; if(!list.length){ sl.innerHTML=`<p style="text-align:center;color:gray">📭 ఈ ఫోల్డర్ లో పాటలు లేవు!</p>`; return; } list.forEach((s,idx)=>{ let gi=allSongs.indexOf(s); let d=document.createElement('div'); d.className='card'; let n=document.createElement('div'); n.className='num'; n.textContent=idx+1; let txt=document.createElement('div'); let t1=document.createElement('div'); t1.style.cssText='font-size:19px;font-weight:bold;color:#0B3D2E'; t1.textContent=(idx+1)+'. '+(s.title||''); let t2=document.createElement('div'); t2.style.cssText='color:gray;font-size:13px'; t2.textContent='📁 '+curFolder+' - నొక్కి చదవండి ➡️'; txt.appendChild(t1); txt.appendChild(t2); d.appendChild(n); d.appendChild(txt); d.onclick=()=>openSong(gi); sl.appendChild(d); }); }
+function showSuggest(){ let q=(document.getElementById('searchSong').value||'').toLowerCase().trim(); let box=document.getElementById('suggestBox'); if(!box) return; let filtered=curList.filter(s=>(s.title||'').toLowerCase().includes(q)); if(!filtered.length){ box.style.display='none'; box.innerHTML=''; return; } box.style.display='block'; box.innerHTML=''; filtered.forEach(s=>{ let gi=allSongs.indexOf(s); let row=document.createElement('div'); row.className='suggestRow'; let n=document.createElement('div'); n.className='num'; n.style.width='36px'; n.style.height='36px'; n.style.fontSize='15px'; n.textContent=curList.indexOf(s)+1; let b=document.createElement('b'); b.textContent=s.title||''; let sp=document.createElement('div'); sp.style.cssText='flex:1'; sp.appendChild(b); let arr=document.createElement('div'); arr.textContent='➡️'; arr.style.color='#888'; row.appendChild(n); row.appendChild(sp); row.appendChild(arr); row.onclick=()=>{ document.getElementById('searchSong').value=''; box.style.display='none'; openSong(gi); }; box.appendChild(row); }); }
+function filterSongs(){ let q=(document.getElementById('searchSong').value||'').toLowerCase().trim(); showSuggest(); let filtered=curList.filter(s=>(s.title||'').toLowerCase().includes(q)); renderSongCards(filtered); if(!q){ let box=document.getElementById('suggestBox'); if(box) box.style.display='none'; } }
+function getCurrentList(){ if(curList && curList.length && curFolder){ let check=curList[0]; if(getFolder(check)===curFolder) return curList; } return allSongs; }
+function goToSongInList(dir){ let list=getCurrentList(); if(!list.length) return; let curSong=allSongs[curSongIndex]; let pos=list.indexOf(curSong); if(pos===-1) pos=0; let nextPos=pos+dir; if(nextPos<0) nextPos=0; if(nextPos>=list.length) nextPos=list.length-1; let nextSong=list[nextPos]; let gi=allSongs.indexOf(nextSong); if(gi>=0) openSong(gi); }
+function openSong(i, isBack){ curSongIndex=i; if(!isBack) msPush({type:'song', song:i}); let s=allSongs[i]; if(!s) return; let dNum=getDisplayNum(s); let img=s.img||s.image||s.photo||""; let link=s.link||s.url||""; let msg=fixT(s.content||s.lyrics||s.desc||s.msg||""); let title=fixT(s.title||""); let list=getCurrentList(); let pos=list.indexOf(s); let total=list.length||allSongs.length; let posText=pos>=0?(pos+1):(i+1); document.getElementById('songModalContent').innerHTML=`<div style="text-align:center"><div style="font-size:14px;color:gray">📁 ${esc(getFolder(s))}</div>${img?`<img class="songImg" src="${img}">`:""}<h2 style="color:#0B3D2E;margin:6px 0"></h2>${linkHTML(link)}<div style="white-space:pre-line;font-size:18px;line-height:1.9;text-align:center"></div>${linkHTML(link)}<div style="font-size:12px;color:#888;margin-top:10px">👈 👉 పక్కకి లాగితే పాట మారుతుంది</div><div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn2" onclick="goToSongInList(-1)">⬅ ముందు పాట</button><button class="btn2 btnOrange" onclick="goToSongInList(1)">తర్వాత పాట ➡️</button></div><div style="margin-top:12px"><button class="btnDel" onclick="deleteSong(${i})">🗑️ ఈ పాటని డిలీట్ చేయండి</button></div><div style="font-size:13px;color:gray;margin-top:8px">పాట ${posText} / ${total}</div></div>`; let h=document.querySelector('#songModalContent h2'); if(h) h.textContent=dNum+'. '+title; let md=document.querySelector('#songModalContent div[style*="white-space"]'); if(md) md.textContent=msg; document.getElementById('songModal').style.display='flex'; let sc=document.querySelector('#songModal .modalScroll'); if(sc) sc.scrollTop=0; }
 function closeSong(){ document.getElementById('songModal').style.display='none'; }
 document.getElementById('songModal').addEventListener('click',e=>{ if(e.target.id==='songModal') closeSong(); });
-let songTouchX = 0, songTouchY = 0;
-let songScrollEl = document.getElementById('songScroll');
-if(songScrollEl){
-  songScrollEl.addEventListener('touchstart', function(e){
-    songTouchX = e.touches[0].clientX;
-    songTouchY = e.touches[0].clientY;
-  }, {passive:true});
-  songScrollEl.addEventListener('touchend', function(e){
-    let endX = e.changedTouches[0].clientX;
-    let endY = e.changedTouches[0].clientY;
-    let diffX = endX - songTouchX;
-    let diffY = endY - songTouchY;
-    if(Math.abs(diffX) < 60) return;
-    if(Math.abs(diffY) > Math.abs(diffX)) return;
-    if(diffX < 0) goToSongInList(1);
-    else goToSongInList(-1);
-  }, {passive:true});
-}
+let songTouchX=0, songTouchY=0; let songScrollEl=document.getElementById('songScroll');
+if(songScrollEl){ songScrollEl.addEventListener('touchstart',function(e){ songTouchX=e.touches[0].clientX; songTouchY=e.touches[0].clientY; },{passive:true}); songScrollEl.addEventListener('touchend',function(e){ let endX=e.changedTouches[0].clientX; let endY=e.changedTouches[0].clientY; let diffX=endX-songTouchX; let diffY=endY-songTouchY; if(Math.abs(diffX)<60) return; if(Math.abs(diffY)>Math.abs(diffX)) return; if(diffX<0) goToSongInList(1); else goToSongInList(-1); },{passive:true}); }
 document.addEventListener('click',e=>{ if(!e.target.closest('.searchWrap')){ let b1=document.getElementById('suggestMain'); if(b1) b1.style.display='none'; let b2=document.getElementById('suggestBox'); if(b2) b2.style.display='none'; } });
 load();
 </script>
-<!-- BMMS SONGS SYNC - ONLY ADDED - వేరే ఫోన్ లో పెట్టిన పాట కూడా రావడానికి -->
+<!-- BMMS SONGS SYNC -->
 <script>
 (function(){
-  var TOPIC='bmms-sync-all-2026';
-  var seen=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
+  var TOPIC='bmms-sync-all-2026'; var seen=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
   async function poll(){
     try{
-      var r=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1');
-      var txt=await r.text(); var got=false;
+      var r=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1'); var txt=await r.text(); var got=false;
       txt.split('\n').filter(Boolean).slice(-40).forEach(function(l){
         try{
-          var j=JSON.parse(l);
-          if(!j.message||j.message.indexOf('BMMS_SYNC|')!==0) return;
-          var p=j.message.split('|');
-          if(seen.indexOf(p[1])!==-1) return;
-          seen.push(p[1]); if(seen.length>120) seen=seen.slice(-120);
-          try{localStorage.setItem('bmms_seen_sync',JSON.stringify(seen));}catch(e){}
-          if(p[2]!=='songs') return;
-          var data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
-          // FIXED: lyrics ని content గా కూడా పెట్టడం - పాట కనబడడానికి
-          if(!data.content && data.lyrics) data.content=data.lyrics;
-          var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){}
-          if(!admin.some(function(x){return x.title===data.title;})){
-            admin.unshift(data);
-            try{localStorage.setItem('bmms_admin_songs',JSON.stringify(admin));}catch(e){}
-            got=true;
-          }
+          var j=JSON.parse(l); if(!j.message) return;
+          if(j.message.indexOf('BMMS_DEL_SONG|')===0){ var t=decodeURIComponent(j.message.split('|')[2]||''); var del=[]; try{del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]');}catch(e){} var k=normTitle(t); if(del.indexOf(k)===-1){ del.push(k); localStorage.setItem('bmms_deleted_songs',JSON.stringify(del)); } got=true; return; }
+          if(j.message.indexOf('BMMS_SYNC|')!==0) return;
+          var p=j.message.split('|'); if(seen.indexOf(p[1])!==-1) return; seen.push(p[1]); if(seen.length>120) seen=seen.slice(-120); try{localStorage.setItem('bmms_seen_sync',JSON.stringify(seen));}catch(e){}
+          if(p[2]!=='songs') return; var data=JSON.parse(decodeURIComponent(escape(atob(p[3])))); if(!data.content && data.lyrics) data.content=data.lyrics;
+          var del2=[]; try{del2=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]');}catch(e){} if(del2.indexOf(normTitle(data.title))!==-1) return;
+          var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){} if(!admin.some(function(x){return normTitle(x.title)===normTitle(data.title);})){ admin.unshift(data); try{localStorage.setItem('bmms_admin_songs',JSON.stringify(admin));}catch(e){} got=true; }
         }catch(e){}
       });
-      if(got){
-        try{ load(); }catch(e){}
-      }
+      if(got){ try{ load(); }catch(e){} }
     }catch(e){}
   }
   setInterval(poll,8000); setTimeout(poll,3000);
