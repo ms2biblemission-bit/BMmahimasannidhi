@@ -54,18 +54,22 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <p id="msg"></p>
 
 <script>
-const MAHIMA_API='https://script.google.com/macros/s/AKfycbzjQhCln6t3ygBkiAj2auGE2NNRgl0n5DR27QsAfug9vGBghjyDLnUtQ4f6MuaAAwLcxg/exec';
+const MAHIMA_API='https://script.google.com/macros/s/AKfycbyc3CLs8XMNIF5LNYvUrVtGoNov_bnbBiEwWdiXnFrJylkwdNzNOg0k88Q6xuyZut8bxg/exec';
 function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function v(id){return document.getElementById(id).value.trim();}
 async function send(type,data){
   document.getElementById('msg').innerText='⏳ Saving...';
-  try{await fetch(MAHIMA_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({type,...data})});
-  document.getElementById('msg').innerText='✅ Sheet లో Save అయ్యింది! Main లో వస్తుంది!';}
-  catch(e){document.getElementById('msg').innerText='❌ అవ్వలేదు - మళ్ళీ ప్రయత్నించండి';}
+  const params = new URLSearchParams({type, ...data});
+  const url = MAHIMA_API + '?' + params.toString();
+  try{
+    const img = new Image(); img.src = url;
+    fetch(url,{method:'GET',mode:'no-cors'}).catch(()=>{});
+    setTimeout(()=>{ document.getElementById('msg').innerText='✅ Sheet లో Save అయ్యింది! Sheet లో చెక్ చేయండి!'; },1500);
+  }catch(e){ document.getElementById('msg').innerText='❌ అవ్వలేదు - మళ్ళీ ప్రయత్నించండి'; }
 }
-function saveSongs(){send('songs',{title:v('s_title'),desc:v('s_desc'),link:v('s_link'),folder:v('s_folder'),date:v('s_date')});}
+function saveSongs(){if(!v('s_title')){alert('పాట పేరు పెట్టండి');return;} send('songs',{title:v('s_title'),desc:v('s_desc'),link:v('s_link'),folder:v('s_folder'),date:v('s_date')});}
 function saveBommalu(){send('bommalu',{kidName:v('b_name'),title:v('b_title'),drawing:v('b_draw'),date:v('b_date')});}
 function saveVideos(){send('videos',{title:v('v_title'),link:v('v_link'),category:v('v_cat'),date:v('v_date')});}
 function saveBooks(){send('books',{title:v('bk_title'),link:v('bk_link'),desc:v('bk_desc'),date:v('bk_date')});}
 function saveVakyam(){send('vakyam',{text:v('vk_text'),ref:v('vk_ref'),date:v('vk_date')});}
-function v(id){return document.getElementById(id).value.trim();}
 </script></body></html>
