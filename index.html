@@ -295,7 +295,7 @@ setTimeout(()=>{loadTodayUpdates();},2000);
 setTimeout(()=>{loadSponCarousel();},3000);
 prayerRender();
 </script>
-<!-- BMMS SYNC - ONLY ADDED - పాతది ఏమీ తీయలేదు - Admin లో ఎవరు ఏది పెట్టినా Main లోకి రావడానికి -->
+<!-- BMMS SYNC - ONLY ADDED - పాతది ఏమీ తీయలేదు - Admin లో ఎవరు ఏది పెట్టినా Main లోకి రావడానికి - FIXED: lyrics ఇప్పుడు వస్తుంది -->
 <script>
 const BMMS_SYNC_TOPIC='bmms-sync-all-2026';
 let bmmsSeenMain=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
@@ -317,10 +317,11 @@ async function bmmsMainSync(){
         let data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
         let map={vakyam:'posts.json',videos:'videos.json',voice:'voice.json',gallery:'gallery.json',kathalu:'kathalu.json',prarthana:'prarthana.json',bommalu:'bommalu.json',songs:'songs.json',books:'books.json'};
         let file=map[type]; if(!file) return;
-        let mainObj={title:data.title,content:data.desc||'',desc:data.desc||'',date:data.date||new Date().toLocaleDateString('te-IN'),image:data.img||'',img:data.img||'',link:data.link||'',url:data.link||'',audio:data.link||'',folder:data.folder||'',pages:data.pages||undefined};
+        // FIXED: పాట మొత్తం lyrics ను content లో పెట్టాం - ఇదొక్కటే మార్పు
+        let mainObj={title:data.title,content:data.lyrics||data.desc||'',lyrics:data.lyrics||'',desc:data.desc||'',date:data.date||new Date().toLocaleDateString('te-IN'),image:data.img||'',img:data.img||'',link:data.link||'',url:data.link||'',audio:data.link||'',folder:data.folder||'',pages:data.pages||undefined};
         try{
           let arr=JSON.parse(localStorage.getItem('cache_'+file)||'[]');
-          if(!arr.some(x=>x.title===mainObj.title && (x.content||x.desc)=== (mainObj.content||mainObj.desc))){
+          if(!arr.some(x=>x.title===mainObj.title && (x.content||x.desc)===(mainObj.content||mainObj.desc))){
             arr.unshift(mainObj); localStorage.setItem('cache_'+file, JSON.stringify(arr));
             if(type==='vakyam'){ allPosts.unshift({title:mainObj.title,content:mainObj.content,date:mainObj.date,image:mainObj.image}); try{localStorage.setItem('ms_posts_cache',JSON.stringify(allPosts.slice(0,20)));}catch(e){} changedPosts=true; }
             changedToday=true;
