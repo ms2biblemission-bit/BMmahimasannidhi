@@ -57,7 +57,6 @@ input:focus{outline:2px solid #FF9800;border-color:#FF9800}
   <button onclick="goBack3()"><span class="b-icon">⬅️</span>బ్యాక్</button>
 </nav>
 <script>
-// ===== బ్యాక్ - పాట 4 -> 3 -> 2 -> 1 -> హోమ్ - ఫోన్ బ్యాక్ కి కూడా =====
 let msStack = [{type:'list'}];
 let msGoingBack = false;
 function msPush(s){ if(msGoingBack) return; msStack.push(s); if(msStack.length>30) msStack.splice(1, msStack.length-30); }
@@ -74,7 +73,6 @@ function goBack3(){
     let curSong = allSongs[curSongIndex];
     let pos = list.indexOf(curSong);
     if(pos > 0){
-      // 4 -> 3, 3 -> 2 : పాట మాత్రమే మార్చు
       msGoingBack = true;
       if(msStack.length>1) msStack.pop();
       let prevSong = list[pos-1];
@@ -83,14 +81,12 @@ function goBack3(){
       msGoingBack = false;
       return;
     } else {
-      // పాట 1 లో ఉంటే -> మూసి హోమ్ కి
       closeSong();
       msStack = [{type:'list'}];
       location.href='index.html';
       return;
     }
   }
-  // ఫోల్డర్ లో పాటల లిస్ట్ లో ఉంటే -> హోమ్ కి (మధ్యలో అన్నీ కనబడకూడదు)
   let sv = document.getElementById('songView');
   if(sv && sv.style.display!=='none'){
     msStack = [{type:'list'}];
@@ -99,7 +95,6 @@ function goBack3(){
   }
   location.href='index.html';
 }
-
 function shareAnyPage(){
   let pageLink = window.location.href;
   let appLink = "https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html";
@@ -135,6 +130,9 @@ async function load(){
   let seen = {};
   [...fromAdmin, ...fromLocal, ...fromServer].forEach(function(s){
     if(!s || !s.title) return;
+    // FIXED: Admin పంపే lyrics ని content గా మార్చడం - పాట కనబడడానికి ఇదే కావాలి
+    if(!s.content && s.lyrics) s.content = s.lyrics;
+    if(!s.content && s.desc) s.content = s.desc;
     if(!seen[s.title]){ seen[s.title]=1; merged.push(s); }
   });
   allSongs = merged;
@@ -297,7 +295,8 @@ function openSong(i, isBack){
   let dNum=getDisplayNum(s);
   let img=s.img||s.image||s.photo||"";
   let link=s.link||s.url||"";
-  let msg=fixT(s.content||s.msg||"");
+  // FIXED - ఇదొక్కటే మార్చాను: lyrics కూడా చూస్తుంది
+  let msg=fixT(s.content||s.lyrics||s.desc||s.msg||"");
   let title=fixT(s.title||"");
   let list = getCurrentList();
   let pos = list.indexOf(s);
@@ -351,6 +350,8 @@ load();
           try{localStorage.setItem('bmms_seen_sync',JSON.stringify(seen));}catch(e){}
           if(p[2]!=='songs') return;
           var data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
+          // FIXED: lyrics ని content గా కూడా పెట్టడం - పాట కనబడడానికి
+          if(!data.content && data.lyrics) data.content=data.lyrics;
           var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){}
           if(!admin.some(function(x){return x.title===data.title;})){
             admin.unshift(data);
@@ -360,7 +361,6 @@ load();
         }catch(e){}
       });
       if(got){
-        // కొత్త పాట వచ్చింది - load() ని మళ్ళీ పిలిచి - తుడవకుండా - కలుపుతుంది
         try{ load(); }catch(e){}
       }
     }catch(e){}
@@ -369,4 +369,4 @@ load();
 })();
 </script>
 </body>
-  </html>
+</html>
