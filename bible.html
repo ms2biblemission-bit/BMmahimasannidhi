@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"><title>📖 Bible - Telugu + English | BM మహిమ సన్నిధి</title><meta name="theme-color" content="#0B3D2E">
-<link rel="preconnect" href="https://wordproject.org">
+<link rel="preconnect" href="https://bible-api.com">
 <style>*{box-sizing:border-box}body{font-family:sans-serif;background:#E8F5E9;margin:0;padding-bottom:90px} .top{position:sticky;top:0;background:#0B3D2E;color:#fff;padding:12px;text-align:center;z-index:10} .top b{font-size:18px} .top small{display:block;font-size:12px;opacity:.9}
 .books{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px} .book{background:#fff;border-radius:14px;padding:12px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.08);border:1px solid #DCEEDB} .book b{font-size:14px;color:#0B3D2E;display:block} .book small{color:#888;font-size:11px}
 .chaps{display:flex;flex-wrap:wrap;gap:8px;padding:10px} .chaps button{width:52px;height:52px;border-radius:12px;border:1px solid #C8A96A;background:#FFF8E1;font-weight:bold;font-size:17px;cursor:pointer;touch-action:manipulation}
@@ -16,7 +16,7 @@
 #frameWrap iframe{display:block;border:none;background:#fff;transform-origin:top left}
 .saved-item{background:#fff;margin:8px 10px;padding:12px;border-radius:12px;border:1px solid #DCEEDB;display:flex;gap:8px;align-items:center} .saved-item b{flex:1;color:#0B3D2E}
 </style></head><body>
-<div class="top"><b>📖 Bible - తెలుగు + English</b><small>BM Mahima Sannidhi 🙏</small><small id="verInfo" style="font-size:11px;opacity:.8">తెలుగు + English</small><div><button class="langbtn" id="btnTe" onclick="setLang('te')" style="background:#FFD54F;color:#000">తెలుగు</button><button class="langbtn" id="btnEn" onclick="setLang('en')" style="background:#fff;color:#000">English</button><button class="langbtn" onclick="showSaved()" style="background:#fff;color:#000">🔖 Saved</button></div></div>
+<div class="top"><b>📖 Bible - తెలుగు + English</b><small>BM Mahima Sannidhi 🙏</small><small id="verInfo" style="font-size:11px;opacity:.8">తెలుగు + English KJV</small><div><button class="langbtn" id="btnTe" onclick="setLang('te')" style="background:#FFD54F;color:#000">తెలుగు</button><button class="langbtn" id="btnEn" onclick="setLang('en')" style="background:#fff;color:#000">English</button><button class="langbtn" onclick="showSaved()" style="background:#fff;color:#000">🔖 Saved</button></div></div>
 <input class="search" id="bSearch" placeholder="🔍 Search Book... Genesis / ఆదికాండం" oninput="renderBooks()">
 <div id="savedBox" style="display:none"></div>
 <div id="bookList"></div>
@@ -45,10 +45,11 @@ const OFFLINE_EN = {
 "GEN_1": ["In the beginning God created the heaven and the earth.","And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.","And God said, Let there be light: and there was light.","And God saw the light, that it was good: and God divided the light from the darkness.","And God called the light Day, and the darkness he called Night. And the evening and the morning were the first day."],
 "PSA_23": ["The LORD is my shepherd; I shall not want.","He maketh me to lie down in green pastures: he leadeth me beside the still waters.","He restoreth my soul: he leadeth me in the paths of righteousness for his name's sake.","Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me; thy rod and thy staff they comfort me."]
 };
-let LANG='te';
-function setLang(l){ LANG=l; document.getElementById('btnTe').style.background=l=='te'?'#FFD54F':'#fff'; document.getElementById('btnEn').style.background=l=='en'?'#FFD54F':'#fff'; if(document.getElementById('curBar').style.display=='block'){ loadChapter(); } }
+// కవర్ పేజీ నుండి ?lang=en వస్తే English లోనే ఓపెన్ అవుతుంది
+let _lp = new URLSearchParams(location.search).get('lang');
+let LANG = (_lp==='en') ? 'en' : 'te';
+function setLang(l){ LANG=l; try{ localStorage.setItem('ms_bible_lang', l); }catch(e){} document.getElementById('btnTe').style.background=l=='te'?'#FFD54F':'#fff'; document.getElementById('btnEn').style.background=l=='en'?'#FFD54F':'#fff'; if(document.getElementById('curBar').style.display=='block'){ loadChapter(); } }
 let curBook = 0, curChap = 1, lastEn=[], reqId=0;
-let EN_DATA=null, EN_FILE='en_kjv', DATA_LOADING=null;
 let ZOOM = parseFloat(localStorage.getItem('ms_bible_zoom')||'1') || 1;
 function getBookmarks(){ try{ return JSON.parse(localStorage.getItem('ms_bible_bookmarks')||'[]'); }catch(e){ return []; } }
 function saveBookmarks(a){ try{ localStorage.setItem('ms_bible_bookmarks', JSON.stringify(a)); }catch(e){} }
@@ -114,47 +115,10 @@ function goChap(c){
   document.getElementById('verseList').innerHTML='';
   loadChapter();
 }
-async function fetchJSON(url, ms=30000){
+async function fetchJSON(url, ms=20000){
   let c=new AbortController(); let t=setTimeout(()=>c.abort(), ms);
   try{ let r=await fetch(url,{signal:c.signal}); clearTimeout(t); if(!r.ok) return null; return await r.json(); }
   catch(e){ clearTimeout(t); return null; }
-}
-async function loadBibles(){
-  if(DATA_LOADING) return DATA_LOADING;
-  DATA_LOADING = (async()=>{
-    try{
-      let idx = await fetchJSON('https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/index.json', 30000);
-      let arr = Array.isArray(idx) ? idx : (idx ? Object.values(idx) : []);
-      let enEntry = arr.find(x=> JSON.stringify(x).toLowerCase().includes('en_kjv') || JSON.stringify(x).toLowerCase().includes('king james'));
-      if(enEntry) EN_FILE = (enEntry.id||enEntry.file||'en_kjv') + (String(enEntry.id||'').endsWith('.json')?'':'.json');
-      document.getElementById('verInfo').textContent = 'English: '+EN_FILE;
-    }catch(e){ if(!EN_FILE) EN_FILE='en_kjv.json'; }
-    let en = await fetchJSON('https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/'+EN_FILE, 60000);
-    if(en) EN_DATA = en;
-    document.getElementById('verInfo').textContent = 'English: '+EN_FILE + (EN_DATA?' ✅':' ❌');
-    return true;
-  })();
-  return DATA_LOADING;
-}
-function getChapter(data, bookIdx, chap){
-  if(!data || !Array.isArray(data)) return null;
-  let b = BOOKS[bookIdx];
-  let want = [b[5], b[3].toLowerCase(), b[1].toLowerCase()];
-  if(bookIdx===42) want = ['jn','john','jhn'];
-  if(bookIdx===31) want = ['jnh','jon','jonah'];
-  let found = null;
-  for(let w of want){
-    found = data.find(x=> String(x.abbrev||'').toLowerCase()===w || String(x.name||'').toLowerCase()===w);
-    if(found) break;
-  }
-  if(!found){ found = data[bookIdx]; }
-  if(!found || !Array.isArray(found.chapters)) return null;
-  let ch = found.chapters[chap-1];
-  if(!ch) return null;
-  return ch.map((v,i)=>{
-    if(typeof v==='string') return {n:i+1, t: cleanText(v)};
-    return {n: parseInt(v.verse||v.number|| (i+1)), t: cleanText(v.text||v.content||'')};
-  }).filter(x=>x.t);
 }
 async function loadChapter(){
   let myId = ++reqId;
@@ -166,13 +130,14 @@ async function loadChapter(){
     setTimeout(applyZoom, 100);
     return;
   }
+  // ===== ENGLISH KJV - కొత్త API - bible-api.com =====
   let key=b[3]+'_'+curChap;
-  document.getElementById('loadMsg').innerHTML='⏳ '+b[1]+' '+curChap+' Loading... 🙏';
+  document.getElementById('loadMsg').innerHTML='⏳ '+b[1]+' '+curChap+' Loading KJV... 🙏';
   let cacheKey=`ms_bible_en_${curBook}_${curChap}`;
   let cached=null; try{ cached=JSON.parse(localStorage.getItem(cacheKey)||'null'); }catch(e){}
   if(cached && cached.en && cached.en.length && myId===reqId){
     lastEn=cached.en; renderVerses(lastEn);
-    document.getElementById('loadMsg').textContent='✅ Offline - Saved'; return;
+    document.getElementById('loadMsg').textContent='✅ KJV - '+b[1]+' '+curChap+' - Offline Saved'; return;
   }
   let hasOffline = !!OFFLINE_EN[key];
   if(hasOffline && myId===reqId){
@@ -180,23 +145,35 @@ async function loadChapter(){
     renderVerses(lastEn);
     document.getElementById('loadMsg').textContent='⏳ First verses - Full chapter coming...';
   }
-  document.getElementById('loadMsg').innerHTML='⏳ Bible file loading... First time wait 10 seconds 🙏';
-  await loadBibles();
+  // 1st try: bible-api.com - KJV
+  let apiUrl = 'https://bible-api.com/' + encodeURIComponent(b[1] + ' ' + curChap) + '?translation=kjv';
+  let data = await fetchJSON(apiUrl, 20000);
   if(myId!==reqId) return;
-  let en = getChapter(EN_DATA, curBook, curChap);
-  if(myId!==reqId) return;
-  if(en && en.length){
+  if(data && Array.isArray(data.verses) && data.verses.length){
+    let en = data.verses.map(v=>({n:v.verse, t: cleanText(v.text)}));
     lastEn=en;
     try{ localStorage.setItem(cacheKey, JSON.stringify({en:lastEn})); }catch(e){}
     renderVerses(lastEn);
     document.getElementById('loadMsg').textContent='✅ '+b[1]+' '+curChap+' - '+en.length+' Verses - English KJV - Saved';
+    document.getElementById('verInfo').textContent='English: KJV ✅';
+    return;
+  }
+  // 2nd try: bolls.life KJV
+  let bolls = await fetchJSON('https://bolls.life/get-text/KJV/' + (curBook+1) + '/' + curChap + '/', 20000);
+  if(myId!==reqId) return;
+  if(bolls && Array.isArray(bolls) && bolls.length){
+    let en = bolls.map(v=>({n:v.pk, t: cleanText(v.text)}));
+    lastEn=en;
+    try{ localStorage.setItem(cacheKey, JSON.stringify({en:lastEn})); }catch(e){}
+    renderVerses(lastEn);
+    document.getElementById('loadMsg').textContent='✅ '+b[1]+' '+curChap+' - KJV - Saved';
     return;
   }
   if(hasOffline){
     document.getElementById('loadMsg').innerHTML='✅ Showing first verses<br><button class="retrybtn" onclick="loadChapter()">🔄 Try Again</button>';
     return;
   }
-  document.getElementById('loadMsg').innerHTML='⚠️ Server not responding - Turn on Net<br><button class="retrybtn" onclick="loadChapter()">🔄 Try Again</button>';
+  document.getElementById('loadMsg').innerHTML='⚠️ Net లేదు / Server Slow - మళ్ళీ ప్రయత్నించండి<br><button class="retrybtn" onclick="loadChapter()">🔄 Try Again</button>';
 }
 function renderVerses(en){
   let b=BOOKS[curBook];
@@ -215,6 +192,8 @@ function renderVerses(en){
 function prevChap(){ if(curChap>1){ goChap(curChap-1); } else if(curBook>0){ curBook--; goChap(BOOKS[curBook][2]); } }
 function nextChap(){ if(curChap<BOOKS[curBook][2]){ goChap(curChap+1); } else if(curBook<BOOKS.length-1){ curBook++; goChap(1); } }
 function shareVerse(n){ let b=BOOKS[curBook]; let verses=document.querySelectorAll('.verse'); let txt=''; verses.forEach(v=>{ if(v.querySelector('.ref') && v.querySelector('.ref').textContent.includes(':'+n)) txt=v.innerText; }); window.open('https://wa.me/?text='+encodeURIComponent('🙏 '+b[1]+' '+curChap+':'+n+'\n\n'+txt+'\n\n📖 BM Mahima Sannidhi\nhttps://ms2biblemission-bit.github.io/BMmahimasannidhi/bible.html'),'_blank'); }
+// మొదటి లోడ్ - lang param / saved lang
+(function(){ let s=null; try{ s=localStorage.getItem('ms_bible_lang'); }catch(e){} if(!_lp && s) LANG=s; document.getElementById('btnTe').style.background=LANG=='te'?'#FFD54F':'#fff'; document.getElementById('btnEn').style.background=LANG=='en'?'#FFD54F':'#fff'; })();
 renderBooks();
 applyZoom();
 </script></body></html>
