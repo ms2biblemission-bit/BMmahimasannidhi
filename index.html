@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -21,8 +22,6 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .fb-nav a,.fb-nav button{flex:1;text-align:center;text-decoration:none;color:#666;background:none;border:none;font-size:12px;cursor:pointer;padding:8px 2px 10px;border-bottom:3px solid transparent}
 .fb-nav a.active,.fb-nav button.active{color:#7A0C1D;border-bottom:3px solid #7A0C1D}
 .fb-nav .ic{font-size:24px;display:block;line-height:1}
-.fb-nav .badge{position:relative;display:inline-block}
-.fb-nav .badge i{position:absolute;top:-6px;right:-14px;background:#E53935;color:#fff;font-size:10px;padding:2px 6px;border-radius:12px;font-style:normal}
 .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300}
 .drawer.open{display:block}
 .drawerBox{background:#fff;width:82%;max-width:320px;height:100%;overflow-y:auto}
@@ -124,7 +123,7 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* === లైట్ బ్లూ - ఫైనల్ - SOS + Install పక్కపక్కనే === */
+/* === లైట్ బ్లూ - ఫైనల్ === */
 #newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
 #newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
 #newCover .sub{color:#333;font-size:12px}
@@ -144,10 +143,27 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 #newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
 #newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
 @keyframes scrollNew{to{transform:translateX(-100%)}}
+/* === 3,4,6 - Birthday + Bible Tracker + Voice === */
+.bday-box{background:#FFF3E0;border:2px solid #FF7043;border-radius:16px;padding:14px;margin:12px}
+.bday-box h3{margin:0 0 8px;color:#D84315}
+.bday-box input,.bday-box select{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0;font-size:15px}
+.bday-box button{width:100%;background:#FF7043;color:#fff;border:none;padding:12px;border-radius:20px;font-size:16px;margin-top:6px}
+.bday-item{background:#fff;border:1px solid #FFCCBC;border-radius:12px;padding:10px;margin-top:8px;display:flex;gap:10px;align-items:center}
+.bday-item b{flex:1;color:#BF360C}
+.track-box{background:#E8F5E9;border:2px solid #2E7D32;border-radius:16px;padding:14px;margin:12px;text-align:center}
+.track-box h3{margin:0;color:#1B5E20}
+.track-fire{font-size:48px;margin:8px 0}
+.track-box button{width:100%;background:#2E7D32;color:#fff;border:none;padding:14px;border-radius:20px;font-size:17px}
+.track-badge{background:#FFD54F;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;margin-top:8px}
+.voice-box{background:#F3E5F5;border:2px solid #7B1FA2;border-radius:16px;padding:14px;margin:12px;text-align:center}
+.voice-box h3{margin:0;color:#4A148C}
+.voice-box button{padding:12px 18px;border:none;border-radius:20px;font-size:15px;margin:6px 4px}
+.voice-box .rec{background:#E53935;color:#fff}
+.voice-box .stop{background:#222;color:#fff}
+.voice-box .send{background:#25D366;color:#fff;width:100%}
 </style>
 </head>
 <body>
-<!-- === లైట్ బ్లూ మొదటి పేజీ - START === -->
 <div id="newCover">
   <h1>BM Mahima Sannidhi</h1>
   <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
@@ -168,7 +184,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
   <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
   <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
 </div>
-<!-- === లైట్ బ్లూ మొదటి పేజీ - END === -->
 <div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
 <div class="fb-nav" id="fbNav">
 <a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
@@ -196,6 +211,36 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 <div id="page-home" class="page active">
 <div class="search-wrap"><input class="search" id="searchBox" placeholder="🔍 వెతకండి..." oninput="globalSearch()"><div id="globalResult" style="display:none;margin-top:8px"></div></div>
 <div id="todayUpdatesBox" class="today-box"><h3>📣 లాస్ట్ అప్డేట్</h3><div id="todayUpdatesList" style="font-size:14px;color:#222;text-align:center;padding:8px">🙏 లాస్ట్ అప్డేట్ వస్తోంది...</div></div>
+<div class="bday-box">
+  <h3>🎂 పుట్టినరోజు / పెళ్ళిరోజు ప్రార్థన</h3>
+  <div id="todayBday" style="font-size:14px;color:#555">🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు</div>
+  <input id="bdayName" placeholder="👤 పేరు - ఉదా: రాజు">
+  <select id="bdayType"><option value="🎂 పుట్టినరోజు">🎂 పుట్టినరోజు</option><option value="💍 పెళ్ళిరోజు">💍 పెళ్ళిరోజు</option></select>
+  <input id="bdayDate" type="date">
+  <button onclick="saveBday()">✅ నమోదు చేయండి</button>
+  <div id="bdayList"></div>
+</div>
+<div class="track-box">
+  <h3>📖 బైబిల్ చదివారా?</h3>
+  <div class="track-fire" id="trackFire">📖</div>
+  <div style="font-size:18px"><b id="trackStreak">0 రోజులు</b> <span style="font-size:13px;color:#555">కంటిన్యూగా చదివారు</span></div>
+  <div id="trackBadge"></div>
+  <button onclick="markBibleRead()" style="margin-top:10px">✅ నేను ఈరోజు బైబిల్ చదివాను</button>
+  <div id="trackMsg" style="font-size:13px;color:#2E7D32;margin-top:6px"></div>
+</div>
+<div class="voice-box">
+  <h3>🎤 పాట పాడి పంపండి</h3>
+  <p style="font-size:13px;color:#555;margin:4px 0">మీరే పాట పాడండి - అందరూ వింటారు 🙏</p>
+  <input id="voiceName" placeholder="👤 మీ పేరు" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0">
+  <div>
+    <button class="rec" onclick="startVoiceRec()">🔴 రికార్డ్</button>
+    <button class="stop" onclick="stopVoiceRec()">⏹️ ఆపండి</button>
+  </div>
+  <div id="voiceStatus" style="font-size:13px;color:#7B1FA2;margin:6px 0">🎤 రికార్డ్ నొక్కి పాడండి</div>
+  <audio id="voicePlayer" controls style="width:100%;display:none"></audio>
+  <button class="send" onclick="sendVoiceToAdmin()" style="display:none" id="voiceSendBtn">💚 అడ్మిన్ కి పంపండి</button>
+  <div id="voiceList"></div>
+</div>
 <div onclick="showPage('more');setTimeout(()=>document.getElementById('installBtn').click(),300)" style="background:#0A1A5C;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer"><div style="font-size:32px">📲</div><div style="color:#fff;font-size:20px">📲 యాప్ డౌన్లోడ్ చేసుకోండి</div><div style="color:#FFE082;font-size:13px;margin-top:4px">ఇక్కడ నొక్కండి 👆 - ఫోన్ లో యాప్ వస్తుంది</div></div>
 <div class="kids-btn" onclick="location.href='kids.html'"><div style="font-size:32px">👶</div><div style="color:#fff;font-size:22px">👶 పిల్లల ప్రపంచం</div><div style="color:#FFE082;font-size:13px;margin-top:4px">కలరింగ్ + బైబిల్ హీరోలు 👆 నొక్కండి</div></div>
 <div class="spon-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#7A0C1D;font-size:15px">🙏 మన స్పాన్సర్స్ 🌐</b><a href="sponsors.html" style="font-size:12px">రేట్స్ చూడండి 👉</a></div><div class="spon-scroll" id="sponScroll"><div style="padding:14px;text-align:center;width:100%;color:#222">🙏 యాడ్స్ లోడ్ అవుతున్నాయి...</div></div><div class="spon-dots" id="sponDots"></div><div style="text-align:center;margin-top:8px"><a href="sponsors.html" style="background:#FFD54F;color:#222;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">👉 Sponsors చూడండి</a> <a href="https://wa.me/919885579798?text=🙏%20మా%20యాడ్%20BM%20App%20లో%20పెట్టాలి" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">💰 మీ యాడ్ ₹100 నుండి</a></div></div>
@@ -393,6 +438,89 @@ const versesNew = [
   "ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను"
 ];
 document.getElementById('dailyNew').textContent = "📖 Daily Verse: " + versesNew[new Date().getDate() % versesNew.length] + "  •  ఆదివారం ప్రార్థన సభ - ఉదయం 10 గంటలకు  •  ";
+</script>
+<script>
+// ===== 3. BIRTHDAY =====
+function getBdays(){ try{ return JSON.parse(localStorage.getItem('ms_bdays')||'[]'); }catch(e){ return []; } }
+function saveBday(){
+  let n=document.getElementById('bdayName').value.trim();
+  let t=document.getElementById('bdayType').value;
+  let d=document.getElementById('bdayDate').value;
+  if(!n||!d){ alert('🙏 పేరు + తేదీ పెట్టండి'); return; }
+  let arr=getBdays(); arr.push({name:n,type:t,date:d});
+  localStorage.setItem('ms_bdays', JSON.stringify(arr));
+  document.getElementById('bdayName').value='';
+  alert('✅ నమోదు అయ్యింది! ఆ రోజు అందరూ మీ కోసం ప్రార్థిస్తారు 🙏');
+  renderBday();
+}
+function renderBday(){
+  let arr=getBdays(); let today=new Date();
+  let td=String(today.getDate()).padStart(2,'0')+'-'+String(today.getMonth()+1).padStart(2,'0');
+  let todays=arr.filter(x=>{ let p=x.date.split('-'); return p[2]+'-'+p[1]===td; });
+  let tb=document.getElementById('todayBday');
+  if(todays.length){ tb.innerHTML=todays.map(x=>`🎉 <b>${x.name}</b> - ${x.type} 🙏<br><small>ఈరోజు వీరి కోసం ప్రార్థించండి</small><br><button onclick="prayFor('${x.name}')" style="background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;margin-top:4px">🙏 ప్రార్థించాను</button>`).join('<hr>'); }
+  else { tb.innerHTML='🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు'; }
+  document.getElementById('bdayList').innerHTML=arr.slice(-3).map(x=>`<div class="bday-item"><span style="font-size:24px">🎂</span><b>${x.name}<br><small style="color:#666">${x.type} • ${x.date}</small></b></div>`).join('');
+}
+function prayFor(name){ alert('🙏 '+name+' గారి కోసం ప్రార్థించినందుకు ధన్యవాదాలు! దేవుడు దీవించును గాక!'); }
+renderBday();
+// ===== 4. BIBLE TRACKER =====
+function getBibleDays(){ try{ return JSON.parse(localStorage.getItem('ms_bible_days')||'[]'); }catch(e){ return []; } }
+function calcStreak(){
+  let days=getBibleDays(); if(!days.length) return 0;
+  days.sort(); let streak=0; let d=new Date(); d.setHours(0,0,0,0);
+  let todayStr=d.toISOString().slice(0,10);
+  if(!days.includes(todayStr)){ d.setDate(d.getDate()-1); }
+  while(true){ let s=d.toISOString().slice(0,10); if(days.includes(s)){ streak++; d.setDate(d.getDate()-1); } else break; }
+  return streak;
+}
+function renderTracker(){
+  let s=calcStreak();
+  document.getElementById('trackStreak').textContent=s+' రోజులు';
+  document.getElementById('trackFire').textContent = s>=30?'🏆':s>=7?'🔥':s>=1?'📖':'📖';
+  let badge='';
+  if(s>=30) badge='<span class="track-badge">🏆 30 రోజులు - బైబిల్ వీరుడు!</span>';
+  else if(s>=7) badge='<span class="track-badge">🔥 7 రోజులు - సూపర్!</span>';
+  else if(s>=3) badge='<span class="track-badge">⭐ 3 రోజులు - కంటిన్యూ చేయండి</span>';
+  document.getElementById('trackBadge').innerHTML=badge;
+  let today=new Date().toISOString().slice(0,10);
+  if(getBibleDays().includes(today)) document.getElementById('trackMsg').textContent='✅ ఈరోజు చదివేసారు! దేవునికి స్తోత్రం 🙏';
+}
+function markBibleRead(){
+  let days=getBibleDays(); let today=new Date().toISOString().slice(0,10);
+  if(days.includes(today)){ alert('✅ ఈరోజు ఇప్పటికే చదివేసారు!'); return; }
+  days.push(today); localStorage.setItem('ms_bible_days', JSON.stringify(days));
+  alert('🙏 దేవునికి స్తోత్రం! ఈరోజు బైబిల్ చదివారు!');
+  renderTracker();
+}
+renderTracker();
+// ===== 6. VOICE RECORD =====
+let voiceRecorder=null, voiceChunks=[], voiceBlob=null;
+async function startVoiceRec(){
+  try{
+    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    voiceRecorder=new MediaRecorder(stream); voiceChunks=[];
+    voiceRecorder.ondataavailable=e=>{ if(e.data.size) voiceChunks.push(e.data); };
+    voiceRecorder.onstop=()=>{
+      voiceBlob=new Blob(voiceChunks,{type:'audio/webm'});
+      let url=URL.createObjectURL(voiceBlob);
+      let p=document.getElementById('voicePlayer'); p.src=url; p.style.display='block';
+      document.getElementById('voiceSendBtn').style.display='block';
+      document.getElementById('voiceStatus').textContent='✅ రికార్డ్ అయ్యింది! విని, అడ్మిన్ కి పంపండి';
+    };
+    voiceRecorder.start();
+    document.getElementById('voiceStatus').textContent='🔴 రికార్డ్ అవుతోంది... పాడండి...';
+  }catch(e){ alert('🎤 మైక్ Permission ఇవ్వండి - Allow నొక్కండి'); }
+}
+function stopVoiceRec(){ if(voiceRecorder && voiceRecorder.state!=='inactive') voiceRecorder.stop(); document.getElementById('voiceStatus').textContent='⏹️ ఆపేసాను'; }
+function sendVoiceToAdmin(){
+  let name=document.getElementById('voiceName').value.trim()||'భక్తుడు';
+  if(!voiceBlob){ alert('ముందు రికార్డ్ చేయండి'); return; }
+  let a=document.createElement('a'); a.href=URL.createObjectURL(voiceBlob); a.download=name+'-paata.webm'; a.click();
+  let msg='🙏 BM మహిమ సన్నిధి - నేను పాట పాడాను\n👤 పేరు: '+name+'\n🎤 ఆడియో డౌన్లోడ్ అయ్యింది, దాన్ని ఇక్కడ పంపుతున్నాను 👆';
+  window.open('https://wa.me/919885579798?text='+encodeURIComponent(msg),'_blank');
+  alert('✅ ఆడియో డౌన్లోడ్ అయ్యింది! WhatsApp లో ఆ ఆడియోని కూడా పంపండి 🙏');
+}
 </script>
 </body>
 </html>
