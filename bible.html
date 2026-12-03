@@ -1,120 +1,51 @@
-<!DOCTYPE html>
-<html lang="te"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>📖 బైబిల్ - BM మహిమ సన్నిధి</title>
-<style>
-*{box-sizing:border-box} body{font-family:system-ui;margin:0;background:#E8F5E9;padding-bottom:110px}
-.header{background:linear-gradient(90deg,#FF9800,#FF5722);color:#fff;padding:14px;text-align:center}
-.header b{font-size:22px} .header small{display:block;opacity:.9}
-.wrap{padding:12px;max-width:700px;margin:auto}
-.langRow{display:flex;gap:8px;margin:10px 0}
-.langRow button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer;background:#fff}
-.langRow button.on{background:#0B3D2E;color:#fff}
-.search{width:100%;padding:13px;border-radius:12px;border:1px solid #C8E6C9;font-size:16px}
-.books{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.book{background:#fff;border-radius:14px;padding:13px;text-align:center;cursor:pointer;box-shadow:0 2px 6px #0001}
-.book b{color:#0B3D2E;font-size:15px} .book small{color:gray}
-.chaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chaps button{width:52px;height:52px;border-radius:12px;border:1px solid #FF9800;background:#FFF8E1;font-weight:bold;font-size:17px;cursor:pointer}
-.verse{background:#FFFEF8;margin:10px 0;border-radius:14px;padding:14px;box-shadow:0 2px 6px #0001;display:flex;gap:10px}
-.verse b{color:#fff;background:#0B3D2E;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
-.verse p{font-size:19px;line-height:1.8;margin:0;color:#3B2314}
-.nav{display:flex;gap:8px;margin:12px 0} .nav button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:bold;cursor:pointer}
-.prev{background:#eee} .next{background:#0B3D2E;color:#fff}
-.back{background:#fff;border:2px solid #0B3D2E;color:#0B3D2E;padding:10px;border-radius:12px;font-weight:bold;width:100%;cursor:pointer}
-.bottom{position:fixed;left:12px;right:12px;bottom:10px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #0003;display:flex;justify-content:space-around;padding:10px 4px}
-.bottom a{text-decoration:none;color:#555;font-size:11px;text-align:center;flex:1} .bottom .ic{font-size:22px;display:block}
+<style>*{box-sizing:border-box} body{font-family:system-ui;margin:0;background:#E8F5E9;padding-bottom:110px}
+.header{background:linear-gradient(90deg,#FF9800,#FF5722);color:#fff;padding:14px;text-align:center}.header b{font-size:22px}
+.wrap{padding:12px;max-width:700px;margin:auto}.search{width:100%;padding:13px;border-radius:12px;border:1px solid #C8E6C9;font-size:16px}
+.books{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.book{background:#fff;border-radius:14px;padding:13px;text-align:center;cursor:pointer}
+.book b{color:#0B3D2E}.chaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chaps button{width:52px;height:52px;border-radius:12px;border:1px solid #FF9800;background:#FFF8E1;font-weight:bold;font-size:17px}
+.verse{background:#FFFEF8;margin:10px 0;border-radius:14px;padding:14px;display:flex;gap:10px;box-shadow:0 2px 6px #0001}
+.verse b{color:#fff;background:#0B3D2E;min-width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.verse p{font-size:19px;line-height:1.8;margin:0;color:#3B2314}.nav{display:flex;gap:8px;margin:12px 0}.nav button{flex:1;padding:12px;border:none;border-radius:12px;font-weight:bold}
+.prev{background:#eee}.next{background:#0B3D2E;color:#fff}.back{background:#fff;border:2px solid #0B3D2E;color:#0B3D2E;padding:10px;border-radius:12px;font-weight:bold;width:100%}
+.bottom{position:fixed;left:12px;right:12px;bottom:10px;background:#fff;border-radius:24px;display:flex;justify-content:space-around;padding:10px 4px}.bottom a{text-decoration:none;color:#555;font-size:11px;text-align:center;flex:1}.bottom .ic{font-size:22px;display:block}
 </style></head><body>
-<div class="header"><b>📖 పరిశుద్ధ బైబిల్</b><small>BM మహిమ సన్నిధి 🙏 • తెలుగు + English • FREE - No Key</small></div>
-<div class="wrap">
-<div class="langRow"><button id="btnTe" class="on" onclick="setLang('te')">తెలుగు</button><button id="btnEn" onclick="setLang('en')">English</button></div>
-<input class="search" id="search" placeholder="🔍 పుస్తకం వెతకండి... Genesis / ఆదికాండం" oninput="renderBooks()">
-<div id="bookList"></div>
-<div id="chapList" style="display:none"></div>
-<div id="verseBox"></div>
-<div id="msg" style="text-align:center;color:gray;padding:10px"></div>
-</div>
+<div class="header"><b>📖 పరిశుద్ధ గ్రంథము</b><br><small>నార్మల్ తెలుగు O.V. • BM మహిమ సన్నిధి 🙏</small></div>
+<div class="wrap"><input class="search" id="search" placeholder="🔍 వెతకండి... Genesis / ఆదికాండం" oninput="renderBooks()">
+<div id="bookList"></div><div id="chapList" style="display:none"></div><div id="verseBox"></div><div id="msg" style="text-align:center;color:gray;padding:10px"></div></div>
 <div class="bottom"><a href="index.html"><span class="ic">🏠</span>Home</a><a href="bible.html"><span class="ic">📖</span>Bible</a><a href="songs.html"><span class="ic">🎵</span>పాటలు</a><a href="voice.html"><span class="ic">🎤</span>వాయిస్</a></div>
 <script>
-const BOOKS=[
-["ఆదికాండం","Genesis",50,"GEN"],["నిర్గమకాండం","Exodus",40,"EXO"],["లేవీయకాండం","Leviticus",27,"LEV"],["సంఖ్యాకాండం","Numbers",36,"NUM"],["ద్వితీయోపదేశకాండం","Deuteronomy",34,"DEU"],
-["యెహోషువ","Joshua",24,"JOS"],["న్యాయాధిపతులు","Judges",21,"JDG"],["రూతు","Ruth",4,"RUT"],["1 సమూయేలు","1 Samuel",31,"1SA"],["2 సమూయేలు","2 Samuel",24,"2SA"],
-["1 రాజులు","1 Kings",22,"1KI"],["2 రాజులు","2 Kings",25,"2KI"],["1 దినవృత్తాంతాలు","1 Chronicles",29,"1CH"],["2 దినవృత్తాంతాలు","2 Chronicles",36,"2CH"],["ఎజ్రా","Ezra",10,"EZR"],
-["నెహెమ్యా","Nehemiah",13,"NEH"],["ఎస్తేరు","Esther",10,"EST"],["యోబు","Job",42,"JOB"],["కీర్తనలు","Psalms",150,"PSA"],["సామెతలు","Proverbs",31,"PRO"],
-["ప్రసంగి","Ecclesiastes",12,"ECC"],["పరమగీతం","Song of Solomon",8,"SNG"],["యెషయా","Isaiah",66,"ISA"],["యిర్మీయా","Jeremiah",52,"JER"],["విలాపవాక్యాలు","Lamentations",5,"LAM"],
-["యెహెజ్కేలు","Ezekiel",48,"EZK"],["దానియేలు","Daniel",12,"DAN"],["హోషేయ","Hosea",14,"HOS"],["యోవేలు","Joel",3,"JOL"],["ఆమోసు","Amos",9,"AMO"],
-["ఓబద్యా","Obadiah",1,"OBA"],["యోనా","Jonah",4,"JON"],["మీకా","Micah",7,"MIC"],["నహూము","Nahum",3,"NAM"],["హబక్కూకు","Habakkuk",3,"HAB"],
-["జెఫన్యా","Zephaniah",3,"ZEP"],["హగ్గయి","Haggai",2,"HAG"],["జెకర్యా","Zechariah",14,"ZEC"],["మలాకీ","Malachi",4,"MAL"],
-["మత్తయి","Matthew",28,"MAT"],["మార్కు","Mark",16,"MRK"],["లూకా","Luke",24,"LUK"],["యోహాను","John",21,"JHN"],["అపొస్తలుల కార్యాలు","Acts",28,"ACT"],
-["రోమా","Romans",16,"ROM"],["1 కొరింథీ","1 Corinthians",16,"1CO"],["2 కొరింథీ","2 Corinthians",13,"2CO"],["గలతీ","Galatians",6,"GAL"],["ఎఫెసీ","Ephesians",6,"EPH"],
-["ఫిలిప్పీ","Philippians",4,"PHP"],["కొలొస్సీ","Colossians",4,"COL"],["1 థెస్సలొనీక","1 Thessalonians",5,"1TH"],["2 థెస్సలొనీక","2 Thessalonians",3,"2TH"],["1 తిమోతి","1 Timothy",6,"1TI"],
-["2 తిమోతి","2 Timothy",4,"2TI"],["తీతు","Titus",3,"TIT"],["ఫిలేమోను","Philemon",1,"PHM"],["హెబ్రీ","Hebrews",13,"HEB"],["యాకోబు","James",5,"JAS"],
-["1 పేతురు","1 Peter",5,"1PE"],["2 పేతురు","2 Peter",3,"2PE"],["1 యోహాను","1 John",5,"1JN"],["2 యోహాను","2 John",1,"2JN"],["3 యోహాను","3 John",1,"3JN"],["యూదా","Jude",1,"JUD"],["ప్రకటన","Revelation",22,"REV"]
-];
-let LANG='te', curBook=0, curChap=1, teData=null, enCache={};
-function setLang(l){ LANG=l; document.getElementById('btnTe').className=l=='te'?'on':''; document.getElementById('btnEn').className=l=='en'?'on':''; if(document.getElementById('verseBox').innerHTML) loadChap(); }
-function renderBooks(){
-  let q=document.getElementById('search').value.toLowerCase().trim();
-  let list=BOOKS.map((b,i)=>({b,i})).filter(x=>!q||x.b[0].toLowerCase().includes(q)||x.b[1].toLowerCase().includes(q));
-  document.getElementById('bookList').innerHTML='<div class="books">'+list.map(x=>`<div class="book" onclick="openBook(${x.i})"><b>${x.b[0]}<br><span style="font-size:12px;color:#666">${x.b[1]}</span></b><br><small>${x.b[2]} Chapters</small></div>`).join('')+'</div>';
-}
-function openBook(i){ curBook=i; curChap=1; let b=BOOKS[i]; let h=''; for(let c=1;c<=b[2];c++) h+=`<button onclick="goChap(${c})">${c}</button>`;
-  document.getElementById('chapList').innerHTML=`<button class="back" onclick="backToBooks()">⬅️ అన్ని పుస్తకాలు</button><div style="font-weight:bold;margin-top:10px">📖 ${b[0]} / ${b[1]} - అధ్యాయం ఎంచుకోండి</div><div class="chaps">${h}</div>`;
-  document.getElementById('chapList').style.display='block'; document.getElementById('bookList').style.display='none'; document.getElementById('verseBox').innerHTML=''; document.getElementById('msg').textContent='👆 పైన అధ్యాయం నొక్కండి'; window.scrollTo(0,0);
-}
-function backToBooks(){ document.getElementById('chapList').style.display='none'; document.getElementById('verseBox').innerHTML=''; document.getElementById('bookList').style.display='block'; document.getElementById('search').value=''; renderBooks(); document.getElementById('msg').textContent=''; }
-function goChap(c){ curChap=c; window.scrollTo(0,0); document.getElementById('chapList').style.display='none'; document.getElementById('bookList').style.display='none'; loadChap(); }
-async function getTeData(){
-  if(teData) return teData;
-  let urls=['https://cdn.jsdelivr.net/gh/thiagobodruk/bible/json/te_irvtel.json'];
-  for(let u of urls){ try{ let r=await fetch(u); let j=await r.json(); if(j){ teData=j; return j; } }catch(e){} }
-  return null;
-}
-function getTeChapter(data, bookIdx, chap){
+const API_KEY="PASTE_YOUR_KEY_HERE";
+const BOOKS=[["ఆదికాండం","Genesis",50,"GEN"],["నిర్గమకాండం","Exodus",40,"EXO"],["లేవీయకాండం","Leviticus",27,"LEV"],["సంఖ్యాకాండం","Numbers",36,"NUM"],["ద్వితీయోపదేశకాండం","Deuteronomy",34,"DEU"],["యెహోషువ","Joshua",24,"JOS"],["న్యాయాధిపతులు","Judges",21,"JDG"],["రూతు","Ruth",4,"RUT"],["1 సమూయేలు","1 Samuel",31,"1SA"],["2 సమూయేలు","2 Samuel",24,"2SA"],["1 రాజులు","1 Kings",22,"1KI"],["2 రాజులు","2 Kings",25,"2KI"],["1 దినవృత్తాంతాలు","1 Chronicles",29,"1CH"],["2 దినవృత్తాంతాలు","2 Chronicles",36,"2CH"],["ఎజ్రా","Ezra",10,"EZR"],["నెహెమ్యా","Nehemiah",13,"NEH"],["ఎస్తేరు","Esther",10,"EST"],["యోబు","Job",42,"JOB"],["కీర్తనలు","Psalms",150,"PSA"],["సామెతలు","Proverbs",31,"PRO"],["ప్రసంగి","Ecclesiastes",12,"ECC"],["పరమగీతం","Song of Solomon",8,"SNG"],["యెషయా","Isaiah",66,"ISA"],["యిర్మీయా","Jeremiah",52,"JER"],["విలాపవాక్యాలు","Lamentations",5,"LAM"],["యెహెజ్కేలు","Ezekiel",48,"EZK"],["దానియేలు","Daniel",12,"DAN"],["హోషేయ","Hosea",14,"HOS"],["యోవేలు","Joel",3,"JOL"],["ఆమోసు","Amos",9,"AMO"],["ఓబద్యా","Obadiah",1,"OBA"],["యోనా","Jonah",4,"JON"],["మీకా","Micah",7,"MIC"],["నహూము","Nahum",3,"NAM"],["హబక్కూకు","Habakkuk",3,"HAB"],["జెఫన్యా","Zephaniah",3,"ZEP"],["హగ్గయి","Haggai",2,"HAG"],["జెకర్యా","Zechariah",14,"ZEC"],["మలాకీ","Malachi",4,"MAL"],["మత్తయి","Matthew",28,"MAT"],["మార్కు","Mark",16,"MRK"],["లూకా","Luke",24,"LUK"],["యోహాను","John",21,"JHN"],["అపొస్తలుల కార్యాలు","Acts",28,"ACT"],["రోమా","Romans",16,"ROM"],["1 కొరింథీ","1 Corinthians",16,"1CO"],["2 కొరింథీ","2 Corinthians",13,"2CO"],["గలతీ","Galatians",6,"GAL"],["ఎఫెసీ","Ephesians",6,"EPH"],["ఫిలిప్పీ","Philippians",4,"PHP"],["కొలొస్సీ","Colossians",4,"COL"],["1 థెస్సలొనీక","1 Thessalonians",5,"1TH"],["2 థెస్సలొనీక","2 Thessalonians",3,"2TH"],["1 తిమోతి","1 Timothy",6,"1TI"],["2 తిమోతి","2 Timothy",4,"2TI"],["తీతు","Titus",3,"TIT"],["ఫిలేమోను","Philemon",1,"PHM"],["హెబ్రీ","Hebrews",13,"HEB"],["యాకోబు","James",5,"JAS"],["1 పేతురు","1 Peter",5,"1PE"],["2 పేతురు","2 Peter",3,"2PE"],["1 యోహాను","1 John",5,"1JN"],["2 యోహాను","2 John",1,"2JN"],["3 యోహాను","3 John",1,"3JN"],["యూదా","Jude",1,"JUD"],["ప్రకటన","Revelation",22,"REV"]];
+let curBook=0,curChap=1;
+function renderBooks(){let q=document.getElementById('search').value.toLowerCase().trim();let list=BOOKS.map((b,i)=>({b,i})).filter(x=>!q||x.b[0].toLowerCase().includes(q)||x.b[1].toLowerCase().includes(q));document.getElementById('bookList').innerHTML='<div class="books">'+list.map(x=>`<div class="book" onclick="openBook(${x.i})"><b>${x.b[0]}<br><span style="font-size:12px;color:#666">${x.b[1]}</span></b><br><small>${x.b[2]} Chapters</small></div>`).join('')+'</div>';}
+function openBook(i){curBook=i;curChap=1;let b=BOOKS[i];let h='';for(let c=1;c<=b[2];c++)h+=`<button onclick="goChap(${c})">${c}</button>`;document.getElementById('chapList').innerHTML=`<button class="back" onclick="backToBooks()">⬅️ అన్ని పుస్తకాలు</button><div style="font-weight:bold;margin-top:10px">📖 ${b[0]} - అధ్యాయం ఎంచుకోండి</div><div class="chaps">${h}</div>`;document.getElementById('chapList').style.display='block';document.getElementById('bookList').style.display='none';document.getElementById('verseBox').innerHTML='';document.getElementById('msg').textContent='👆 పైన అధ్యాయం నొక్కండి';window.scrollTo(0,0);}
+function backToBooks(){document.getElementById('chapList').style.display='none';document.getElementById('verseBox').innerHTML='';document.getElementById('bookList').style.display='block';document.getElementById('search').value='';renderBooks();}
+function goChap(c){curChap=c;window.scrollTo(0,0);document.getElementById('chapList').style.display='none';document.getElementById('bookList').style.display='none';loadChap();}
+function cleanHtml(html){let d=document.createElement('div');d.innerHTML=html||'';d.querySelectorAll('sup,span[data-sid]').forEach(e=>{e.replaceWith(' |V'+e.textContent.trim()+'| ')});return d.textContent||'';}
+function splitVerses(text){let parts=text.split(/\|V(\d+)\|/);let out=[];for(let i=1;i<parts.length;i+=2){let n=parseInt(parts[i]);let t=(parts[i+1]||'').replace(/\s+/g,' ').trim();if(t)out.push({n,t});}if(!out.length){let m=text.match(/(\d+)\s+(.+)/);if(m)out.push({n:1,t:text.trim()});}return out;}
+async function loadChap(){let b=BOOKS[curBook];document.getElementById('verseBox').innerHTML='';document.getElementById('msg').textContent='⏳ '+b[0]+' '+curChap+' లోడ్ అవుతుంది... 🙏';
+ try{
+  // 1. TRY BSI O.V. - Normal Telugu via API.Bible
+  let bid='61fd76eafa1aab4b-01'; // Telugu OV
+  let r=await fetch(`https://api.scripture.api.bible/v1/bibles/${bid}/chapters/${b[3]}.${curChap}`,{headers:{'api-key':API_KEY}});
+  if(r.ok){let j=await r.json();let verses=splitVerses(cleanHtml(j.data.content));if(verses.length>2){showVerses(verses,'పరిశుద్ధ గ్రంథము O.V. © BSI');return;}}
+  throw new Error('ov-fail');
+ }catch(e){
   try{
-    let books = Array.isArray(data) ? data : (data.books || []);
-    let bk = books[bookIdx]; if(!bk) return null;
-    let chs = bk.chapters || bk.Chapter;
-    let ch = chs[chap-1]; if(!ch) return null;
-    if(Array.isArray(ch)) return ch.map((t,i)=>({n:i+1, t: typeof t==='string'?t:(t.text||'')}));
-    if(ch.verses) return ch.verses.map((v,i)=>({n:v.verse||i+1, t:v.text||''}));
-    return Object.values(ch).map((t,i)=>({n:i+1, t:String(t)}));
-  }catch(e){ return null; }
+   // 2. FALLBACK - OTCV Normal Telugu - Free from eBible / Free Use API
+   let r2=await fetch(`https://bible.helloao.org/api/tel_OTCV/${b[3]}/${curChap}.simple.json`);
+   if(r2.ok){let d=await r2.json();let vs=(d.verses||[]).map((v,i)=>({n:v.verse||i+1,t:String(v.text||'').replace(/<[^>]+>/g,'').trim()})).filter(v=>v.t);if(vs.length){showVerses(vs,'Open Telugu Contemporary Version - Free');return;}}
+   // 3. FALLBACK - WordProject Normal Telugu JSON
+   let r3=await fetch(`https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@main/Telugu/bible.json`);
+   if(r3.ok){let d=await r3.json();let bk=d.Book[curBook];let ch=bk.Chapter[curChap-1];let vs=ch.Verse.map((v,i)=>({n:i+1,t:String(v.Verse||v).trim()}));showVerses(vs,'Telugu Bible - Normal');return;}
+  }catch(e2){}
+  document.getElementById('msg').innerHTML='⚠️ Net Slow - మళ్ళీ ప్రయత్నించండి<br><button onclick="loadChap()" style="background:#0B3D2E;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px">🔄 Try Again</button><br><br><button class="back" onclick="backToBooks()">⬅️ అన్ని పుస్తకాలు</button>';
+ }
 }
-function clean(t){ return String(t||'').replace(/<[^>]+>/g,'').replace(/\[\d+\]/g,'').trim(); }
-async function loadChap(){
-  let b=BOOKS[curBook];
-  document.getElementById('verseBox').innerHTML=''; document.getElementById('msg').textContent='⏳ '+b[0]+' '+curChap+' లోడ్ అవుతుంది... 🙏';
-  try{
-    let verses=[];
-    if(LANG=='te'){
-      let data=await getTeData();
-      verses=getTeChapter(data, curBook, curChap) || [];
-      verses=verses.map(v=>({n:v.n, t:clean(v.t)})).filter(v=>v.t);
-      if(!verses.length) throw new Error('te-empty');
-    } else {
-      // Free Use Bible API - BSB English, No Key
-      let url=`https://bible.helloao.org/api/BSB/${b[3]}/${curChap}.simple.json`;
-      let r=await fetch(url); if(!r.ok) throw new Error('en-no');
-      let data=await r.json();
-      let vs=data.verses||data.content||[];
-      verses=vs.map((v,i)=>({n:v.verse||v.number||i+1, t:clean(v.text||v.content||'')})).filter(v=>v.t);
-      if(!verses.length){
-        // Fallback wldeh
-        let r2=await fetch(`https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/en-kjv/books/${b[1].toLowerCase().replace(/ /g,'-')}/chapters/${curChap}.json`);
-        let d2=await r2.json(); verses=(d2.verses||[]).map((v,i)=>({n:v.verse||i+1, t:clean(v.text)}));
-      }
-    }
-    let h=`<div style="text-align:center;font-weight:bold;font-size:20px;margin:10px 0">📖 ${LANG=='te'?b[0]:b[1]} ${curChap}</div>`;
-    h+=`<div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div>`;
-    h+=verses.map(v=>`<div class="verse"><b>${v.n}</b><p>${v.t}</p></div>`).join('');
-    h+=`<div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div><button class="back" onclick="backToBooks()">📚 అన్ని పుస్తకాలు</button>`;
-    document.getElementById('verseBox').innerHTML=h; document.getElementById('msg').textContent='✅ BM మహిమ సన్నిధి - బైబిల్ 🙏'; return;
-  }catch(e){
-    document.getElementById('msg').innerHTML='⚠️ Net Slow - మళ్ళీ ప్రయత్నించండి<br><button onclick="loadChap()" style="background:#0B3D2E;color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:8px">🔄 Try Again</button><br><br><button class="back" onclick="backToBooks()">⬅️ అన్ని పుస్తకాలు</button>';
-  }
-}
-function prevChap(){ if(curChap>1) goChap(curChap-1); else if(curBook>0){ curBook--; goChap(BOOKS[curBook][2]); } }
-function nextChap(){ if(curChap<BOOKS[curBook][2]) goChap(curChap+1); else if(curBook<65){ curBook++; goChap(1); } }
+function showVerses(verses,src){let b=BOOKS[curBook];let h=`<div style="text-align:center;font-weight:bold;font-size:20px;margin:10px 0">📖 ${b[0]} ${curChap}</div><div style="text-align:center;font-size:12px;color:gray">${src}</div><div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div>`;h+=verses.map(v=>`<div class="verse"><b>${v.n}</b><p>${v.t}</p></div>`).join('');h+=`<div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div><button class="back" onclick="backToBooks()">📚 అన్ని పుస్తకాలు</button>`;document.getElementById('verseBox').innerHTML=h;document.getElementById('msg').textContent='✅ BM మహిమ సన్నిధి 🙏';}
+function prevChap(){if(curChap>1)goChap(curChap-1);else if(curBook>0){curBook--;goChap(BOOKS[curBook][2]);}}
+function nextChap(){if(curChap<BOOKS[curBook][2])goChap(curChap+1);else if(curBook<65){curBook++;goChap(1);}}
 renderBooks();
 </script></body></html>
