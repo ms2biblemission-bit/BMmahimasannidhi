@@ -124,7 +124,7 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* === లైట్ బ్లూ - ఫైనల్ - లోగో ఆటో సర్కిల్ === */
+/* === లైట్ బ్లూ - ఫైనల్ - SOS + Install పక్కపక్కనే === */
 #newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
 #newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
 #newCover .sub{color:#333;font-size:12px}
@@ -136,7 +136,10 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 #newCover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
 #newCover .telugu{background:#0A1A5C;color:#fff}
 #newCover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
-#newCover .sos{display:block;margin:0 16px 14px;background:#E53935;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px}
+#newCover .cover-row{display:flex;gap:10px;padding:0 16px 14px}
+#newCover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
+#newCover .cover-row .sos{background:#E53935;color:#fff}
+#newCover .cover-row .cover-install{background:#FFD54F;color:#000}
 #newCover .enter{display:block;margin:0 16px;background:#0A1A5C;color:#fff;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
 #newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
 #newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
@@ -155,10 +158,13 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
     <span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span>
   </div>
   <div class="bible">
-    <a class="telugu" href="bible.html">📖 తెలుగు బైబిల్</a>
-    <a class="english" href="bible.html">📖 English Bible</a>
+    <a class="telugu" href="bible.html?lang=te">📖 తెలుగు బైబిల్</a>
+    <a class="english" href="bible.html?lang=en">📖 English Bible</a>
   </div>
-  <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';openChat();return false">🆘 SOS - అత్యవసర ప్రార్థన</a>
+  <div class="cover-row">
+    <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';openChat();return false">🆘 SOS</a>
+    <a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a>
+  </div>
   <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
   <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
 </div>
@@ -247,6 +253,12 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 <div class="modal" id="sponImgModal" style="align-items:center"><div style="background:#000;width:100%;max-width:600px;padding:10px;text-align:center"><img id="sponFullImg" src="" style="width:100%;height:auto;max-height:85vh;object-fit:contain;border-radius:12px"><br><button onclick="document.getElementById('sponImgModal').style.display='none';unlockBody()" style="background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;margin-top:8px">✖️ మూసేయండి</button></div></div>
 <div class="modal" id="chatModal"><div class="modalBox"><h3 style="margin:0;color:#0B3D2E">💬 అడ్మిన్ చాట్</h3><div id="blockedBanner" style="display:none;background:#FFEBEE;border:2px solid #E53935;padding:10px;border-radius:10px;color:#C62828;text-align:center;margin-bottom:10px">🚫 మీరు బ్లాక్ అయ్యారు</div><label>👤 మీ పేరు</label><input id="chatName" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="మీ పేరు"><label>🏡 మీ ఊరు</label><input id="chatVillage" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: పలుకుర్తి"><label>📞 ఫోన్ నంబర్</label><input id="chatPhone" type="tel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: 98765 43210"><div id="chatMsgs"></div><textarea id="chatText" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc" placeholder="ఇక్కడ ప్రార్థన రాయండి..."></textarea><button onclick="sendUserChat()" style="width:100%;padding:13px;background:#0B3D2E;color:white;border:none;border-radius:25px;font-size:16px;margin-top:8px">📩 పంపండి</button><button onclick="closeChat()" style="width:100%;padding:10px;background:#999;color:white;border:none;border-radius:25px;margin-top:8px">✖️ మూసేయండి</button></div></div>
 <script>
+let coverDeferred = null;
+window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); coverDeferred = e; let b=document.getElementById('coverInstallBtn'); if(b) b.textContent='📲 Install App 👆'; });
+function doCoverInstall(){
+  if(coverDeferred){ coverDeferred.prompt(); coverDeferred.userChoice.then((r)=>{ if(r.outcome==='accepted') alert('🙏 దేవునికి స్తోత్రం! యాప్ ఇన్స్టాల్ అయ్యింది'); coverDeferred=null; }); }
+  else { alert('📲 పైన ⋮ -> Add to Home Screen / Install App నొక్కండి'); }
+}
 function openDoorCard(el,link){el.classList.add('open');setTimeout(()=>{location.href=link;},700);}
 function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));let el=document.getElementById('page-'+p);if(el)el.classList.add('active');document.querySelectorAll('.fb-nav a, .fb-nav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});let col=p==='media'?'#5B8DEF':p==='prayer'?'#075E54':p==='more'?'#065F46':'#7A0C1D';let tb=document.getElementById('topbar');if(tb)tb.style.background=col;let bh=document.getElementById('bestHeader');if(bh)bh.style.background=col;if(p==='prayer'){prayerRender();}}
 function toggleRecent(){let w=document.getElementById('recentWrap');let b=document.getElementById('recentBtn');if(!w)return;let open=w.style.display==='none';w.style.display=open?'block':'none';if(b)b.textContent=open?'📜 మూసేయండి ✖️':'📜 నిన్న + ఈ రోజు 👆';if(open){renderPosts();}}
