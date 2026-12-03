@@ -24,7 +24,7 @@
 .bottom{position:fixed;left:12px;right:12px;bottom:10px;background:#fff;border-radius:24px;box-shadow:0 4px 16px #0003;display:flex;justify-content:space-around;padding:10px 4px}
 .bottom a{text-decoration:none;color:#555;font-size:11px;text-align:center;flex:1} .bottom .ic{font-size:22px;display:block}
 </style></head><body>
-<div class="header"><b>📖 పరిశుద్ధ బైబిల్</b><small>BM మహిమ సన్నిధి 🙏 • తెలుగు IRV (Free) + English KJV</small></div>
+<div class="header"><b>📖 పరిశుద్ధ బైబిల్</b><small>BM మహిమ సన్నిధి 🙏 • తెలుగు + English • API.Bible</small></div>
 <div class="wrap">
 <div class="langRow"><button id="btnTe" class="on" onclick="setLang('te')">తెలుగు</button><button id="btnEn" onclick="setLang('en')">English</button></div>
 <input class="search" id="search" placeholder="🔍 పుస్తకం వెతకండి... Genesis / ఆదికాండం" oninput="renderBooks()">
@@ -35,20 +35,52 @@
 </div>
 <div class="bottom"><a href="index.html"><span class="ic">🏠</span>Home</a><a href="bible.html"><span class="ic">📖</span>Bible</a><a href="songs.html"><span class="ic">🎵</span>పాటలు</a><a href="voice.html"><span class="ic">🎤</span>వాయిస్</a></div>
 <script>
+// ===== BMMS - API.Bible =====
+// 👇 ఇక్కడ మాత్రమే మీ Key వేయండి బాబు
+const API_KEY = "PASTE_YOUR_KEY_HERE";
+const API_BASE = "https://api.scripture.api.bible/v1";
+let API_BIBLE_IDS = { te: null, en: null };
+
+async function getApiBibleId(lang){
+  if(API_BIBLE_IDS[lang]) return API_BIBLE_IDS[lang];
+  if(!API_KEY || API_KEY=="PASTE_YOUR_KEY_HERE") return null;
+  try{
+    let langCode = lang=='te' ? 'tel' : 'eng';
+    let r = await fetch(`${API_BASE}/bibles?language=${langCode}`, {headers:{'api-key':API_KEY}});
+    let j = await r.json();
+    let list = j.data || [];
+    let found = list.find(b => (lang=='te' && b.name && b.name.toLowerCase().includes('telugu')) ) || list[0];
+    if(lang=='en'){ found = list.find(b => b.abbreviation && b.abbreviation.toLowerCase().includes('kjv')) || list.find(b => b.abbreviation && b.abbreviation.toLowerCase().includes('web')) || list[0]; }
+    if(found){ API_BIBLE_IDS[lang]=found.id; return found.id; }
+  }catch(e){}
+  return null;
+}
+async function getChapterFromApiBible(bibleId, bookIdApi, chapNum){
+  let chapterId = bookIdApi + "." + chapNum;
+  let r = await fetch(`${API_BASE}/bibles/${bibleId}/chapters/${chapterId}?content-type=text&include-verse-numbers=true`, {headers:{'api-key':API_KEY}});
+  if(!r.ok) throw new Error('api-no');
+  let j = await r.json();
+  let content = j.data && j.data.content ? j.data.content : "";
+  let parts = content.split(/\[(\d+)\]/).filter(s=>s.trim()!="");
+  let verses = [];
+  for(let i=0;i<parts.length;i+=2){ let n = parseInt(parts[i]); let t = (parts[i+1]||"").replace(/<[^>]+>/g,'').trim(); if(n && t) verses.push({n, t}); }
+  if(!verses.length && content) verses = [{n:1, t: content.replace(/<[^>]+>/g,'')}];
+  return verses;
+}
 const BOOKS=[
-["ఆదికాండం","Genesis",50,"genesis"],["నిర్గమకాండం","Exodus",40,"exodus"],["లేవీయకాండం","Leviticus",27,"leviticus"],["సంఖ్యాకాండం","Numbers",36,"numbers"],["ద్వితీయోపదేశకాండం","Deuteronomy",34,"deuteronomy"],
-["యెహోషువ","Joshua",24,"joshua"],["న్యాయాధిపతులు","Judges",21,"judges"],["రూతు","Ruth",4,"ruth"],["1 సమూయేలు","1 Samuel",31,"1-samuel"],["2 సమూయేలు","2 Samuel",24,"2-samuel"],
-["1 రాజులు","1 Kings",22,"1-kings"],["2 రాజులు","2 Kings",25,"2-kings"],["1 దినవృత్తాంతాలు","1 Chronicles",29,"1-chronicles"],["2 దినవృత్తాంతాలు","2 Chronicles",36,"2-chronicles"],["ఎజ్రా","Ezra",10,"ezra"],
-["నెహెమ్యా","Nehemiah",13,"nehemiah"],["ఎస్తేరు","Esther",10,"esther"],["యోబు","Job",42,"job"],["కీర్తనలు","Psalms",150,"psalms"],["సామెతలు","Proverbs",31,"proverbs"],
-["ప్రసంగి","Ecclesiastes",12,"ecclesiastes"],["పరమగీతం","Song of Solomon",8,"song-of-solomon"],["యెషయా","Isaiah",66,"isaiah"],["యిర్మీయా","Jeremiah",52,"jeremiah"],["విలాపవాక్యాలు","Lamentations",5,"lamentations"],
-["యెహెజ్కేలు","Ezekiel",48,"ezekiel"],["దానియేలు","Daniel",12,"daniel"],["హోషేయ","Hosea",14,"hosea"],["యోవేలు","Joel",3,"joel"],["ఆమోసు","Amos",9,"amos"],
-["ఓబద్యా","Obadiah",1,"obadiah"],["యోనా","Jonah",4,"jonah"],["మీకా","Micah",7,"micah"],["నహూము","Nahum",3,"nahum"],["హబక్కూకు","Habakkuk",3,"habakkuk"],
-["జెఫన్యా","Zephaniah",3,"zephaniah"],["హగ్గయి","Haggai",2,"haggai"],["జెకర్యా","Zechariah",14,"zechariah"],["మలాకీ","Malachi",4,"malachi"],
-["మత్తయి","Matthew",28,"matthew"],["మార్కు","Mark",16,"mark"],["లూకా","Luke",24,"luke"],["యోహాను","John",21,"john"],["అపొస్తలుల కార్యాలు","Acts",28,"acts"],
-["రోమా","Romans",16,"romans"],["1 కొరింథీ","1 Corinthians",16,"1-corinthians"],["2 కొరింథీ","2 Corinthians",13,"2-corinthians"],["గలతీ","Galatians",6,"galatians"],["ఎఫెసీ","Ephesians",6,"ephesians"],
-["ఫిలిప్పీ","Philippians",4,"philippians"],["కొలొస్సీ","Colossians",4,"colossians"],["1 థెస్సలొనీక","1 Thessalonians",5,"1-thessalonians"],["2 థెస్సలొనీక","2 Thessalonians",3,"2-thessalonians"],["1 తిమోతి","1 Timothy",6,"1-timothy"],
-["2 తిమోతి","2 Timothy",4,"2-timothy"],["తీతు","Titus",3,"titus"],["ఫిలేమోను","Philemon",1,"philemon"],["హెబ్రీ","Hebrews",13,"hebrews"],["యాకోబు","James",5,"james"],
-["1 పేతురు","1 Peter",5,"1-peter"],["2 పేతురు","2 Peter",3,"2-peter"],["1 యోహాను","1 John",5,"1-john"],["2 యోహాను","2 John",1,"2-john"],["3 యోహాను","3 John",1,"3-john"],["యూదా","Jude",1,"jude"],["ప్రకటన","Revelation",22,"revelation"]
+["ఆదికాండం","Genesis",50,"genesis","GEN"],["నిర్గమకాండం","Exodus",40,"exodus","EXO"],["లేవీయకాండం","Leviticus",27,"leviticus","LEV"],["సంఖ్యాకాండం","Numbers",36,"numbers","NUM"],["ద్వితీయోపదేశకాండం","Deuteronomy",34,"deuteronomy","DEU"],
+["యెహోషువ","Joshua",24,"joshua","JOS"],["న్యాయాధిపతులు","Judges",21,"judges","JDG"],["రూతు","Ruth",4,"ruth","RUT"],["1 సమూయేలు","1 Samuel",31,"1-samuel","1SA"],["2 సమూయేలు","2 Samuel",24,"2-samuel","2SA"],
+["1 రాజులు","1 Kings",22,"1-kings","1KI"],["2 రాజులు","2 Kings",25,"2-kings","2KI"],["1 దినవృత్తాంతాలు","1 Chronicles",29,"1-chronicles","1CH"],["2 దినవృత్తాంతాలు","2 Chronicles",36,"2-chronicles","2CH"],["ఎజ్రా","Ezra",10,"ezra","EZR"],
+["నెహెమ్యా","Nehemiah",13,"nehemiah","NEH"],["ఎస్తేరు","Esther",10,"esther","EST"],["యోబు","Job",42,"job","JOB"],["కీర్తనలు","Psalms",150,"psalms","PSA"],["సామెతలు","Proverbs",31,"proverbs","PRO"],
+["ప్రసంగి","Ecclesiastes",12,"ecclesiastes","ECC"],["పరమగీతం","Song of Solomon",8,"song-of-solomon","SNG"],["యెషయా","Isaiah",66,"isaiah","ISA"],["యిర్మీయా","Jeremiah",52,"jeremiah","JER"],["విలాపవాక్యాలు","Lamentations",5,"lamentations","LAM"],
+["యెహెజ్కేలు","Ezekiel",48,"ezekiel","EZK"],["దానియేలు","Daniel",12,"daniel","DAN"],["హోషేయ","Hosea",14,"hosea","HOS"],["యోవేలు","Joel",3,"joel","JOL"],["ఆమోసు","Amos",9,"amos","AMO"],
+["ఓబద్యా","Obadiah",1,"obadiah","OBA"],["యోనా","Jonah",4,"jonah","JON"],["మీకా","Micah",7,"micah","MIC"],["నహూము","Nahum",3,"nahum","NAM"],["హబక్కూకు","Habakkuk",3,"habakkuk","HAB"],
+["జెఫన్యా","Zephaniah",3,"zephaniah","ZEP"],["హగ్గయి","Haggai",2,"haggai","HAG"],["జెకర్యా","Zechariah",14,"zechariah","ZEC"],["మలాకీ","Malachi",4,"malachi","MAL"],
+["మత్తయి","Matthew",28,"matthew","MAT"],["మార్కు","Mark",16,"mark","MRK"],["లూకా","Luke",24,"luke","LUK"],["యోహాను","John",21,"john","JHN"],["అపొస్తలుల కార్యాలు","Acts",28,"acts","ACT"],
+["రోమా","Romans",16,"romans","ROM"],["1 కొరింథీ","1 Corinthians",16,"1-corinthians","1CO"],["2 కొరింథీ","2 Corinthians",13,"2-corinthians","2CO"],["గలతీ","Galatians",6,"galatians","GAL"],["ఎఫెసీ","Ephesians",6,"ephesians","EPH"],
+["ఫిలిప్పీ","Philippians",4,"philippians","PHP"],["కొలొస్సీ","Colossians",4,"colossians","COL"],["1 థెస్సలొనీక","1 Thessalonians",5,"1-thessalonians","1TH"],["2 థెస్సలొనీక","2 Thessalonians",3,"2-thessalonians","2TH"],["1 తిమోతి","1 Timothy",6,"1-timothy","1TI"],
+["2 తిమోతి","2 Timothy",4,"2-timothy","2TI"],["తీతు","Titus",3,"titus","TIT"],["ఫిలేమోను","Philemon",1,"philemon","PHM"],["హెబ్రీ","Hebrews",13,"hebrews","HEB"],["యాకోబు","James",5,"james","JAS"],
+["1 పేతురు","1 Peter",5,"1-peter","1PE"],["2 పేతురు","2 Peter",3,"2-peter","2PE"],["1 యోహాను","1 John",5,"1-john","1JN"],["2 యోహాను","2 John",1,"2-john","2JN"],["3 యోహాను","3 John",1,"3-john","3JN"],["యూదా","Jude",1,"jude","JUD"],["ప్రకటన","Revelation",22,"revelation","REV"]
 ];
 let LANG='te', curBook=0, curChap=1, teData=null;
 function setLang(l){ LANG=l; document.getElementById('btnTe').className=l=='te'?'on':''; document.getElementById('btnEn').className=l=='en'?'on':''; if(document.getElementById('verseBox').innerHTML) loadChap(); }
@@ -89,6 +121,19 @@ async function loadChap(){
   document.getElementById('verseBox').innerHTML=''; document.getElementById('msg').textContent='⏳ '+b[0]+' '+curChap+' లోడ్ అవుతుంది... 🙏';
   try{
     let verses=[];
+    let bibleId = await getApiBibleId(LANG);
+    if(bibleId){
+      try{
+        verses = await getChapterFromApiBible(bibleId, b[4], curChap);
+        if(verses && verses.length){
+          let h=`<div style="text-align:center;font-weight:bold;font-size:20px;margin:10px 0">📖 ${LANG=='te'?b[0]:b[1]} ${curChap} <small style="font-size:11px;color:green">• API.Bible</small></div>`;
+          h+=`<div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div>`;
+          h+=verses.map(v=>`<div class="verse"><b>${b[1]} ${curChap}:${v.n}</b><p>${String(v.t).replace(/<[^>]+>/g,'')}</p></div>`).join('');
+          h+=`<div class="nav"><button class="prev" onclick="prevChap()">⬅️ Prev</button><button class="next" onclick="nextChap()">Next ➡️</button></div><button class="back" onclick="backToBooks()">📚 అన్ని పుస్తకాలు</button>`;
+          document.getElementById('verseBox').innerHTML=h; document.getElementById('msg').textContent='✅ BM మహిమ సన్నిధి - బైబిల్ 🙏'; return;
+        }
+      }catch(e){}
+    }
     if(LANG=='te'){
       let data=await getTeData();
       verses=getTeChapter(data, curBook, curChap);
