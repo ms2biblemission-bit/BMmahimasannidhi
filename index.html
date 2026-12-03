@@ -124,9 +124,46 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
+/* === కొత్త మొదటి పేజీ - మాత్రమే యాడ్ చేసింది === */
+#newCover{position:fixed;inset:0;z-index:1000;background:#0f3d2e;overflow-y:auto;padding-bottom:60px;text-align:center}
+#newCover h1{color:#f5c542;font-size:30px;margin:16px 0 4px}
+#newCover .sub{color:#e8d9a0;font-size:12px}
+#newCover .logo-box img{width:230px;height:230px;object-fit:cover;border-radius:50%;border:5px solid #f5c542;background:#fff;margin:14px 0}
+#newCover .verse{background:#fffbe6;margin:0 16px;padding:16px;border:2px solid #f5c542;border-radius:14px}
+#newCover .verse h2{font-size:21px;color:#222;margin:6px 0;line-height:1.5}
+#newCover .bible{display:flex;gap:12px;padding:16px}
+#newCover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
+#newCover .telugu{background:#1a5c3f;color:#fff}
+#newCover .english{background:#ffe98a;color:#333;border:2px solid #f5c542}
+#newCover .kanuka{display:block;margin:0 16px;background:#1a7a4a;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold}
+#newCover .sos{display:block;margin:14px 16px;background:#e60000;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px}
+#newCover .enter{display:block;margin:14px 16px;background:#f5c542;color:#000;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
+#newCover .ticker{background:#ffcc00;color:#000;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
+#newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
+@keyframes scrollNew{to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
+<!-- === కొత్త మొదటి పేజీ - START === -->
+<div id="newCover">
+  <h1>BM Mahima Sannidhi</h1>
+  <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
+  <div class="logo-box"><img src="logo.jpg" alt="BMMS Logo"></div>
+  <div class="verse">
+    <b style="color:#b8860b">నేటి వాక్యం</b>
+    <h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2>
+    <span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span>
+  </div>
+  <div class="bible">
+    <a class="telugu" href="bible.html">📖 తెలుగు బైబిల్</a>
+    <a class="english" href="bible.html">📖 English Bible</a>
+  </div>
+  <a class="kanuka" href="#" onclick="document.getElementById('newCover').style.display='none';showPage('more');return false">🎁 కానుక ఇవ్వండి</a>
+  <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';showPage('prayer');return false">🆘 SOS - అత్యవసర ప్రార్థన</a>
+  <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
+  <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
+</div>
+<!-- === కొత్త మొదటి పేజీ - END === -->
 <div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
 <div class="fb-nav" id="fbNav">
 <a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
@@ -295,7 +332,6 @@ setTimeout(()=>{loadTodayUpdates();},2000);
 setTimeout(()=>{loadSponCarousel();},3000);
 prayerRender();
 </script>
-<!-- BMMS SYNC - ONLY ADDED - పాతది ఏమీ తీయలేదు - Admin లో ఎవరు ఏది పెట్టినా Main లోకి రావడానికి - FIXED: lyrics ఇప్పుడు వస్తుంది -->
 <script>
 const BMMS_SYNC_TOPIC='bmms-sync-all-2026';
 let bmmsSeenMain=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
@@ -317,7 +353,6 @@ async function bmmsMainSync(){
         let data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
         let map={vakyam:'posts.json',videos:'videos.json',voice:'voice.json',gallery:'gallery.json',kathalu:'kathalu.json',prarthana:'prarthana.json',bommalu:'bommalu.json',songs:'songs.json',books:'books.json'};
         let file=map[type]; if(!file) return;
-        // FIXED: పాట మొత్తం lyrics ను content లో పెట్టాం - ఇదొక్కటే మార్పు
         let mainObj={title:data.title,content:data.lyrics||data.desc||'',lyrics:data.lyrics||'',desc:data.desc||'',date:data.date||new Date().toLocaleDateString('te-IN'),image:data.img||'',img:data.img||'',link:data.link||'',url:data.link||'',audio:data.link||'',folder:data.folder||'',pages:data.pages||undefined};
         try{
           let arr=JSON.parse(localStorage.getItem('cache_'+file)||'[]');
@@ -338,6 +373,16 @@ async function bmmsMainSync(){
   }catch(e){}
 }
 setInterval(bmmsMainSync,8000); bmmsMainSync();
+</script>
+<script>
+// కొత్త పేజీ - డైలీ వెర్సెస్
+const versesNew = [
+  "యెషయా 41:10 - నేను నీతో ఉన్నాను, భయపడకుము",
+  "కీర్తనలు 23:1 - యెహోవా నా కాపరి, నాకు లేమి కలుగదు",
+  "యోహాను 3:16 - దేవుడు లోకమును ఎంతో ప్రేమించెను",
+  "ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను"
+];
+document.getElementById('dailyNew').textContent = "📖 Daily Verse: " + versesNew[new Date().getDate() % versesNew.length] + "  •  ఆదివారం ప్రార్థన సభ - ఉదయం 10 గంటలకు  •  ";
 </script>
 </body>
 </html>
