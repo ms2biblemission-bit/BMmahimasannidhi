@@ -124,33 +124,32 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* === కొత్త మొదటి పేజీ - మాత్రమే యాడ్ చేసింది === */
-#newCover{position:fixed;inset:0;z-index:1000;background:#0f3d2e;overflow-y:auto;padding-bottom:60px;text-align:center}
-#newCover h1{color:#f5c542;font-size:30px;margin:16px 0 4px}
-#newCover .sub{color:#e8d9a0;font-size:12px}
-#newCover .logo-box img{width:230px;height:230px;object-fit:cover;border-radius:50%;border:5px solid #f5c542;background:#fff;margin:14px 0}
-#newCover .verse{background:#fffbe6;margin:0 16px;padding:16px;border:2px solid #f5c542;border-radius:14px}
-#newCover .verse h2{font-size:21px;color:#222;margin:6px 0;line-height:1.5}
+/* === లైట్ బ్లూ మొదటి పేజీ - ఫైనల్ === */
+#newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
+#newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
+#newCover .sub{color:#333;font-size:12px}
+#newCover .logo-box img{width:230px;height:230px;object-fit:cover;border-radius:50%;border:4px solid #fff;background:#fff;margin:14px 0;box-shadow:0 4px 15px #0002}
+#newCover .verse{background:#fff;margin:0 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
+#newCover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
 #newCover .bible{display:flex;gap:12px;padding:16px}
 #newCover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
-#newCover .telugu{background:#1a5c3f;color:#fff}
-#newCover .english{background:#ffe98a;color:#333;border:2px solid #f5c542}
-#newCover .kanuka{display:block;margin:0 16px;background:#1a7a4a;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold}
-#newCover .sos{display:block;margin:14px 16px;background:#e60000;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px}
-#newCover .enter{display:block;margin:14px 16px;background:#f5c542;color:#000;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
-#newCover .ticker{background:#ffcc00;color:#000;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
+#newCover .telugu{background:#0A1A5C;color:#fff}
+#newCover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
+#newCover .sos{display:block;margin:0 16px 14px;background:#E53935;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:19px}
+#newCover .enter{display:block;margin:0 16px;background:#0A1A5C;color:#fff;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
+#newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
 #newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
 @keyframes scrollNew{to{transform:translateX(-100%)}}
 </style>
 </head>
 <body>
-<!-- === కొత్త మొదటి పేజీ - START === -->
+<!-- === లైట్ బ్లూ మొదటి పేజీ - START === -->
 <div id="newCover">
   <h1>BM Mahima Sannidhi</h1>
   <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
   <div class="logo-box"><img src="logo.jpg" alt="BMMS Logo"></div>
   <div class="verse">
-    <b style="color:#b8860b">నేటి వాక్యం</b>
+    <b style="color:#0A1A5C">నేటి వాక్యం</b>
     <h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2>
     <span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span>
   </div>
@@ -158,12 +157,11 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
     <a class="telugu" href="bible.html">📖 తెలుగు బైబిల్</a>
     <a class="english" href="bible.html">📖 English Bible</a>
   </div>
-  <a class="kanuka" href="#" onclick="document.getElementById('newCover').style.display='none';showPage('more');return false">🎁 కానుక ఇవ్వండి</a>
-  <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';showPage('prayer');return false">🆘 SOS - అత్యవసర ప్రార్థన</a>
+  <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';openChat();return false">🆘 SOS - అత్యవసర ప్రార్థన</a>
   <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
   <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
 </div>
-<!-- === కొత్త మొదటి పేజీ - END === -->
+<!-- === లైట్ బ్లూ మొదటి పేజీ - END === -->
 <div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
 <div class="fb-nav" id="fbNav">
 <a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
@@ -375,7 +373,7 @@ async function bmmsMainSync(){
 setInterval(bmmsMainSync,8000); bmmsMainSync();
 </script>
 <script>
-// కొత్త పేజీ - డైలీ వెర్సెస్
+// కొత్త పేజీ - డైలీ వెర్సెస్ - లైట్ బ్లూ
 const versesNew = [
   "యెషయా 41:10 - నేను నీతో ఉన్నాను, భయపడకుము",
   "కీర్తనలు 23:1 - యెహోవా నా కాపరి, నాకు లేమి కలుగదు",
