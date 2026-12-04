@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BMMS Admin App</title>
+<title>BMMS Admin</title>
 <style>
 body{font-family:system-ui;background:#fff8e1;padding:12px}h1{text-align:center;color:#7b1fa2}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}button{padding:10px 14px;border:0;border-radius:10px;background:#7b1fa2;color:#fff;font-weight:700;cursor:pointer}
@@ -10,15 +10,12 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 .chatMsg{background:#f5f5f5;padding:9px;border-radius:9px;margin:7px 0;font-size:14px}
 </style></head><body>
 <h1>🙏 BMMS Admin</h1>
-<div style="text-align:center;margin-bottom:8px"><a href="index.html" style="color:#7b1fa2;font-weight:bold">🏠 మెయిన్ యాప్ చూడండి - index.html</a></div>
 <div class="tabs">
 <button class="active" onclick="show('songs',this)">🎵 పాటలు</button>
-<button onclick="show('vakyam',this)">📖 వాక్యం</button>
-<button onclick="show('books',this)">📚 బుక్స్</button>
-<button onclick="show('kathalu',this)">📖 కథలు</button>
-<button onclick="show('videos',this)">🎥 వీడియోలు</button>
-<button onclick="show('pillalu',this)">👶 పిల్లలు</button>
 <button onclick="show('bommalu',this)">🎨 బొమ్మలు</button>
+<button onclick="show('videos',this)">🎥 వీడియోస్</button>
+<button onclick="show('books',this)">📚 బుక్స్</button>
+<button onclick="show('vakyam',this)">📖 వాక్యం</button>
 <button onclick="show('chitchat',this)" style="background:#25D366">💬 చిట్ చాట్</button>
 </div>
 
@@ -30,23 +27,11 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <input id="s_date" type="date"><button class="save" onclick="saveSongs()">✅ Save - పాట</button>
 </div>
 
-<div class="card" id="vakyam" style="display:none">
-<h3>📖 వాక్యం - పెట్టండి</h3>
-<textarea id="vk_text" placeholder="వాక్యం"></textarea><input id="vk_ref" placeholder="ఉదా: యోహాను 3:16">
-<input id="vk_date" type="date"><button class="save" onclick="saveVakyam()">✅ Save - వాక్యం</button>
-</div>
-
-<div class="card" id="books" style="display:none">
-<h3>📚 బుక్ - పెట్టండి</h3>
-<input id="bk_title" placeholder="బుక్ పేరు"><input id="bk_link" placeholder="PDF / Link">
-<textarea id="bk_desc" placeholder="వివరణ"></textarea><input id="bk_date" type="date">
-<button class="save" onclick="saveBooks()">✅ Save - బుక్</button>
-</div>
-
-<div class="card" id="kathalu" style="display:none">
-<h3>📖 కథ - పెట్టండి</h3>
-<input id="k_title" placeholder="కథ పేరు"><textarea id="k_text" placeholder="కథ"></textarea>
-<input id="k_date" type="date"><button class="save" onclick="saveKathalu()">✅ Save - కథ</button>
+<div class="card" id="bommalu" style="display:none">
+<h3>🎨 బొమ్మ - పెట్టండి</h3>
+<input id="b_name" placeholder="పిల్లల పేరు"><input id="b_title" placeholder="బొమ్మ పేరు">
+<input id="b_draw" placeholder="బొమ్మ Photo Link"><input id="b_date" type="date">
+<button class="save" onclick="saveBommalu()">✅ Save - బొమ్మ</button>
 </div>
 
 <div class="card" id="videos" style="display:none">
@@ -56,20 +41,20 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <button class="save" onclick="saveVideos()">✅ Save - వీడియో</button>
 </div>
 
-<div class="card" id="pillalu" style="display:none">
-<h3>👶 పిల్లలు - పెట్టండి</h3>
-<input id="p_name" placeholder="పిల్లల పేరు"><input id="p_photo" placeholder="Photo Link">
-<textarea id="p_desc" placeholder="వివరణ"></textarea><input id="p_date" type="date">
-<button class="save" onclick="savePillalu()">✅ Save - పిల్లలు</button>
+<div class="card" id="books" style="display:none">
+<h3>📚 బుక్ - పెట్టండి</h3>
+<input id="bk_title" placeholder="బుక్ పేరు"><input id="bk_link" placeholder="PDF / Link">
+<textarea id="bk_desc" placeholder="వివరణ"></textarea><input id="bk_date" type="date">
+<button class="save" onclick="saveBooks()">✅ Save - బుక్</button>
 </div>
 
-<div class="card" id="bommalu" style="display:none">
-<h3>🎨 బొమ్మ - పెట్టండి</h3>
-<input id="b_name" placeholder="పిల్లల పేరు"><input id="b_title" placeholder="బొమ్మ పేరు">
-<input id="b_draw" placeholder="బొమ్మ Photo Link"><input id="b_date" type="date">
-<button class="save" onclick="saveBommalu()">✅ Save - బొమ్మ</button>
+<div class="card" id="vakyam" style="display:none">
+<h3>📖 వాక్యం - పెట్టండి</h3>
+<textarea id="vk_text" placeholder="వాక్యం"></textarea><input id="vk_ref" placeholder="ఉదా: యోహాను 3:16">
+<input id="vk_date" type="date"><button class="save" onclick="saveVakyam()">✅ Save - వాక్యం</button>
 </div>
 
+<!-- CHIT CHAT ADMIN - NEW -->
 <div class="card" id="chitchat" style="display:none;border:2px solid #25D366">
 <h3>💬 చిట్ చాట్ With Friends - Admin</h3>
 <p style="font-size:13px;color:#555">పిల్లలు ఏమి మాట్లాడుకుంటున్నారో ఇక్కడ చూడండి</p>
@@ -78,9 +63,11 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <button onclick="showChatMsgs()" style="background:#075E54;width:100%">👀 పిల్లల మెసేజ్ లు చూడండి</button>
 <button onclick="clearChat()" style="background:#ff4444;width:100%;margin-top:8px">🗑️ అన్ని మెసేజ్ లు తీసేయండి</button>
 <div id="adminChatBox" style="margin-top:12px"></div>
+<p style="font-size:12px;color:#888">గమనిక: ఇప్పుడు ఈ ఫోన్ లోని మెసేజ్ లు మాత్రమే కనిపిస్తాయి. Cloud చేసాక అన్ని ఫోన్ల మెసేజ్ లు కనిపిస్తాయి.</p>
 </div>
 
 <p id="msg"></p>
+
 <script>
 const MAHIMA_API='https://script.google.com/macros/s/AKfycbyc3CLs8XMNIF5LNYvUrVtGoNov_bnbBiEwWdiXnFrJylkwdNzNOg0k88Q6xuyZut8bxg/exec';
 function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active'); if(id==='chitchat') showChatMsgs();}
@@ -89,22 +76,36 @@ async function send(type,data){
   document.getElementById('msg').innerText='⏳ Saving...';
   const params = new URLSearchParams({type, ...data});
   const url = MAHIMA_API + '?' + params.toString();
-  try{ const img = new Image(); img.src = url; fetch(url,{method:'GET',mode:'no-cors'}).catch(()=>{}); setTimeout(()=>{ document.getElementById('msg').innerText='✅ Sheet లో Save అయ్యింది!'; },1500);
-  }catch(e){ document.getElementById('msg').innerText='❌ అవ్వలేదు'; }
+  try{
+    const img = new Image(); img.src = url;
+    fetch(url,{method:'GET',mode:'no-cors'}).catch(()=>{});
+    setTimeout(()=>{ document.getElementById('msg').innerText='✅ Sheet లో Save అయ్యింది! Sheet లో చెక్ చేయండి!'; },1500);
+  }catch(e){ document.getElementById('msg').innerText='❌ అవ్వలేదు - మళ్ళీ ప్రయత్నించండి'; }
 }
 function saveSongs(){if(!v('s_title')){alert('పాట పేరు పెట్టండి');return;} send('songs',{title:v('s_title'),desc:v('s_desc'),link:v('s_link'),folder:v('s_folder'),date:v('s_date')});}
-function saveVakyam(){send('vakyam',{text:v('vk_text'),ref:v('vk_ref'),date:v('vk_date')});}
-function saveBooks(){send('books',{title:v('bk_title'),link:v('bk_link'),desc:v('bk_desc'),date:v('bk_date')});}
-function saveKathalu(){send('kathalu',{title:v('k_title'),text:v('k_text'),date:v('k_date')});}
-function saveVideos(){send('videos',{title:v('v_title'),link:v('v_link'),category:v('v_cat'),date:v('v_date')});}
-function savePillalu(){send('pillalu',{name:v('p_name'),photo:v('p_photo'),desc:v('p_desc'),date:v('p_date')});}
 function saveBommalu(){send('bommalu',{kidName:v('b_name'),title:v('b_title'),drawing:v('b_draw'),date:v('b_date')});}
+function saveVideos(){send('videos',{title:v('v_title'),link:v('v_link'),category:v('v_cat'),date:v('v_date')});}
+function saveBooks(){send('books',{title:v('bk_title'),link:v('bk_link'),desc:v('bk_desc'),date:v('bk_date')});}
+function saveVakyam(){send('vakyam',{text:v('vk_text'),ref:v('vk_ref'),date:v('vk_date')});}
+
+// CHIT CHAT ADMIN FUNCTIONS
 function showChatMsgs(){
   let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]');
   if(!msgs.length){ document.getElementById('adminChatBox').innerHTML = '<p>ఇంకా మెసేజ్ లు లేవు</p>'; return; }
   let h = msgs.map((m,i)=>'<div class="chatMsg"><b>'+m.name+'</b> : '+m.text+' <span style="font-size:11px;color:#888">'+m.time+'</span><br><button onclick="delMsg('+i+')" style="background:#ff4444;padding:4px 10px;margin-top:4px">Delete</button></div>').join('');
   document.getElementById('adminChatBox').innerHTML = h;
 }
-function delMsg(i){ let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]'); msgs.splice(i,1); localStorage.setItem('bmms_chat', JSON.stringify(msgs)); showChatMsgs(); }
-function clearChat(){ if(confirm('అన్ని మెసేజ్ లు తీసేయాలా అండీ?')){ localStorage.removeItem('bmms_chat'); document.getElementById('adminChatBox').innerHTML = '<p>అన్నీ తీసేసాను</p>'; } }
+function delMsg(i){
+  let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]');
+  msgs.splice(i,1);
+  localStorage.setItem('bmms_chat', JSON.stringify(msgs));
+  showChatMsgs();
+  alert('తీసేసాను అండీ!');
+}
+function clearChat(){
+  if(confirm('అన్ని మెసేజ్ లు తీసేయాలా అండీ?')){
+    localStorage.removeItem('bmms_chat');
+    document.getElementById('adminChatBox').innerHTML = '<p>అన్నీ తీసేసాను</p>';
+  }
+}
 </script></body></html>
