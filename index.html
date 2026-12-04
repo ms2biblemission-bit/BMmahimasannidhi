@@ -122,7 +122,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* === లైట్ బ్లూ - ఫైనల్ === */
 #newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
 #newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
 #newCover .sub{color:#333;font-size:12px}
@@ -142,7 +141,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 #newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
 #newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
 @keyframes scrollNew{to{transform:translateX(-100%)}}
-/* === 3,4,6 - Birthday + Bible Tracker + Voice === */
 .bday-box{background:#FFF3E0;border:2px solid #FF7043;border-radius:16px;padding:14px;margin:12px}
 .bday-box h3{margin:0 0 8px;color:#D84315}
 .bday-box input,.bday-box select{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0;font-size:15px}
@@ -217,6 +215,10 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
   <select id="bdayType"><option value="🎂 పుట్టినరోజు">🎂 పుట్టినరోజు</option><option value="💍 పెళ్ళిరోజు">💍 పెళ్ళిరోజు</option></select>
   <input id="bdayDate" type="date">
   <button onclick="saveBday()">✅ నమోదు చేయండి</button>
+  <div id="adminClearBox" style="display:none;margin-top:8px">
+    <button onclick="clearAllBdays()" style="background:#C62828">🧹 అందరికీ అన్ని పుట్టినరోజులు Clear</button>
+    <button onclick="clearBibleTracker()" style="background:#222;margin-top:6px">🧹 బైబిల్ ట్రాకర్ Reset</button>
+  </div>
   <div id="bdayList"></div>
 </div>
 <div class="track-box">
@@ -439,17 +441,25 @@ const versesNew = [
 document.getElementById('dailyNew').textContent = "📖 Daily Verse: " + versesNew[new Date().getDate() % versesNew.length] + "  •  ఆదివారం ప్రార్థన సభ - ఉదయం 10 గంటలకు  •  ";
 </script>
 <script>
-// ===== 3. BIRTHDAY =====
+// ===== 3. BIRTHDAY - ప్రార్థన చాట్ లాగా SYNC =====
+const BDAY_TOPIC='ms2-bday-sync-2026';
+let bdaySeen=new Set();
+function isAdminMode(){ return location.search.includes('admin=1985'); }
 function getBdays(){ try{ return JSON.parse(localStorage.getItem('ms_bdays')||'[]'); }catch(e){ return []; } }
+function saveBdaysArr(arr){ localStorage.setItem('ms_bdays', JSON.stringify(arr)); }
+async function bdayNtfySend(msg){ try{ await fetch('https://ntfy.sh/'+BDAY_TOPIC,{method:'POST',body:msg}); }catch(e){} }
 function saveBday(){
   let n=document.getElementById('bdayName').value.trim();
   let t=document.getElementById('bdayType').value;
   let d=document.getElementById('bdayDate').value;
   if(!n||!d){ alert('🙏 పేరు + తేదీ పెట్టండి'); return; }
-  let arr=getBdays(); arr.push({name:n,type:t,date:d});
-  localStorage.setItem('ms_bdays', JSON.stringify(arr));
+  let id='B'+Date.now()+''+Math.floor(Math.random()*1000);
+  let obj={id:id,name:n,type:t,date:d};
+  let arr=getBdays(); arr.push(obj); saveBdaysArr(arr);
+  // అందరికీ పంపు - ప్రార్థన చాట్ లాగా
+  bdayNtfySend('BDAY_ADD_'+id+'|'+encodeURIComponent(n)+'|'+encodeURIComponent(t)+'|'+d);
   document.getElementById('bdayName').value='';
-  alert('✅ నమోదు అయ్యింది! ఆ రోజు అందరూ మీ కోసం ప్రార్థిస్తారు 🙏');
+  alert('✅ నమోదు అయ్యింది! అందరికీ కనిపిస్తుంది 🙏');
   renderBday();
 }
 function renderBday(){
@@ -459,10 +469,63 @@ function renderBday(){
   let tb=document.getElementById('todayBday');
   if(todays.length){ tb.innerHTML=todays.map(x=>`🎉 <b>${x.name}</b> - ${x.type} 🙏<br><small>ఈరోజు వీరి కోసం ప్రార్థించండి</small><br><button onclick="prayFor('${x.name}')" style="background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;margin-top:4px">🙏 ప్రార్థించాను</button>`).join('<hr>'); }
   else { tb.innerHTML='🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు'; }
-  document.getElementById('bdayList').innerHTML=arr.slice(-3).map(x=>`<div class="bday-item"><span style="font-size:24px">🎂</span><b>${x.name}<br><small style="color:#666">${x.type} • ${x.date}</small></b></div>`).join('');
+  let admin=isAdminMode();
+  document.getElementById('adminClearBox').style.display=admin?'block':'none';
+  document.getElementById('bdayList').innerHTML=arr.slice(-5).map((x)=>{
+    let delBtn = admin ? `<button onclick="delBday('${x.id}')" style="background:#C62828;color:#fff;border:none;padding:6px 10px;border-radius:15px;font-size:12px;width:auto;margin:0">🗑️ Delete</button>` : '';
+    return `<div class="bday-item"><span style="font-size:24px">🎂</span><b>${x.name}<br><small style="color:#666">${x.type} • ${x.date}</small></b>${delBtn}</div>`;
+  }).join('');
+}
+function delBday(id){
+  if(!confirm('ఈ పుట్టినరోజు అందరికీ తీసేయాలా?')) return;
+  let arr=getBdays().filter(x=>x.id!==id); saveBdaysArr(arr);
+  bdayNtfySend('BDAY_DEL_'+id);
+  renderBday(); alert('✅ అందరికీ Delete అయ్యింది!');
+}
+function clearAllBdays(){
+  if(!confirm('అందరికీ అన్ని పుట్టినరోజులు Clear చేయాలా?')) return;
+  saveBdaysArr([]); bdayNtfySend('BDAY_CLEAR_ALL');
+  renderBday(); alert('✅ అందరికీ Clear అయ్యాయి!');
+}
+function clearBibleTracker(){
+  if(!confirm('బైబిల్ ట్రాకర్ Reset చేయాలా? 0 రోజులు అవుతుంది')) return;
+  localStorage.removeItem('ms_bible_days'); renderTracker(); alert('✅ Reset అయ్యింది!');
 }
 function prayFor(name){ alert('🙏 '+name+' గారి కోసం ప్రార్థించినందుకు ధన్యవాదాలు! దేవుడు దీవించును గాక!'); }
 renderBday();
+// --- పాతవి కూడా కొత్త ID తో మార్చు (ఒకసారి మాత్రమే) ---
+(function migrateBday(){
+  let arr=getBdays();
+  if(arr.length && !arr[0].id){ arr=arr.map(x=>({id:'B'+Date.now()+''+Math.floor(Math.random()*9000),name:x.name,type:x.type,date:x.date})); saveBdaysArr(arr); renderBday(); }
+})();
+// --- ప్రార్థన చాట్ లాగా Poll - అడ్మిన్ Delete అందరికీ ---
+async function pollBday(){
+  try{
+    let r=await fetch('https://ntfy.sh/'+BDAY_TOPIC+'/json?since=all&poll=1');
+    let txt=await r.text(); let changed=false;
+    txt.split('\n').filter(Boolean).slice(-30).forEach(l=>{
+      try{
+        let j=JSON.parse(l); if(!j.message) return;
+        let key=j.id+'|'+j.message; if(bdaySeen.has(key)) return; bdaySeen.add(key);
+        if(j.message.startsWith('BDAY_ADD_')){
+          let rest=j.message.replace('BDAY_ADD_',''); let p=rest.split('|');
+          let id=p[0], name=decodeURIComponent(p[1]), type=decodeURIComponent(p[2]), date=p[3];
+          let arr=getBdays();
+          if(!arr.some(x=>x.id===id)){ arr.push({id:id,name:name,type:type,date:date}); saveBdaysArr(arr); changed=true; }
+        }
+        if(j.message.startsWith('BDAY_DEL_')){
+          let id=j.message.replace('BDAY_DEL_','');
+          let arr=getBdays(); if(arr.some(x=>x.id===id)){ arr=arr.filter(x=>x.id!==id); saveBdaysArr(arr); changed=true; }
+        }
+        if(j.message.startsWith('BDAY_CLEAR_ALL')){
+          if(getBdays().length){ saveBdaysArr([]); changed=true; }
+        }
+      }catch(e){}
+    });
+    if(changed) renderBday();
+  }catch(e){}
+}
+setInterval(pollBday,5000); pollBday();
 // ===== 4. BIBLE TRACKER =====
 function getBibleDays(){ try{ return JSON.parse(localStorage.getItem('ms_bible_days')||'[]'); }catch(e){ return []; } }
 function calcStreak(){
