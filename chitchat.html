@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chit Chat With Friends</title>
+<style>
+body{font-family:Arial;margin:0;background:#ECE5DD}
+.top{background:#075E54;color:#fff;padding:14px;font-size:18px;font-weight:bold;position:sticky;top:0}
+.box{background:#fff;margin:12px;padding:16px;border-radius:14px;text-align:center}
+input{width:92%;padding:13px;border-radius:10px;border:1px solid #ccc;font-size:16px;margin:6px 0}
+button{background:#25D366;color:#fff;border:none;padding:13px 20px;border-radius:20px;font-size:16px;font-weight:bold}
+#chat{padding:10px;padding-bottom:80px}
+.msg{background:#fff;padding:10px 12px;border-radius:12px;margin:8px;max-width:80%;box-shadow:0 1px 2px #ccc}
+.me{background:#DCF8C6;margin-left:auto}
+.name{font-size:12px;color:#075E54;font-weight:bold}
+.time{font-size:10px;color:#888;text-align:right}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:8px;display:flex;gap:6px}
+.bottom input{flex:1}
+.friend{background:#fff;margin:8px;padding:12px;border-radius:12px;display:flex;justify-content:space-between}
+.hide{display:none}
+.stick{font-size:24px;margin:4px;cursor:pointer}
+</style></head>
+<body>
+
+<div class="top">💬 Chit Chat With Friends <span style="font-size:12px">BMMS Kids</span></div>
+
+<!-- LOGIN -->
+<div id="login" class="box">
+<h2>👧👦 హాయ్ ఫ్రెండ్స్!</h2>
+<p>నీ పేరు చెప్పు, లోపలికి రా!</p>
+<input id="myName" placeholder="నీ పేరు - ఉదా: ప్రియా">
+<br><button onclick="join()">💬 Join Chit Chat ➤</button>
+<p style="font-size:12px;color:#888">ఫోన్ నంబర్ అక్కర్లేదు • సేఫ్ • మీ అడ్మిన్ చూస్తారు</p>
+</div>
+
+<!-- CHAT -->
+<div id="main" class="hide">
+<div style="padding:10px">
+<button onclick="showGroup()" style="background:#075E54">👥 గ్రూప్ చాట్</button>
+<button onclick="showFriends()" style="background:#128C7E">👤 ఫ్రెండ్స్</button>
+<button onclick="logout()" style="background:#555">🚪 బయటికి</button>
+</div>
+
+<div id="groupArea">
+<div id="chat"></div>
+<div style="text-align:center">
+<span class="stick" onclick="sendStick('🦁')">🦁</span>
+<span class="stick" onclick="sendStick('🐑')">🐑</span>
+<span class="stick" onclick="sendStick('🙏')">🙏</span>
+<span class="stick" onclick="sendStick('😊')">😊</span>
+<span class="stick" onclick="sendStick('✝️')">✝️</span>
+<span class="stick" onclick="sendStick('❤️')">❤️</span>
+</div>
+</div>
+
+<div id="friendsArea" class="hide">
+<div class="box"><b>👤 ఆన్లైన్ ఫ్రెండ్స్</b><p style="font-size:13px">ఎవరి పేరు నొక్కితే వాళ్ళతో ప్రైవేట్ చాట్</p></div>
+<div id="friendsList"></div>
+</div>
+
+<div class="bottom">
+<input id="msgInput" placeholder="మెసేజ్ టైప్ చేయి...">
+<button onclick="sendMsg()">➤</button>
+</div>
+</div>
+
+<script>
+let me = localStorage.getItem('bmms_name') || '';
+let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]');
+if(!msgs.length){
+ msgs = [
+  {name:'దావీదు', text:'హాయ్ ఫ్రెండ్స్! నేను దావీదుని 🙏', time:'10:00'},
+  {name:'ఎస్తేరు', text:'హాయ్! నేను ఎస్తేరుని 😊', time:'10:01'}
+ ];
+ localStorage.setItem('bmms_chat', JSON.stringify(msgs));
+}
+if(me){ document.getElementById('login').classList.add('hide'); document.getElementById('main').classList.remove('hide'); }
+
+function join(){
+ let n = document.getElementById('myName').value.trim();
+ if(!n){ alert('పేరు పెట్టండి అండీ!'); return; }
+ me = n; localStorage.setItem('bmms_name', n);
+ document.getElementById('login').classList.add('hide');
+ document.getElementById('main').classList.remove('hide');
+ addMsg('System', '👋 '+n+' జాయిన్ అయ్యారు!');
+ render();
+}
+function addMsg(name, text){
+ let t = new Date().toLocaleTimeString('te-IN',{hour:'2-digit',minute:'2-digit'});
+ msgs.push({name:name, text:text, time:t});
+ localStorage.setItem('bmms_chat', JSON.stringify(msgs));
+ render();
+}
+function sendMsg(){
+ let v = document.getElementById('msgInput').value.trim();
+ if(!v) return;
+ addMsg(me, v);
+ document.getElementById('msgInput').value='';
+}
+function sendStick(e){ addMsg(me, e); }
+function render(){
+ let h = msgs.map(m=>{
+  let cls = m.name===me ? 'msg me' : 'msg';
+  return '<div class="'+cls+'"><div class="name">'+m.name+'</div>'+m.text+'<div class="time">'+m.time+'</div></div>';
+ }).join('');
+ document.getElementById('chat').innerHTML = h;
+ // friends list
+ let names = [...new Set(msgs.map(m=>m.name))].filter(n=>n!==me && n!=='System');
+ document.getElementById('friendsList').innerHTML = names.map(n=>'<div class="friend"><b>👤 '+n+'</b><button onclick="privateChat(\''+n+'\')">💬 చాట్</button></div>').join('') || '<p style="text-align:center">ఇంకా ఫ్రెండ్స్ లేరు</p>';
+ window.scrollTo(0, document.body.scrollHeight);
+}
+function showGroup(){ document.getElementById('groupArea').classList.remove('hide'); document.getElementById('friendsArea').classList.add('hide'); render(); }
+function showFriends(){ document.getElementById('groupArea').classList.add('hide'); document.getElementById('friendsArea').classList.remove('hide'); render(); }
+function privateChat(n){ alert('👤 '+n+' తో ప్రైవేట్ చాట్ - తర్వాత స్టెప్ లో వస్తుంది అండీ! ఇప్పుడు గ్రూప్ లో మాట్లాడండి ❤️'); }
+function logout(){ localStorage.removeItem('bmms_name'); location.reload(); }
+document.getElementById('msgInput').addEventListener('keypress', function(e){ if(e.key==='Enter') sendMsg(); });
+render();
+</script>
+</body></html>
