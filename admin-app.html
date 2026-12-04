@@ -7,6 +7,7 @@ body{font-family:system-ui;background:#fff8e1;padding:12px}h1{text-align:center;
 button.active{background:#ff9800}.card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 2px 8px #0002;max-width:520px;margin:12px auto}
 input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
 .save{background:#2e7d32;width:100%;margin-top:8px}#msg{text-align:center;font-weight:700;color:green}
+.chatMsg{background:#f5f5f5;padding:9px;border-radius:9px;margin:7px 0;font-size:14px}
 </style></head><body>
 <h1>🙏 BMMS Admin</h1>
 <div class="tabs">
@@ -15,6 +16,7 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <button onclick="show('videos',this)">🎥 వీడియోస్</button>
 <button onclick="show('books',this)">📚 బుక్స్</button>
 <button onclick="show('vakyam',this)">📖 వాక్యం</button>
+<button onclick="show('chitchat',this)" style="background:#25D366">💬 చిట్ చాట్</button>
 </div>
 
 <div class="card" id="songs">
@@ -51,11 +53,24 @@ input,textarea,select{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc
 <textarea id="vk_text" placeholder="వాక్యం"></textarea><input id="vk_ref" placeholder="ఉదా: యోహాను 3:16">
 <input id="vk_date" type="date"><button class="save" onclick="saveVakyam()">✅ Save - వాక్యం</button>
 </div>
+
+<!-- CHIT CHAT ADMIN - NEW -->
+<div class="card" id="chitchat" style="display:none;border:2px solid #25D366">
+<h3>💬 చిట్ చాట్ With Friends - Admin</h3>
+<p style="font-size:13px;color:#555">పిల్లలు ఏమి మాట్లాడుకుంటున్నారో ఇక్కడ చూడండి</p>
+<a href="chitchat.html" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-align:center;font-weight:bold;text-decoration:none">💬 చిట్ చాట్ ఓపెన్ చేయండి ➤</a>
+<br>
+<button onclick="showChatMsgs()" style="background:#075E54;width:100%">👀 పిల్లల మెసేజ్ లు చూడండి</button>
+<button onclick="clearChat()" style="background:#ff4444;width:100%;margin-top:8px">🗑️ అన్ని మెసేజ్ లు తీసేయండి</button>
+<div id="adminChatBox" style="margin-top:12px"></div>
+<p style="font-size:12px;color:#888">గమనిక: ఇప్పుడు ఈ ఫోన్ లోని మెసేజ్ లు మాత్రమే కనిపిస్తాయి. Cloud చేసాక అన్ని ఫోన్ల మెసేజ్ లు కనిపిస్తాయి.</p>
+</div>
+
 <p id="msg"></p>
 
 <script>
 const MAHIMA_API='https://script.google.com/macros/s/AKfycbyc3CLs8XMNIF5LNYvUrVtGoNov_bnbBiEwWdiXnFrJylkwdNzNOg0k88Q6xuyZut8bxg/exec';
-function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function show(id,btn){document.querySelectorAll('.card').forEach(c=>c.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active'); if(id==='chitchat') showChatMsgs();}
 function v(id){return document.getElementById(id).value.trim();}
 async function send(type,data){
   document.getElementById('msg').innerText='⏳ Saving...';
@@ -72,4 +87,25 @@ function saveBommalu(){send('bommalu',{kidName:v('b_name'),title:v('b_title'),dr
 function saveVideos(){send('videos',{title:v('v_title'),link:v('v_link'),category:v('v_cat'),date:v('v_date')});}
 function saveBooks(){send('books',{title:v('bk_title'),link:v('bk_link'),desc:v('bk_desc'),date:v('bk_date')});}
 function saveVakyam(){send('vakyam',{text:v('vk_text'),ref:v('vk_ref'),date:v('vk_date')});}
+
+// CHIT CHAT ADMIN FUNCTIONS
+function showChatMsgs(){
+  let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]');
+  if(!msgs.length){ document.getElementById('adminChatBox').innerHTML = '<p>ఇంకా మెసేజ్ లు లేవు</p>'; return; }
+  let h = msgs.map((m,i)=>'<div class="chatMsg"><b>'+m.name+'</b> : '+m.text+' <span style="font-size:11px;color:#888">'+m.time+'</span><br><button onclick="delMsg('+i+')" style="background:#ff4444;padding:4px 10px;margin-top:4px">Delete</button></div>').join('');
+  document.getElementById('adminChatBox').innerHTML = h;
+}
+function delMsg(i){
+  let msgs = JSON.parse(localStorage.getItem('bmms_chat') || '[]');
+  msgs.splice(i,1);
+  localStorage.setItem('bmms_chat', JSON.stringify(msgs));
+  showChatMsgs();
+  alert('తీసేసాను అండీ!');
+}
+function clearChat(){
+  if(confirm('అన్ని మెసేజ్ లు తీసేయాలా అండీ?')){
+    localStorage.removeItem('bmms_chat');
+    document.getElementById('adminChatBox').innerHTML = '<p>అన్నీ తీసేసాను</p>';
+  }
+}
 </script></body></html>
