@@ -122,24 +122,24 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner .kb-txt b{font-size:22px}
 .kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-#newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
-#newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
-#newCover .sub{color:#333;font-size:12px}
-#newCover .logo-box{width:250px;height:250px;margin:14px auto;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 4px 15px #0002}
-#newCover .logo-box img{width:100%;height:100%;object-fit:cover;display:block;border:none;margin:0}
-#newCover .verse{background:#fff;margin:0 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
-#newCover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
-#newCover .bible{display:flex;gap:12px;padding:16px}
-#newCover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
-#newCover .telugu{background:#0A1A5C;color:#fff}
-#newCover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
-#newCover .cover-row{display:flex;gap:10px;padding:0 16px 14px}
-#newCover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
-#newCover .cover-row .sos{background:#E53935;color:#fff}
-#newCover .cover-row .cover-install{background:#FFD54F;color:#000}
-#newCover .enter{display:block;margin:0 16px;background:#0A1A5C;color:#fff;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
-#newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
-#newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
+#page-cover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
+#page-cover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
+#page-cover .sub{color:#333;font-size:12px}
+#page-cover .logo-box{width:250px;height:250px;margin:14px auto;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 4px 15px #0002}
+#page-cover .logo-box img{width:100%;height:100%;object-fit:cover;display:block;border:none;margin:0}
+#page-cover .verse{background:#fff;margin:0 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
+#page-cover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
+#page-cover .bible{display:flex;gap:12px;padding:16px}
+#page-cover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
+#page-cover .telugu{background:#0A1A5C;color:#fff}
+#page-cover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
+#page-cover .cover-row{display:flex;gap:10px;padding:0 16px 14px}
+#page-cover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
+#page-cover .cover-row .sos{background:#E53935;color:#fff}
+#page-cover .cover-row .cover-install{background:#FFD54F;color:#000}
+#page-cover .enter{display:block;margin:0 16px;background:#0A1A5C;color:#fff;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
+#page-cover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
+#page-cover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
 @keyframes scrollNew{to{transform:translateX(-100%)}}
 .bday-box{background:#FFF3E0;border:2px solid #FF7043;border-radius:16px;padding:14px;margin:12px}
 .bday-box h3{margin:0 0 8px;color:#D84315}
@@ -161,35 +161,61 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 </style>
 </head>
 <body>
-<div id="newCover">
-  <h1>BM Mahima Sannidhi</h1>
-  <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
-  <div class="logo-box"><img src="logo.png?v=2" alt="BMMS Logo"></div>
-  <div class="verse">
-    <b style="color:#0A1A5C">నేటి వాక్యం</b>
-    <h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2>
-    <span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span>
+<!-- ===== కవర్ - ఫోటోలాగే ===== -->
+<div id="newCover" style="background:#DCEEFF;padding-bottom:90px;text-align:center;font-family:system-ui">
+
+  <!-- పైన వరుస - ఫోటోలో లాగే -->
+  <div style="display:flex;justify-content:space-around;background:#fff;padding:12px 0;font-weight:bold;font-size:18px;color:#1A237E;border-radius:20px 20px 0 0">
+    <span style="color:#C9A227;border-bottom:3px solid #C9A227;padding-bottom:4px">📖<br>కవర్</span>
+    <span onclick="document.getElementById('newCover').style.display='none';showPage('media')">▶️<br>మీడియా</span>
+    <span onclick="document.getElementById('newCover').style.display='none';showPage('prayer')">🙏<br>ప్రార్థన</span>
+    <span onclick="document.getElementById('newCover').style.display='none';showPage('more')">•••<br>మరిన్ని</span>
   </div>
-  <div class="bible">
-    <a class="telugu" href="bible.html?lang=te">📖 తెలుగు బైబిల్</a>
-    <a class="english" href="bible.html?lang=en">📖 English Bible</a>
+
+  <!-- చర్చి + ప్రభువు ఫోటో - ఫోటోలో లాగే -->
+  <div style="background:url('https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=800') center/cover;padding:20px 12px 0">
+    <img src="IMG-20260824-WA0007.jpg" onerror="this.src='https://images.unsplash.com/photo-1548625149-fc4a29cf7092?w=800'" style="width:92%;max-width:480px;border-radius:18px;border:3px solid #FFD54F;box-shadow:0 4px 15px rgba(0,0,0,.3)">
+    <h1 style="color:#F5D67B;font-size:32px;margin:10px 0 0;text-shadow:0 2px 6px rgba(0,0,0,.6)">BM Mahima Sannidhi</h1>
+    <p style="color:#FFE082;font-size:22px;font-weight:bold;margin:2px 0 12px">బి.ఎమ్ మహిమ సన్నిధి</p>
   </div>
-  <div class="cover-row">
-    <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';openChat();return false">🆘 SOS</a>
-    <a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a>
+
+  <!-- వాక్యం బాక్స్ - ఫోటోలో లాగే -->
+  <div style="background:#A9C7E8;margin:16px;border:2px solid #FFD54F;border-radius:12px;padding:18px">
+    <div style="color:#8A6D00;font-size:22px;font-weight:bold">📖 ఈరోజు వాక్యం</div>
+    <p style="font-size:22px;line-height:1.6;color:#1A237E;font-weight:bold;margin:10px 0">నేడు వాక్యము: "యెహోవా నా కాపరి; నాకు లేమి లేదు."</p>
+    <p style="color:#8A6D00;font-size:18px;margin:0">— కీర్తన 23:1</p>
   </div>
-  <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
-  <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
+
+  <!-- డేట్ + టైమ్ - వాక్యం కింద - మీరు చుట్టిన చోటే -->
+  <div style="text-align:center;margin:10px 0 6px">
+    <div id="coverDateLine" style="color:#1A237E;font-size:16px;font-weight:bold">డిసెంబర్ 10, 2026 • గురువారం</div>
+    <div id="coverTimeLine" style="color:#1A237E;font-size:16px;font-weight:bold;margin-top:2px">🕐 12:00 AM</div>
+  </div>
+
+  <!-- లోపలికి వెళ్ళండి -->
+  <a href="#" onclick="document.getElementById('newCover').style.display='none';return false" style="display:block;background:#0A1A5C;color:#fff;margin:10px 16px;padding:14px;border-radius:25px;font-size:18px;text-decoration:none">👉 లోపలికి వెళ్ళండి</a>
+  <div class="ticker" style="margin-top:10px"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
+
 </div>
-<div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
-<div class="fb-nav" id="fbNav">
-<a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
-<a href="#" id="nav-media" onclick="showPage('media');return false"><span class="ic">▶️</span>మీడియా</a>
-<a href="#" id="nav-prayer" onclick="showPage('prayer');return false"><span class="badge"><span class="ic">🙏</span></span>ప్రార్థన</a>
-<button id="nav-more" onclick="showPage('more')"><span class="ic">•••</span>మరిన్ని</button>
-</div>
-<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') this.classList.remove('open')"><div class="drawerBox">
-<div class="drawerTop" style="background-image:url('jesus.jpg')"><span>🙏 BM మహిమ సన్నిధి<br><small>మరనాత ✝️</small></span></div>
+
+<!-- హోమ్ బటన్ - ఆకుపచ్చ గుండ్రం - ఫోటోలో లాగే -->
+<button onclick="document.getElementById('newCover').style.display='none';showPage('home')" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#22B573;color:#fff;border:0;width:140px;height:140px;border-radius:50%;font-size:22px;font-weight:bold;z-index:999;box-shadow:0 6px 15px rgba(0,0,0,.4)">🏠<br>హోమ్</button>
+
+<script>
+function updateCoverDateTime(){
+  let now = new Date();
+  let months = ['జనవరి','ఫిబ్రవరి','మార్చి','ఏప్రిల్','మే','జూన్','జూలై','ఆగస్టు','సెప్టెంబర్','అక్టోబర్','నవంబర్','డిసెంబర్'];
+  let days = ['ఆదివారం','సోమవారం','మంగళవారం','బుధవారం','గురువారం','శుక్రవారం','శనివారం'];
+  let dateStr = months[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear() + ' • ' + days[now.getDay()];
+  let h = now.getHours(); let m = now.getMinutes();
+  let ap = h >= 12 ? 'PM' : 'AM'; h = h % 12; if(h==0) h=12;
+  let timeStr = '🕐 ' + (h<10?'0':'')+h + ':' + (m<10?'0':'')+m + ' ' + ap;
+  let d=document.getElementById('coverDateLine'); if(d) d.textContent=dateStr;
+  let t=document.getElementById('coverTimeLine'); if(t) t.textContent=timeStr;
+}
+updateCoverDateTime();
+setInterval(updateCoverDateTime, 1000);
+</script>
 <div class="menu-item" onclick="showPage('home');document.getElementById('drawer').classList.remove('open')">🏠 <span>Home<small>మెయిన్ పేజీ</small></span></div>
 <div class="menu-item" onclick="location.href='kids.html'">👶 <span>పిల్లల ప్రపంచం<small>కలరింగ్ + హీరోలు + డ్రాయింగ్స్</small></span></div>
 <div class="menu-item" onclick="showPage('prayer');document.getElementById('drawer').classList.remove('open')">🙏 <span>ప్రార్థన<small>ప్రార్థన మెసేజ్</small></span></div>
@@ -585,4 +611,4 @@ function sendVoiceToAdmin(){
 }
 </script>
 </body>
-  </html>
+    </html>
