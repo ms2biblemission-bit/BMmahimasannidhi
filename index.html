@@ -1,535 +1,265 @@
 <!DOCTYPE html>
-<html>
+<html lang="te">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BM మహిమ సన్నిధి</title>
-<link rel="manifest" href="manifest.json">
+<title>BM Mahima Sannidhi</title>
 <meta name="theme-color" content="#7A0C1D">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="మహిమ సన్నిధి">
 <style>
-*{box-sizing:border-box;font-weight:900 !important}
-html,body{font-family:sans-serif;margin:0;padding:0;width:100%;overflow-x:hidden}
-body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !important;color:#222}
-.topbar{position:fixed;top:0;left:0;right:0;z-index:200;background:#7A0C1D;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px;height:46px}
-.topbar button{background:transparent;border:none;color:#fff;font-size:24px;cursor:pointer}
-.topbar b{flex:1;text-align:center;font-size:18px;color:#fff !important}
-.fb-nav{position:fixed;top:46px;left:0;right:0;z-index:199;background:#fff;display:flex;justify-content:space-around;align-items:center;border-bottom:2px solid #eee;padding:6px 2px 0;overflow-x:auto}
-.fb-nav a,.fb-nav button{flex:1;min-width:68px;text-align:center;text-decoration:none;color:#666;background:none;border:none;font-size:11px;cursor:pointer;padding:8px 2px 10px;border-bottom:3px solid transparent;white-space:nowrap}
-.fb-nav a.active,.fb-nav button.active{color:#7A0C1D;border-bottom:3px solid #7A0C1D}
-.fb-nav .ic{font-size:22px;display:block;line-height:1}
-.drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300}
-.drawer.open{display:block}
-.drawerBox{background:#fff;width:82%;max-width:320px;height:100%;overflow-y:auto}
-.drawerTop{height:150px;background:#ddd;background-size:cover;background-position:center;display:flex;align-items:flex-end}
-.drawerTop span{background:rgba(0,0,0,.45);color:#fff;padding:8px;width:100%}
-.menu-item{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #eee;cursor:pointer;font-size:17px;color:#222}
-.menu-item small{display:block;color:#666;font-size:12px}
-.site-link{background:#fff;border:1px solid #E8C86A;color:#222;border-radius:16px;padding:16px;margin:12px;text-align:center}
-.site-link a{color:#0A1A5C;word-break:break-all}
-.site-link button{background:#7A0C1D;color:#fff;border:none;padding:10px 18px;border-radius:20px;margin-top:10px;cursor:pointer}
-.header{background:#FFFFFF;color:#7A0C1D;padding:12px 10px;text-align:center;width:100%;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid #FFD54F}
-.header img{width:56px;height:56px;border-radius:50%;border:3px solid #FFD54F;object-fit:cover;flex-shrink:0}
-.bible-mission{font-size:13px;color:#7A0C1D}
-.logo-row{display:flex;gap:12px;overflow-x:auto;padding:12px 10px;background:#FFFFFF;border:1px solid #E8C86A;margin:10px;border-radius:18px;white-space:nowrap}
-.logo-row a{text-align:center;text-decoration:none;min-width:68px}
-.logo-row .circle{width:62px;height:62px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;overflow:hidden;background:white}
-.logo-row .circle img{width:100%;height:100%;object-fit:cover}
-.logo-row .lname{font-size:12px;color:#0A1A5C;margin-top:5px}
-.sev-box{background:#E8F0FE;margin:10px;border-radius:24px;padding:14px 12px 0;overflow:hidden;border:2px solid #0A1A5C}
-.sev-head{display:flex;justify-content:space-between;align-items:center;padding:0 4px 10px}
-.sev-head b{font-size:20px;color:#0A1A5C}
-.sev-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:12px}
-.sev-card{background:#fff;border:2px solid #0A1A5C;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer}
-.sev-card .sev-big{width:68px;height:68px;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:34px;background:#fff;border:3px solid #FFD54F;overflow:hidden}
-.sev-card .sev-big img{width:44px;height:44px;object-fit:contain}
-.sev-card b{display:block;font-size:16px;color:#0A1A5C;margin-top:8px;line-height:1.3}
-.sev-card small{color:#fff;font-size:12px;background:#0A1A5C;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px}
-.sev-card a{display:inline-block;background:#FFD54F;color:#222;padding:8px 18px;border-radius:25px;text-decoration:none;margin-top:8px;font-size:13px;border:1px solid #0A1A5C}
-.sev-footer{background:#0A1A5C;color:#fff;text-align:center;padding:12px 10px;font-size:16px;border-top:2px solid #FFD54F;margin:0 -12px}
-.sev-footer small{display:block;color:#fff;font-size:12px}
-.ms-footer{background:#FFFFFF;border:2px solid #0A1A5C;color:#0A1A5C;text-align:center;padding:16px 12px;margin:12px 10px 10px;border-radius:18px}
-.ms-footer b{color:#0A1A5C;font-size:18px}
-.ms-footer p{margin:6px 0 0;font-size:13px;color:#222}
-.vakya-card{background:#FFFFFF;border:1px solid #E8C86A;margin:12px;padding:14px;border-radius:16px;text-align:center}
-.vakya-card img{width:100%;border-radius:12px;margin-bottom:12px;max-height:320px;object-fit:cover;display:none}
-.section{background:#FFFFFF;border:1px solid #E8C86A;margin:12px;padding:15px;border-radius:16px}
-.section h3{margin:0 0 10px;color:#7A0C1D}
-.post{border-bottom:1px solid #eee;padding:10px 0;cursor:pointer}
-.post img{width:100%;border-radius:12px;margin:10px 0;max-height:280px;object-fit:cover}
-.post .p-title{color:#7A0C1D;font-size:18px;text-align:center}
-.post .p-content{white-space:pre-line;font-size:15px;text-align:center;margin-top:8px;color:#222}
-.post .p-date{font-size:13px;color:#666;text-align:center;margin-top:6px}
-.share-row{display:flex;gap:8px;margin-top:10px}
-.share-row button{flex:1;border:none;padding:11px 5px;border-radius:10px;font-size:14px;cursor:pointer;color:white}
-.btn-fb{background:#1877F2}.btn-wa{background:#25D366}.btn-copy{background:#222}
-.qr-box{text-align:center}.qr-box img{width:220px;max-width:100%;height:auto;background:white;padding:10px;border-radius:12px;border:2px solid #FFD54F}
-.install-btn{display:block;background:#065F46;color:#fff;border:none;padding:14px 20px;border-radius:10px;font-size:19px;margin:15px auto;cursor:pointer;width:calc(100% - 24px)}
-input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10px;border:1px solid #7A0C1D;background:#fff;color:#222;font-size:16px}
-.upi-box{background:#fff;border:1px dashed #065F46;padding:10px;border-radius:10px;margin-top:10px;font-size:14px;word-break:break-all;color:#065F46}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:flex-end;justify-content:center}
-.modalBox{background:white;width:100%;max-width:600px;max-height:88vh;border-radius:20px 20px 0 0;padding:18px;overflow-y:auto;color:#222}
-.today-box{background:#FFFFFF;border:2px solid #FFD54F;border-radius:16px;padding:14px;margin:12px}
-.today-box h3{margin:0 0 8px;color:#7A0C1D;font-size:18px}
-.today-item{display:flex;gap:10px;align-items:center;background:#fff;padding:8px;border-radius:12px;margin:0 0 6px;cursor:pointer;border:1px solid #E8C86A}
-.today-item b{flex:1;font-size:13px;color:#7A0C1D}
-.today-item small{display:block;color:#666;font-size:12px}
-.today-item .go{font-size:18px;color:#7A0C1D}
-#todayUpdatesList{max-height:155px !important;overflow-y:auto !important}
-.spon-wrap{background:#FFFFFF;border:2px solid #FFD54F;border-radius:14px;padding:10px;margin:12px}
-.spon-scroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
-.spon-slide{min-width:100%;scroll-snap-align:center;background:#fff;border:2px solid #7A0C1D;border-radius:12px;overflow:hidden;flex-shrink:0}
-.spon-slide img{width:100%;display:block;height:220px;object-fit:cover;cursor:pointer}
-.spon-dots{text-align:center;margin-top:6px}
-.spon-dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin:0 3px;cursor:pointer}
-.spon-dots span.on{background:#7A0C1D;width:22px;border-radius:10px}
-.search-wrap{background:#FFFFFF;border:1px solid #E8C86A;margin:0 12px 12px;padding:10px;border-radius:14px}
-.search-wrap input.search{width:100%;margin:0}
-.notif-mini{background:#FFFFFF;border:1px solid #FFD54F;border-radius:12px;padding:8px 10px;margin:12px;text-align:center;font-size:13px;color:#065F46}
-.notif-mini button{background:#FFD54F;color:#222;border:none;padding:6px 12px;border-radius:20px;font-size:12px;margin-left:4px}
-.page{display:none}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#E8EEF7}
+.app{max-width:480px;margin:auto;background:#E8EEF7;min-height:100vh;padding-bottom:20px}
+/* HEADER */
+.header{background:#7A0C1D;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;position:sticky;top:0;z-index:99}
+.header h1{font-size:22px;margin:0;text-align:center;flex:1}
+.header span{font-size:24px;cursor:pointer}
+/* TABS */
+.tabs{display:flex;background:#fff;position:sticky;top:52px;z-index:98;border-bottom:2px solid #E8EEF7}
+.tabs button{flex:1;background:none;border:0;padding:10px 2px;font-size:14px;font-weight:bold;color:#555;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.active{color:#7A0C1D;border-bottom:3px solid #7A0C1D}
+.tabs button i{font-size:22px;display:block;font-style:normal}
+/* PAGES */
+.page{display:none;padding:14px 12px}
 .page.active{display:block}
-.prayer-card{background:#fff;border:2px solid #075E54;border-radius:16px;padding:14px;margin:12px;text-align:center}
-.prayer-msg{background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 12px}
-.door3{display:flex;gap:10px;padding:0 12px;margin:12px 0}
-.doorCard{flex:1;border-radius:18px;overflow:hidden;cursor:pointer;text-align:center;box-shadow:0 4px 12px #0002;border:3px solid #fff}
-.doorTop{height:92px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.doorTop .dl,.doorTop .dr{position:absolute;top:0;width:50%;height:100%;transition:transform .7s ease;z-index:2;display:flex;align-items:center;justify-content:center;font-size:28px}
-.doorTop .dl{left:0}.doorTop .dr{right:0}
-.doorCard.open .dl{transform:translateX(-100%)}
-.doorCard.open .dr{transform:translateX(100%)}
-.doorTop .dc{position:absolute;z-index:1;font-size:38px}
-.doorTxt{padding:10px 4px 12px;background:#fff}
-.doorTxt b{font-size:15px;display:block}
-.doorTxt small{font-size:12px;color:#555}
-.c1 .doorTop{background:#E8F5E9}.c1 .dl,.c1 .dr{background:#2E7D32}.c1{border-color:#2E7D32}
-.c2 .doorTop{background:#E3F2FD}.c2 .dl,.c2 .dr{background:#1565C0}.c2{border-color:#1565C0}
-.c3 .doorTop{background:#F3E5F5}.c3 .dl,.c3 .dr{background:#7B1FA2}.c3{border-color:#7B1FA2}
-.kathalu-banner{margin:12px;border-radius:18px;overflow:hidden;border:3px solid #FFD54F;position:relative;cursor:pointer}
-.kathalu-banner img{width:100%;display:block;height:240px;object-fit:cover}
-.kathalu-banner .kb-txt{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;padding:38px 12px 12px;text-align:center}
-.kathalu-banner .kb-txt b{font-size:22px}
-.kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* HOME = COVER STYLE, KANI COVER PAGE KADU */
-.home-cover{background:#DCEEFF;text-align:center;padding:16px 12px 22px}
-.home-cover h1{color:#0A1A5C;font-size:30px;margin:6px 0 4px}
-.home-cover .sub{color:#333;font-size:12px}
-.home-cover .logo-box{width:250px;height:250px;margin:14px auto;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 4px 15px #0002}
-.home-cover .logo-box img{width:100%;height:100%;object-fit:cover;display:block;border:none;margin:0}
-.home-cover .verse{background:#fff;margin:0 4px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
-.home-cover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
-.home-cover .bible{display:flex;gap:12px;padding:14px 4px}
-.home-cover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
-.home-cover .telugu{background:#0A1A5C;color:#fff}
-.home-cover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
-.home-cover .cover-row{display:flex;gap:10px;padding:0 4px 6px}
-.home-cover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
-.home-cover .sos{background:#E53935;color:#fff}
-.home-cover .cover-install{background:#FFD54F;color:#000}
-.bday-box{background:#FFF3E0;border:2px solid #FF7043;border-radius:16px;padding:14px;margin:12px}
-.bday-box h3{margin:0 0 8px;color:#D84315}
-.bday-box input,.bday-box select{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0;font-size:15px}
-.bday-box button{width:100%;background:#FF7043;color:#fff;border:none;padding:12px;border-radius:20px;font-size:16px;margin-top:6px}
-.bday-item{background:#fff;border:1px solid #FFCCBC;border-radius:12px;padding:10px;margin-top:8px;display:flex;gap:10px;align-items:center}
-.bday-item b{flex:1;color:#BF360C}
-.track-box{background:#E8F5E9;border:2px solid #2E7D32;border-radius:16px;padding:14px;margin:12px;text-align:center}
-.track-box h3{margin:0;color:#1B5E20}
-.track-fire{font-size:48px;margin:8px 0}
-.track-box button{width:100%;background:#2E7D32;color:#fff;border:none;padding:14px;border-radius:20px;font-size:17px}
-.track-badge{background:#FFD54F;color:#000;display:inline-block;padding:6px 14px;border-radius:20px;font-size:13px;margin-top:8px}
-.voice-box{background:#F3E5F5;border:2px solid #7B1FA2;border-radius:16px;padding:14px;margin:12px;text-align:center}
-.voice-box h3{margin:0;color:#4A148C}
-.voice-box button{padding:12px 18px;border:none;border-radius:20px;font-size:15px;margin:6px 4px}
-.voice-box .rec{background:#E53935;color:#fff}
-.voice-box .stop{background:#222;color:#fff}
-.voice-box .send{background:#25D366;color:#fff;width:100%}
-.event-box{background:#FFFFFF;border:2px solid #FFD54F;border-radius:18px;padding:16px;margin:12px;text-align:center}
-.event-box h3{color:#7A0C1D;margin:0 0 10px;font-size:18px}
-.event-item{background:#FFF8E1;border:1px solid #FFD54F;border-radius:12px;padding:12px;margin:8px 0}
-.event-item b{color:#7A0C1D;font-size:16px}
-.event-item .days{font-size:32px;color:#7A0C1D;line-height:1.2}
+.card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+/* HOME */
+.homeTitle{text-align:center}
+.homeTitle h2{color:#0A1A5C;font-size:32px;margin:8px 0 4px}
+.homeTitle p{color:#444;font-size:15px;margin:0}
+.logoCircle{width:290px;height:290px;border-radius:50%;overflow:hidden;margin:18px auto;border:5px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.15);background:linear-gradient(180deg,#2A0A5E,#7A0C1D);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;position:relative}
+.logoCircle .cross{font-size:110px;line-height:1}
+.logoCircle .side{position:absolute;top:95px;font-size:13px;background:rgba(255,255,255,.95);color:#222;border-radius:20px;padding:6px 8px}
+.logoCircle .left{left:8px}
+.logoCircle .right{right:8px}
+.logoCircle .banner{background:#B8860B;color:#fff;padding:6px 18px;border-radius:20px;font-weight:bold;margin-top:10px;font-size:14px}
+.verseCard{text-align:center}
+.verseCard h3{color:#0A1A5C;font-size:26px;margin:0;line-height:1.5}
+.verseCard small{color:#777;font-size:14px}
+.btnRow{display:flex;gap:10px;margin-bottom:12px}
+.btnRow button{flex:1;padding:14px 6px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer;border:0}
+.btnTelugu{background:#0A1A5C;color:#fff}
+.btnEnglish{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C !important}
+.btnSOS{background:#E53935;color:#fff}
+.btnInstall{background:#fff;color:#7A0C1D;border:2px solid #7A0C1D !important}
+.note{text-align:center;color:#555;font-size:14px;margin:6px 0}
+/* BIBLE INSIDE MAIN APP */
+.bibleHead{background:#0A1A5C;color:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+.bibleHead h2{margin:0;font-size:22px}
+.bibleHead p{font-size:13px;opacity:.9;margin:6px 0 0}
+.verRow{display:flex;gap:8px;margin-bottom:10px}
+.verRow button{flex:1;padding:11px;border-radius:12px;border:0;background:#E8EEF7;font-weight:bold;cursor:pointer}
+.verRow button.on{background:#7A0C1D;color:#fff}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #D9D9D9;font-size:16px;margin-bottom:10px;background:#fff}
+.book{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:9px;font-size:18px;font-weight:bold;display:flex;justify-content:space-between;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.book span{color:#7A0C1D;font-size:15px}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chap button{background:#E8EEF7;border:0;width:52px;height:52px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+.chap button:active{background:#7A0C1D;color:#fff}
+.v{padding:12px 8px;border-bottom:1px solid #eee;font-size:18px;line-height:1.7;cursor:pointer}
+.v b{color:#7A0C1D;margin-right:6px}
+.v .en{color:#666;font-size:15px;display:block}
+.backBtn{background:#2E7D5B;color:#fff;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;display:block;margin:12px auto;cursor:pointer}
+.backBtn2{background:#0A1A5C;color:#fff;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;display:block;margin:8px auto;cursor:pointer}
+/* SANNIDHI */
+.sannidhiItem{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.05);cursor:pointer}
+.sannidhiItem b{color:#0A1A5C;font-size:18px;display:block}
+.sannidhiItem small{color:#666}
+.sannidhiItem .ic{font-size:32px}
+/* MEDIA - NO YELLOW NEW DESIGN */
+.mediaTop{text-align:center;margin-bottom:12px}
+.mediaTop h2{color:#7A0C1D;margin:0}
+.mediaCard{border-radius:18px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+.mediaHead{padding:18px;color:#fff}
+.mediaHead h3{margin:0;font-size:20px}
+.mediaHead p{margin:6px 0 0;opacity:.9;font-size:14px}
+.m1{background:linear-gradient(135deg,#7A0C1D,#3A0A2E)}
+.m2{background:linear-gradient(135deg,#0A1A5C,#1A4A7A)}
+.m3{background:linear-gradient(135deg,#0F766E,#2E7D5B)}
+.mediaBody{padding:14px;display:flex;justify-content:space-between;align-items:center}
+.mediaBody button{border:0;padding:11px 22px;border-radius:25px;font-weight:bold;color:#fff;cursor:pointer}
+.m1btn{background:#7A0C1D}.m2btn{background:#0A1A5C}.m3btn{background:#2E7D5B}
+/* PRAYER / MORE */
+.prayerBox{background:linear-gradient(135deg,#7A0C1D,#3A0A2E);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.prayerBox textarea{width:100%;border-radius:12px;padding:12px;border:0;font-size:16px;margin:10px 0;min-height:90px}
+.prayerBox button{background:#fff;color:#7A0C1D;border:0;padding:12px 26px;border-radius:25px;font-weight:bold;cursor:pointer}
+.moreItem{background:#fff;border-radius:14px;padding:16px;margin-bottom:10px;font-weight:bold;color:#0A1A5C;cursor:pointer;display:flex;justify-content:space-between}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:flex-end;justify-content:center}
+.modalBox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;padding-bottom:28px}
+.modalBox button{width:100%;padding:13px;border-radius:12px;border:0;font-weight:bold;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
-<!-- COVER PAGE THEESESAM - APP OPEN AYYAGANE DIRECT HOME VASTHUNDI -->
-
-<div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
-
-<!-- 5 PAGES NAV -->
-<div class="fb-nav" id="fbNav">
-<a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
-<a href="#" id="nav-sannidhi" onclick="showPage('sannidhi');return false"><span class="ic">✝️</span>సన్నిధి</a>
-<a href="#" id="nav-media" onclick="showPage('media');return false"><span class="ic">▶️</span>మీడియా</a>
-<a href="#" id="nav-prayer" onclick="showPage('prayer');return false"><span class="ic">🙏</span>ప్రార్థన</a>
-<button id="nav-more" onclick="showPage('more')"><span class="ic">•••</span>మరిన్ని</button>
+<div class="app">
+<div class="header"><span>☰</span><h1>🙏 BM మహిమ సన్నిధి</h1><span>📚</span></div>
+<div class="tabs">
+<button class="active" onclick="showTab('home',this)"><i>🏠</i>హోమ్</button>
+<button onclick="showTab('sannidhi',this)"><i>✝️</i>సన్నిధి</button>
+<button onclick="showTab('media',this)"><i>▶️</i>మీడియా</button>
+<button onclick="showTab('prayer',this)"><i>🙏</i>ప్రార్థన</button>
+<button onclick="showTab('more',this)"><i>•••</i>మరిన్ని</button>
 </div>
 
-<div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') this.classList.remove('open')"><div class="drawerBox">
-<div class="drawerTop" style="background-image:url('jesus.jpg')"><span>🙏 BM మహిమ సన్నిధి<br><small>మరనాత ✝️</small></span></div>
-<div class="menu-item" onclick="showPage('home');document.getElementById('drawer').classList.remove('open')">🏠 <span>Home<small>కవర్ లాంటి హోమ్</small></span></div>
-<div class="menu-item" onclick="showPage('sannidhi');document.getElementById('drawer').classList.remove('open')">✝️ <span>సన్నిధి<small>పాత హోమ్</small></span></div>
-<div class="menu-item" onclick="location.href='kids.html'">👶 <span>పిల్లల ప్రపంచం<small>కలరింగ్ + హీరోలు + డ్రాయింగ్స్</small></span></div>
-<div class="menu-item" onclick="showPage('prayer');document.getElementById('drawer').classList.remove('open')">🙏 <span>ప్రార్థన<small>ప్రార్థన మెసేజ్</small></span></div>
-<div class="menu-item" onclick="location.href='bible.html'">📖 <span>Bible<small>తెలుగు + KJV</small></span></div>
-<div class="menu-item" onclick="location.href='calendar.html'">📅 <span>Calendar<small>క్యాలండర్</small></span></div>
-<div class="menu-item" onclick="location.href='books.html'">📚 <span>Books<small>పుస్తకాలు</small></span></div>
-<div class="menu-item" onclick="location.href='songs.html'">🎵 <span>Songs<small>పాటలు</small></span></div>
-<div class="menu-item" onclick="location.href='kathalu-cover.html'">📖 <span>దేవుని కథలు<small>దేవుని కథలు</small></span></div>
-<div class="menu-item" onclick="location.href='gallery.html'">🖼️ <span>Gallery<small>ఫోటోలు</small></span></div>
-<div class="menu-item" onclick="location.href='voice.html'">🎤 <span>Voice Gallery<small>వాయిస్ సందేశాలు</small></span></div>
-<div class="menu-item" onclick="location.href='videos.html'">🎥 <span>Videos<small>వీడియోలు</small></span></div>
-<div class="menu-item" onclick="shareAnyPage()">📤 <span>Share App</span></div>
-</div></div>
-
-<!-- 1. HOME - COVER LAAGA -->
+<!-- HOME -->
 <div id="page-home" class="page active">
-  <div class="home-cover">
-    <h1>BM Mahima Sannidhi</h1>
-    <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
-    <div class="logo-box"><img src="logo.png?v=2" alt="BMMS Logo"></div>
-    <div class="verse"><b style="color:#0A1A5C">నేటి వాక్యం</b><h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2><span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span></div>
-    <div class="bible"><a class="telugu" href="bible.html?lang=te">📖 తెలుగు బైబిల్</a><a class="english" href="bible.html?lang=en">📖 English Bible</a></div>
-    <div class="cover-row"><a class="sos" href="#" onclick="openChat();return false">🆘 SOS</a><a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a></div>
-    <div style="font-size:13px;color:#333">👆 పైన బటన్స్ - సన్నిధి లో అన్నీ ఉంటాయి 👇</div>
-  </div>
-  <div style="background:#0A1A5C;color:#fff;text-align:center;padding:12px;margin:12px;border-radius:12px;cursor:pointer" onclick="showPage('sannidhi')">👉 సన్నిధి లోకి వెళ్ళండి 👈</div>
+<div class="homeTitle"><h2>BM Mahima Sannidhi</h2><p>తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</p></div>
+<div class="logoCircle"><div style="font-size:16px">🕊️ 🕊️</div><div class="cross">✝️</div><div class="side left">✝️ యేసు</div><div class="side right">దేవదాసు<br>అయ్యగారు</div><div style="font-size:15px;margin-top:8px">మా సందేశం మహిమ సన్నిధి</div><div class="banner">బైబిల్ మిషన్</div></div>
+<!-- యోహాను 2:5 పైన "నేటి వాక్యం" లేదు - వాక్యం మాత్రమే -->
+<div class="card verseCard"><h3>యోహాను 2:5 - ఆయన మీతో<br>చెప్పునది చేయుడి.</h3><br><small>బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</small></div>
+<div class="btnRow"><button class="btnTelugu" onclick="openBible('te')">📖 తెలుగు బైబిల్</button><button class="btnEnglish" onclick="openBible('en')">📖 English Bible</button></div>
+<div class="btnRow"><button class="btnSOS" onclick="alert('🙏 SOS - ప్రార్థన కోసం సంప్రదించండి')">🆘 SOS</button><button class="btnInstall" onclick="alert('📱 Chrome ⋮ → Add to Home Screen')">📱 Install App</button></div>
+<p class="note">👆 పైన బటన్స్ - సన్నిధి లో అన్నీ ఉంటాయి 👆</p>
 </div>
 
-<!-- 2. SANNIDHI - PATHA HOME, KOTTHA ORDER -->
+<!-- BIBLE - INSIDE MAIN APP, NOT SEPARATE APP -->
+<div id="page-bible" class="page">
+<div class="bibleHead"><h2>📖 పరిశుద్ధ బైబిల్</h2><p>బైబిల్ మన యాప్ లోనే ఓపెన్ అవుతుంది - వేరే యాప్ కాదు • 66 పుస్తకాలు</p></div>
+<div class="verRow"><button id="vTe" class="on" onclick="setVer('te')">తెలుగు</button><button id="vEn" onclick="setVer('en')">English</button><button id="vBoth" onclick="setVer('both')">తెలుగు + English</button></div>
+<div id="analysisBox" style="display:none"><div class="card"><b>📖 గ్రంథ విశ్లేషణ</b><br><br><select id="analysisBook" onchange="showAnalysis(parseInt(this.value))"></select><div id="analysisView"></div></div></div>
+<div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="renderBooks(this.value)"></div>
+<div id="bookList"></div>
+<div id="bibleView"></div>
+<button class="backBtn" onclick="showTab('home',document.querySelector('.tabs button'))">⬅ హోమ్ కి వెళ్ళు</button>
+</div>
+
+<!-- SANNIDHI - PAGE 2 -->
 <div id="page-sannidhi" class="page">
-  <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><div class="bible-mission">📖 బైబిల్ మిషన్</div><h1 style="margin:4px 0;font-size:24px;line-height:1.2;color:#7A0C1D">మహిమ సన్నిధి</h1><div style="font-size:12px;color:#222">సన్నిధి వర్తమానములు</div><div style="margin-top:4px;font-size:12px;color:#222">John Dalli | మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
-  <div class="search-wrap"><input class="search" id="searchBox" placeholder="🔍 వెతకండి..." oninput="globalSearch()"><div id="globalResult" style="display:none;margin-top:8px"></div></div>
-  <div id="todayUpdatesBox" class="today-box"><h3>📣 లాస్ట్ అప్డేట్</h3><div id="todayUpdatesList" style="font-size:14px;color:#222;text-align:center;padding:8px">🙏 లాస్ట్ అప్డేట్ వస్తోంది...</div></div>
-  <!-- 1 PILLALA PRAPANCHAM -->
-  <div class="kids-btn" onclick="location.href='kids.html'"><div style="font-size:32px">👶</div><div style="color:#fff;font-size:22px">👶 పిల్లల ప్రపంచం</div><div style="color:#FFE082;font-size:13px;margin-top:4px">కలరింగ్ + బైబిల్ హీరోలు 👆 నొక్కండి</div></div>
-  <!-- 2 MANA ADS -->
-  <div class="spon-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#7A0C1D;font-size:15px">🙏 మన యాడ్స్ 🌐</b><a href="sponsors.html" style="font-size:12px">రేట్స్ చూడండి 👉</a></div><div class="spon-scroll" id="sponScroll"><div style="padding:14px;text-align:center;width:100%;color:#222">🙏 యాడ్స్ లోడ్ అవుతున్నాయి...</div></div><div class="spon-dots" id="sponDots"></div><div style="text-align:center;margin-top:8px"><a href="sponsors.html" style="background:#FFD54F;color:#222;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">👉 మన యాడ్స్ చూడండి</a> <a href="https://wa.me/919885579798?text=🙏%20మా%20యాడ్%20BM%20App%20లో%20పెట్టాలి" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">💰 మీ యాడ్ ₹100 నుండి</a></div></div>
-  <!-- 3 DEVUNI KATHALU - KEVALAM EE MATA MATREME -->
-  <div class="kathalu-banner" onclick="location.href='kathalu-cover.html'"><img src="kathalu-top.jpg"><div class="kb-txt"><b>📖 దేవుని కథలు</b></div></div>
-  <!-- 4 APP DOWNLOAD THEESESAM -->
-  <!-- 5 PUTTINAROJU -->
-  <div class="bday-box"><h3>🎂 పుట్టినరోజు / పెళ్ళిరోజు ప్రార్థన</h3><div id="todayBday" style="font-size:14px;color:#555">🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు</div><input id="bdayName" placeholder="👤 పేరు - ఉదా: రాజు"><select id="bdayType"><option value="🎂 పుట్టినరోజు">🎂 పుట్టినరోజు</option><option value="💍 పెళ్ళిరోజు">💍 పెళ్ళిరోజు</option></select><input id="bdayDate" type="date"><button onclick="saveBday()">✅ నమోదు చేయండి</button><div id="adminClearBox" style="display:none;margin-top:8px"><button onclick="clearAllBdays()" style="background:#C62828">🧹 అందరికీ అన్ని పుట్టినరోజులు Clear</button><button onclick="clearBibleTracker()" style="background:#222;margin-top:6px">🧹 బైబిల్ ట్రాకర్ Reset</button></div><div id="bdayList"></div></div>
-  <!-- 6 EE ROJU BIBLE CHADIVARA -->
-  <div class="track-box"><h3>📖 ఈ రోజు బైబిల్ చదివారా?</h3><div class="track-fire" id="trackFire">📖</div><div style="font-size:18px"><b id="trackStreak">0 రోజులు</b> <span style="font-size:13px;color:#555">కంటిన్యూగా చదివారు</span></div><div id="trackBadge"></div><button onclick="markBibleRead()" style="margin-top:10px">✅ నేను ఈరోజు బైబిల్ చదివాను</button><div id="trackMsg" style="font-size:13px;color:#2E7D32;margin-top:6px"></div></div>
-  <!-- 7 PAATA PAADANDI -->
-  <div class="voice-box"><h3>🎤 పాట పాడి పంపండి</h3><p style="font-size:13px;color:#555;margin:4px 0">మీరే పాట పాడండి - అందరూ వింటారు 🙏</p><input id="voiceName" placeholder="👤 మీ పేరు" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0"><div><button class="rec" onclick="startVoiceRec()">🔴 రికార్డ్</button><button class="stop" onclick="stopVoiceRec()">⏹️ ఆపండి</button></div><div id="voiceStatus" style="font-size:13px;color:#7B1FA2;margin:6px 0">🎤 రికార్డ్ నొక్కి పాడండి</div><audio id="voicePlayer" controls style="width:100%;display:none"></audio><button class="send" onclick="sendVoiceToAdmin()" style="display:none" id="voiceSendBtn">💚 అడ్మిన్ కి పంపండి</button><div id="voiceList"></div></div>
-  <!-- 8 EE ROJU VAKYAM -->
-  <div class="vakya-card" id="topCard"><div style="font-size:28px">✝️</div><img id="topImage" src="" loading="lazy"><div style="color:#7A0C1D">💬 వాక్యం</div><div id="topTitle" style="margin:12px 0;font-size:22px;color:#7A0C1D;line-height:1.4">మెలుకువ కలిగి ప్రార్థించండి</div><div id="topContent" style="white-space:pre-line;font-size:17px;color:#222;line-height:1.7"></div><div id="topDate" style="color:#666">📅 4/11/2026</div><div id="topShare" class="share-row"></div></div>
-  <!-- 9+10 EVENT BOX - CHRISTMAS + MAHASABHALU -->
-  <div class="event-box"><h3>📅 ఈవెంట్ బాక్స్</h3><div class="event-item"><b>🎄 క్రిస్మస్</b><div class="days" id="countDays">--</div><div style="font-size:13px;color:#222">డిసెంబర్ 25 వరకు</div></div><div class="event-item"><b>📅 మహాసభలు</b><div style="font-size:18px;color:#7A0C1D;margin-top:4px">జన 24, 25, 26 - మహా సభలు</div><div style="font-size:13px;color:#666">క్రిస్మస్ తరువాత ఈవెంట్ ఇదే</div></div></div>
-  <div class="section" style="padding:10px"><button onclick="toggleRecent()" id="recentBtn" style="width:100%;background:#7A0C1D;color:#fff;border:none;padding:12px;border-radius:12px;font-size:15px;cursor:pointer">📜 నిన్న + ఈ రోజు 👆</button><div id="recentWrap" style="display:none"><div id="postsList">లోడ్ అవుతోంది...</div><div id="booksResult"></div></div></div>
+<h2 style="text-align:center;color:#7A0C1D">✝️ సన్నిధి</h2>
+<div class="sannidhiItem"><span class="ic">👶</span><div><b>1. పిల్లల ప్రపంచం</b><small>పిల్లల కోసం కథలు, పాటలు</small></div></div>
+<div class="sannidhiItem"><span class="ic">📢</span><div><b>2. మన Ads</b><small>మన సన్నిధి ప్రకటనలు</small></div></div>
+<div class="sannidhiItem"><span class="ic">📖</span><div><b>3. దేవుని కథలు</b><small>యేసు ప్రభువు కథలు</small></div></div>
+<div class="sannidhiItem"><span class="ic">🎂</span><div><b>4. పుట్టినరోజు</b><small>ఈ రోజు పుట్టినరోజు వారికి ప్రార్థన</small></div></div>
+<div class="sannidhiItem" onclick="openBible('te')"><span class="ic">📖</span><div><b>5. ఈ రోజు బైబిల్ చదివారా?</b><small>నొక్కితే బైబిల్ ఓపెన్ అవుతుంది</small></div></div>
+<div class="sannidhiItem"><span class="ic">🎵</span><div><b>6. పాట పాడండి</b><small>మహిమ సన్నిధి పాటలు</small></div></div>
+<div class="sannidhiItem"><span class="ic">✨</span><div><b>7. ఈ రోజు వాక్యం</b><small id="dailyRef2">యోహాను 3:16</small></div></div>
+<div class="sannidhiItem"><span class="ic">📅</span><div><b>8. Event Box</b><small>మహాసభలు - తదుపరి ఈవెంట్</small></div></div>
 </div>
 
-<!-- 3 MEDIA - MAMULE -->
+<!-- MEDIA - PAGE 3 - NEW DESIGN, NO YELLOW -->
 <div id="page-media" class="page">
-<div class="door3">
-<div class="doorCard c1" onclick="openDoorCard(this,'quiz.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">🏆</div></div><div class="doorTxt"><b>🏆 క్విజ్</b><small>బైబిల్ క్విజ్ 👆</small></div></div>
-<div class="doorCard c2" onclick="openDoorCard(this,'daily.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">📖</div></div><div class="doorTxt"><b>📖 దినవరి వాక్యం</b><small>ఈరోజు వచనం 👆</small></div></div>
-<div class="doorCard c3" onclick="openDoorCard(this,'prayer.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">🙏</div></div><div class="doorTxt"><b>🙏 ప్రార్థన డైరీ</b><small>మీ ప్రార్థనలు 👆</small></div></div>
-</div>
-<div class="logo-row"><a href="kids.html"><div class="circle" style="border:2px solid #FF7043;background:#FFF3E0">👶</div><div class="lname">పిల్లలు</div></a><a href="bible.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">📖</div><div class="lname">బైబిల్</div></a><a href="calendar.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0;flex-direction:column;line-height:1"><span id="liveMon" style="font-size:11px;color:#C62828">NOV</span><span id="liveDay" style="font-size:22px;color:#222">20</span></div><div class="lname">క్యాలండర్</div></a><a href="gallery.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">🖼️</div><div class="lname">ఫోటోలు</div></a><a href="archive.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">వాక్యం</div></a><a href="voice.html"><div class="circle" style="border:2px solid #FFD54F;background:#FCE4EC">🎤</div><div class="lname">వాయిస్</div></a><a href="books.html"><div class="circle" style="border:2px solid #FFD54F;background:#E3F2FD">📚</div><div class="lname">బుక్స్</div></a><a href="videos.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFEBEE">🎥</div><div class="lname">వీడియోస్</div></a><a href="songs.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF8E1">🎵</div><div class="lname">పాటలు</div></a><a href="kathalu-cover.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">కథలు</div></a><a href="https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46" target="_blank"><div class="circle" style="border:2px solid #25D366"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></div><div class="lname">Channel</div></a><a href="https://www.facebook.com/share/1Hj7LwsXjP/" target="_blank"><div class="circle" style="border:2px solid #1877F2"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png"></div><div class="lname">Facebook</div></a><a href="https://youtube.com/@maasandesham_mahimasannidhi?si=mYsvkZn4owe6bKkC" target="_blank"><div class="circle" style="border:2px solid #FF0000"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png"></div><div class="lname">YouTube</div></a><a href="#" onclick="openChat();return false"><div class="circle" style="border:2px solid #673AB7;background:#EDE7F6">💬</div><div class="lname">అడ్మిన్ చాట్</div></a></div>
-<div class="sev-box"><div class="sev-head"><b>✦ సేవలు ✦</b></div><div class="sev-grid">
-<div class="sev-card" onclick="location.href='kids.html'"><div class="sev-big">👶</div><b>పిల్లల ప్రపంచం</b><br><small>కలరింగ్ + హీరోలు</small><br><a href="kids.html">👉 తెరవండి</a></div>
-<div class="sev-card" onclick="location.href='bible.html'"><div class="sev-big">📖</div><b>బైబిల్</b><br><small>తెలుగు + KJV</small><br><a href="bible.html">👉 చదవండి</a></div>
-<div class="sev-card" onclick="location.href='calendar.html'"><div class="sev-big">📅</div><b>క్యాలండర్</b><br><small>మహిమ సన్నిధి</small><br><a href="calendar.html">👉 చూడండి</a></div>
-<div class="sev-card" onclick="location.href='songs.html'"><div class="sev-big">🎵</div><b>పాటలు</b><br><small>క్రిస్టియన్ పాటలు</small><br><a href="songs.html">👉 వినండి</a></div>
-<div class="sev-card" onclick="location.href='books.html'"><div class="sev-big">📚</div><b>పుస్తకాలు</b><br><small>సందేశ పుస్తకాలు</small><br><a href="books.html">👉 చదవండి</a></div>
-<div class="sev-card" onclick="location.href='videos.html'"><div class="sev-big">🎥</div><b>వీడియోలు</b><br><small>వీడియో సందేశాలు</small><br><a href="videos.html">👉 చూడండి</a></div>
-<div class="sev-card" onclick="window.open('https://youtube.com/@maasandesham_mahimasannidhi','_blank')"><div class="sev-big"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png"></div><b>YouTube</b><br><small>మా ఛానల్</small><br><a href="https://youtube.com/@maasandesham_mahimasannidhi" target="_blank">👉 చూడండి</a></div>
-<div class="sev-card" onclick="window.open('https://www.facebook.com/share/1Hj7LwsXjP/','_blank')"><div class="sev-big"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg"></div><b>Facebook</b><br><small>మా ఫేస్బుక్ పేజీ</small><br><a href="https://www.facebook.com/share/1Hj7LwsXjP/" target="_blank">👉 చూడండి</a></div>
-<div class="sev-card" onclick="window.open('https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46','_blank')"><div class="sev-big"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></div><b>WhatsApp</b><br><small>మా ఛానల్</small><br><a href="https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46" target="_blank">👉 జాయిన్ అవ్వండి</a></div>
-<div class="sev-card" onclick="openChat()"><div class="sev-big">💬</div><b>Admin Chat</b><br><small>అడ్మిన్ తో మాట్లాడండి</small><br><a href="#" onclick="openChat();return false">👉 చాట్ చేయండి</a></div>
-<div class="sev-card" onclick="location.href='gallery.html'"><div class="sev-big">🖼️</div><b>గ్యాలరీ</b><br><small>ఫోటోలు</small><br><a href="gallery.html">👉 చూడండి</a></div>
-<div class="sev-card" onclick="location.href='voice.html'"><div class="sev-big">🎤</div><b>వాయిస్</b><br><small>వాయిస్ సందేశాలు</small><br><a href="voice.html">👉 వినండి</a></div>
-<div class="sev-card" onclick="location.href='archive.html'"><div class="sev-big">📜</div><b>వాక్యం</b><br><small>పాత వాక్యాలు</small><br><a href="archive.html">👉 చదవండి</a></div>
-<div class="sev-card" onclick="location.href='kathalu-cover.html'"><div class="sev-big">📖</div><b>దేవుని కథలు</b><br><small>దేవుని కథలు</small><br><a href="kathalu-cover.html">👉 కథలు చదవండి</a></div>
-</div><div class="sev-footer">✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦<small>మరనాత ✝️</small></div></div>
-<div class="ms-footer"><div style="font-size:28px">✝️</div><b>✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦</b><p>సన్నిధి వర్తమానములు<br>John Dalli | మరనాత ✝️</p></div>
+<div class="mediaTop"><h2>🎬 మీడియా</h2><p style="color:#555">పాటలు • వీడియోలు • ఫోటోలు</p></div>
+<div class="mediaCard"><div class="mediaHead m1"><h3>🎵 పాటలు</h3><p>మహిమ సన్నిధి పాటలు - ఆరాధన పాటలు</p></div><div class="mediaBody"><span>20+ పాటలు</span><button class="m1btn" onclick="alert('🎵 పాటలు త్వరలో')">▶️ వినండి</button></div></div>
+<div class="mediaCard"><div class="mediaHead m2"><h3>🎥 వీడియోలు</h3><p>ప్రసంగాలు & ఆరాధన వీడియోలు</p></div><div class="mediaBody"><span>ప్రసంగాలు</span><button class="m2btn" onclick="alert('🎥 వీడియోలు త్వరలో')">▶️ చూడండి</button></div></div>
+<div class="mediaCard"><div class="mediaHead m3"><h3>🖼️ ఫోటోలు</h3><p>సన్నిధి జ్ఞాపకాలు - ఫోటోలు</p></div><div class="mediaBody"><span>జ్ఞాపకాలు</span><button class="m3btn" onclick="alert('🖼️ ఫోటోలు త్వరలో')">👁️ చూడండి</button></div></div>
 </div>
 
-<!-- 4 PRAYER - MAMULE -->
+<!-- PRAYER -->
 <div id="page-prayer" class="page">
-<div style="background:#075E54;color:#fff;padding:16px;text-align:center;border-radius:0 0 20px 20px"><div style="font-size:32px">🙏💬</div><b style="font-size:20px">ప్రార్థన - మెసేజ్</b></div>
-<div style="background:#FFF7CC;border:2px solid #FFD54F;border-radius:14px;padding:12px;margin:12px;text-align:center"><div style="font-size:15px">📅 <b>షెడ్యూల్</b></div><div id="prayerSchedShow" style="font-size:14px;color:#7a3b00;margin-top:4px">ఇంకా షెడ్యూల్ పెట్టలేదు</div></div>
-<div class="prayer-card"><div style="font-size:16px">🙏 <b>ప్రార్థన గ్రూప్</b></div><div id="prayerGroupStatus" style="font-size:13px;color:#075E54;margin-top:6px">● చూస్తున్నాం...</div><button onclick="location.href='prayer-chat.html'" style="width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:20px;font-size:16px;margin-top:10px">💬 LIVE ప్రార్థన చాట్ లోకి వెళ్ళండి 👉</button><div id="prayerAdminBox" style="display:none;margin-top:10px"><button onclick="prayerAdminSend('OPEN')" style="width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px">✅ గ్రూప్ OPEN</button><button onclick="prayerAdminSend('CLOSE')" style="width:100%;background:#ef4444;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">⛔ గ్రూప్ CLOSE</button><button onclick="prayerClearAll()" style="width:100%;background:#222;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">🧹 అందరికీ క్లియర్</button><div style="margin-top:10px;text-align:left"><input id="prayerSchedInput" placeholder="రేపు ఉదయం ప్రార్థన" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;margin-top:4px"><button onclick="prayerSetSched()" style="width:100%;background:#FFD54F;border:0;padding:10px;border-radius:20px;margin-top:6px">📅 షెడ్యూల్ పెట్టండి</button></div><div id="prayerTimerShow" style="font-size:14px;color:#075E54;margin-top:8px"></div></div></div>
-<div id="prayerBlockedBox" style="display:none;background:#ffebee;color:#c62828;text-align:center;padding:14px;margin:12px;border-radius:14px">🚫 మీరు బ్లాక్ అయ్యారు</div>
-<div id="prayerClosedBox" style="display:none;background:#ffebee;color:#c62828;text-align:center;padding:16px;margin:12px;border-radius:14px">⛔ ప్రార్థన గ్రూప్ CLOSE లో ఉంది</div>
-<div id="prayerMsgs"></div>
-<div style="display:flex;gap:6px;padding:10px" id="prayerInputRow"><input id="prayerInput" placeholder="🙏 ఎవరి కోసం ప్రార్థన..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ccc"><button onclick="prayerSend()" style="background:#25D366;color:#fff;border:0;padding:12px 18px;border-radius:25px">➤ పంపు</button></div>
+<div class="prayerBox"><h2>🙏 ప్రార్థన అడగండి</h2><p>మేము మీ కోసం ప్రార్థిస్తాము. ఆమేన్.</p><textarea placeholder="మీ ప్రార్థన అవసరం ఇక్కడ రాయండి..."></textarea><br><button onclick="alert('🙏 మీ ప్రార్థన అందింది! మేము ప్రార్థిస్తాము.')">🙏 ప్రార్థన పంపండి</button></div>
+<div class="card" style="margin-top:14px;text-align:center"><b style="color:#7A0C1D">📞 సంప్రదించండి</b><br>BM Mahima Sannidhi - Bible Mission</div>
 </div>
 
-<!-- 5 MORE - MAMULE -->
+<!-- MORE -->
 <div id="page-more" class="page">
-<div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p></div>
-<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #FFD54F;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg'"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>Google Pay / PhonePe / Paytm</small></div></div>
-<div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
-<div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
+<h2 style="text-align:center;color:#7A0C1D">••• మరిన్ని</h2>
+<div class="moreItem" onclick="openBible('te')">📖 బైబిల్ <span>›</span></div>
+<div class="moreItem">ℹ️ మా గురించి <span>›</span></div>
+<div class="moreItem">📱 App Share చేయండి <span>›</span></div>
+<div class="moreItem">⭐ Rate చేయండి <span>›</span></div>
+<div class="moreItem">🙏 మరనాత <span>›</span></div>
+</div>
 </div>
 
-<div class="modal" id="postModal"><div class="modalBox"><div style="text-align:right"><button onclick="closePost()" style="border:none;background:#eee;padding:8px 14px;border-radius:20px">✖️ మూసేయండి</button></div><div id="postModalContent"></div></div></div>
-<div class="modal" id="sponImgModal" style="align-items:center"><div style="background:#000;width:100%;max-width:600px;padding:10px;text-align:center"><img id="sponFullImg" src="" style="width:100%;height:auto;max-height:85vh;object-fit:contain;border-radius:12px"><br><button onclick="document.getElementById('sponImgModal').style.display='none';unlockBody()" style="background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;margin-top:8px">✖️ మూసేయండి</button></div></div>
-<div class="modal" id="chatModal"><div class="modalBox"><h3 style="margin:0;color:#0B3D2E">💬 అడ్మిన్ చాట్</h3><div id="blockedBanner" style="display:none;background:#FFEBEE;border:2px solid #E53935;padding:10px;border-radius:10px;color:#C62828;text-align:center;margin-bottom:10px">🚫 మీరు బ్లాక్ అయ్యారు</div><label>👤 మీ పేరు</label><input id="chatName" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="మీ పేరు"><label>🏡 మీ ఊరు</label><input id="chatVillage" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: పలుకుర్తి"><label>📞 ఫోన్ నంబర్</label><input id="chatPhone" type="tel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: 98765 43210"><div id="chatMsgs"></div><textarea id="chatText" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc" placeholder="ఇక్కడ ప్రార్థన రాయండి..."></textarea><button onclick="sendUserChat()" style="width:100%;padding:13px;background:#0B3D2E;color:white;border:none;border-radius:25px;font-size:16px;margin-top:8px">📩 పంపండి</button><button onclick="closeChat()" style="width:100%;padding:10px;background:#999;color:white;border:none;border-radius:25px;margin-top:8px">✖️ మూసేయండి</button></div></div>
+<div id="verseModal" class="modal" onclick="if(event.target===this) closeVerseModal()"><div class="modalBox"><h3 id="verseModalTitle" style="color:#7A0C1D;text-align:center">📖 వచనం</h3><p id="verseModalText" style="font-size:19px;line-height:1.7"></p><button style="background:#E8EEF7" onclick="saveCurrentVerse()">🔖 వచనం సేవ్ చేయి</button><button style="background:#2E7D5B;color:#fff" onclick="shareCurrentVerse()">📤 వచనం షేర్ చేయి</button><button style="background:#0A1A5C;color:#fff" onclick="copyCurrentVerse()">📋 కాపీ చేయి</button><button style="background:#eee" onclick="closeVerseModal()">❌ మూసివేయి</button></div></div>
 
 <script>
-let coverDeferred = null;
-window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); coverDeferred = e; let b=document.getElementById('coverInstallBtn'); if(b) b.textContent='📲 Install App 👆'; });
-function doCoverInstall(){ if(coverDeferred){ coverDeferred.prompt(); coverDeferred.userChoice.then((r)=>{ if(r.outcome==='accepted') alert('🙏 దేవునికి స్తోత్రం! యాప్ ఇన్స్టాల్ అయ్యింది'); coverDeferred=null; }); } else { alert('📲 పైన ⋮ -> Add to Home Screen / Install App నొక్కండి'); } }
-function openDoorCard(el,link){el.classList.add('open');setTimeout(()=>{location.href=link;},700);}
-function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));let el=document.getElementById('page-'+p);if(el)el.classList.add('active');document.querySelectorAll('.fb-nav a, .fb-nav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});let col=p==='media'?'#5B8DEF':p==='prayer'?'#075E54':p==='more'?'#065F46':p==='sannidhi'?'#7A0C1D':'#7A0C1D';let tb=document.getElementById('topbar');if(tb)tb.style.background=col;if(p==='prayer'){prayerRender();}}
-function toggleRecent(){let w=document.getElementById('recentWrap');let b=document.getElementById('recentBtn');if(!w)return;let open=w.style.display==='none';w.style.display=open?'block':'none';if(b)b.textContent=open?'📜 మూసేయండి ✖️':'📜 నిన్న + ఈ రోజు 👆';if(open){renderPosts();}}
-async function fetchFast(url,ms=3000){let file=url.split('?')[0];try{let cached=localStorage.getItem('cache_'+file);if(cached)return JSON.parse(cached);}catch(e){}try{let c=new AbortController();let t=setTimeout(()=>c.abort(),ms);let r=await fetch(file,{signal:c.signal});clearTimeout(t);if(!r.ok)return null;let j=await r.json();try{localStorage.setItem('cache_'+file,JSON.stringify(j));}catch(e){}return j;}catch(e){return null;}}
-async function askNotif(){if(!('Notification' in window)){alert('ఈ ఫోన్ లో నోటిఫికేషన్ రాదు!');return;}let p=await Notification.requestPermission();let st=document.getElementById('notifStatus');if(p==='granted'){localStorage.setItem('ms_notif_on','1');if(st)st.textContent='✅ ఆన్ అయ్యింది!';alert('✅ నోటిఫికేషన్ ఆన్ అయ్యింది!');}else{if(st)st.textContent='❌ Allow నొక్కలేదు';}}
-function shareAnyPage(){let pageLink=window.location.href;let appLink="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html";let text="🙏 BM మహిమ సన్నిధి 🙏\n"+pageLink+"\n\n📲 యాప్ 👇\n"+appLink;window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");}
-let allPosts=[];let allBooks=[];let _scrollY=0;
-function lockBody(){if(document.body.classList.contains('lock'))return;_scrollY=window.scrollY;document.body.classList.add('lock');document.body.style.top='-'+_scrollY+'px';}
-function unlockBody(){if(!document.body.classList.contains('lock'))return;document.body.classList.remove('lock');document.body.style.top='';window.scrollTo(0,_scrollY);}
-function fixT(s){if(!s)return '';try{if(/[\u00C0-\u00FF]/.test(s)||s.indexOf('à')>=0||s.indexOf('Ã')>=0){let bytes=new Uint8Array([...s].map(c=>c.charCodeAt(0)&255));let decoded=new TextDecoder('utf-8').decode(bytes);if(decoded&&decoded.indexOf('[STRIPPED 3 bytes]')===-1)return decoded;}}catch(e){}return s;}
-function bookText(b){let t=(b.title||'')+' '+(b.desc||b.description||'')+' ';let arr=b.pages||b.chapters||b.items||[];if(Array.isArray(arr))arr.forEach(p=>{if(typeof p==='string')t+=p+' ';else t+=(p.title||p.t||p.name||'')+' '+(p.content||p.c||p.text||'');});return t;}
-function parsePostDate(s){if(!s)return null;s=String(s).trim();if(s.includes('T')){let d=new Date(s);return isNaN(d)?null:d;}let m=s.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m){let d=new Date(m[3],m[2]-1,m[1]);return d;}let d2=new Date(s);return isNaN(d2)?null:d2;}
-function parseSchedDT(p){let d=p.schedDate||"";if(!d)return null;d=String(d).trim();if(/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(d)){let q=d.split("/");d=q[2]+"-"+q[1].padStart(2,"0")+"-"+q[0].padStart(2,"0");}if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;let t=p.schedTime||p.time||"00:00";let dt=new Date(d+"T"+t+":00");return isNaN(dt)?null:dt;}
-function isScheduledVisible(p){let dt=parseSchedDT(p);if(!dt)return true;return dt<=new Date();}
-function isRecentPost(p){let d=parsePostDate(p.date);if(!d)return true;let today=new Date();today.setHours(0,0,0,0);let pd=new Date(d);pd.setHours(0,0,0,0);let diff=Math.floor((today-pd)/(1000*60*60*24));return diff>=0&&diff<=1;}
-function getRecentPosts(){return allPosts.filter(p=>isScheduledVisible(p)&&isRecentPost(p));}
-async function sharePost(i,type){let p=allPosts[i];if(!p)return;let appLink="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html";let text=(p.title||'')+'\n\n'+(p.content||'')+'\n\n📖 BM మహిమ సన్నిధి\n🙏 మరనాత\n\n📲 యాప్ 👇\n'+appLink;if(type==='fb'){try{await navigator.clipboard.writeText(text+'\n'+location.href);}catch(e){}window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),'_blank');}else if(type==='wa'){window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+location.href),'_blank');}else{try{await navigator.clipboard.writeText(text+'\n'+location.href);alert('✅ కాపీ అయ్యింది!');}catch(e){prompt('కాపీ చేసుకోండి:',text);}}}
-async function loadPosts(){try{let cached=JSON.parse(localStorage.getItem('ms_posts_cache')||'[]');if(cached.length){allPosts=cached;renderPosts();}}catch(e){}let data=await fetchFast('posts.json',4000);if(data&&Array.isArray(data)){allPosts=data.map(p=>({title:fixT(p.title),content:fixT(p.content),date:p.date,schedDate:p.schedDate||"",schedTime:p.schedTime||p.time||"",image:p.image,audio:p.audio,type:p.type,publishAt:p.publishAt}));try{localStorage.setItem('ms_posts_cache',JSON.stringify(allPosts.slice(0,20)));}catch(e){}}let bData=await fetchFast('books.json',3000);if(bData)allBooks=bData;let recent=getRecentPosts();if(recent.length>0){let p=recent[0];document.getElementById('topTitle').innerHTML=p.title||'';document.getElementById('topContent').innerText=p.content||'';document.getElementById('topDate').innerText='📅 '+(p.date||'');let ti=document.getElementById('topImage');if(p.image){ti.src=p.image;ti.style.display='block';}else{ti.style.display='none';}}else{document.getElementById('topTitle').innerHTML='🙏 ఈ రోజు వాక్యం ఇంకా రాలేదు';document.getElementById('topContent').innerText='';}document.getElementById('topShare').innerHTML='';renderPosts();}
-function renderPosts(){let q=document.getElementById('searchBox').value.toLowerCase().trim();let base=q?allPosts.filter(isScheduledVisible):getRecentPosts();let list=base.filter(p=>((p.title||'')+(p.content||'')+(p.date||'')).toLowerCase().includes(q));let box=document.getElementById('postsList');if(!box)return;if(list.length==0){box.innerHTML=q?'📭 ఇంకా ఏమీ లేవు!':'📭 నిన్న + ఈ రోజు ఏమీ లేవు!';}else{box.innerHTML=list.map(p=>{let idx=allPosts.indexOf(p);let img=p.image?`<img src="${p.image}">`:'';return `<div class="post" onclick="openPost(${idx})">${img}<div class="p-title">${p.title||''}</div><div class="p-content">${(p.content||'').slice(0,120)}${(p.content||'').length>120?'... 👆':''}</div><div class="p-date">📅 ${p.date||''}</div></div>`;}).join('');}let bBox=document.getElementById('booksResult');if(q&&allBooks.length){let bl=allBooks.filter(b=>bookText(b).toLowerCase().includes(q));if(bl.length)bBox.innerHTML='<h3>📚 బుక్స్ లో దొరికినవి</h3>'+bl.map((b,bi)=>`<div class="post" onclick="location.href='books.html'"><div class="p-title">📚 ${b.title}</div><div class="p-content">${b.desc||''}</div></div>`).join('');else bBox.innerHTML='';}else if(bBox)bBox.innerHTML='';}
-async function globalSearch(){let q=document.getElementById('searchBox').value.toLowerCase().trim();let box=document.getElementById('globalResult');if(!q){box.style.display='none';box.innerHTML='';renderPosts();return;}box.style.display='block';let links=[{t:'👶 పిల్లల ప్రపంచం',k:'pillalu kids pillala coloring kalaring',l:'kids.html'},{t:'📖 బైబిల్',k:'bible బైబిల్',l:'bible.html'},{t:'📚 పుస్తకాలు',k:'book బుక్ పుస్తకం',l:'books.html'},{t:'🎵 పాటలు',k:'song పాట పాటలు',l:'songs.html'},{t:'🎤 వాయిస్',k:'voice వాయిస్',l:'voice.html'},{t:'🎥 వీడియోలు',k:'video వీడియో',l:'videos.html'},{t:'📅 క్యాలండర్',k:'calendar క్యాలండర్',l:'calendar.html'},{t:'🖼️ గ్యాలరీ',k:'gallery ఫోటో గ్యాలరీ',l:'gallery.html'},{t:'🙏 ప్రార్థన డైరీ',k:'prayer ప్రార్థన',l:'prayer.html'},{t:'🏆 క్విజ్',k:'quiz క్విజ్',l:'quiz.html'},{t:'📖 దేవుని కథలు',k:'katha కథ కథలు stories',l:'kathalu-cover.html'}];let h='';links.filter(x=>(x.t+x.k).toLowerCase().includes(q)).forEach(x=>{h+=`<div class="today-item" onclick="location.href='${x.l}'"><b>${x.t}</b><span class="go">➡️</span></div>`;});let posts=allPosts.filter(p=>((p.title||'')+(p.content||'')).toLowerCase().includes(q)).slice(0,3);posts.forEach(p=>{let idx=allPosts.indexOf(p);h+=`<div class="today-item" onclick="openPost(${idx})"><b>📜 ${p.title||''}<small>${p.date||''}</small></b><span class="go">➡️</span></div>`;});box.innerHTML=h?h:'<div style="text-align:center;padding:10px;color:#666">📭 ఏమీ దొరకలేదు</div>';renderPosts();}
-function openPost(i){let p=allPosts[i];if(!p)return;document.getElementById('postModalContent').innerHTML=`${p.image?`<img src="${p.image}" style="width:100%;border-radius:12px">`:''}<h2 style="color:#0F2F6B;text-align:center;font-size:22px">${p.title||''}</h2><div style="white-space:pre-line;font-size:17px;line-height:1.8;text-align:center;color:#3B2314">${(p.content||'').replace(/\n/g,'<br>')}</div><p style="text-align:center;color:gray">📅 ${p.date||''}</p><div class="share-row"><button class="btn-fb" onclick="sharePost(${i},'fb')">📘 Facebook</button><button class="btn-wa" onclick="sharePost(${i},'wa')">💚 WhatsApp</button><button class="btn-copy" onclick="sharePost(${i},'copy')">🔗 కాపీ</button></div>`;document.getElementById('postModal').style.display='flex';lockBody();}
-function closePost(){document.getElementById('postModal').style.display='none';unlockBody();}
-document.getElementById('postModal').addEventListener('click',e=>{if(e.target.id==='postModal')closePost();});
-let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e)=>{e.preventDefault();deferredPrompt = e;window.deferredPrompt = e;let b = document.getElementById('installBtn');if(b) b.style.display = 'block';let h = document.getElementById('installHint');if(h) h.textContent = "✅ యాప్ రెడీ! బటన్ నొక్కండి";});
-document.getElementById('installBtn').onclick = ()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then((r)=>{if(r.outcome === 'accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); }deferredPrompt = null;window.deferredPrompt = null;});}};
-function installAppUniversal(){ document.getElementById('installBtn').click(); }
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-const PRAYER_TOPIC='ms2-prayer-chat-2026';
-function prayerMyCode(){let c=localStorage.getItem('ms_prayer_code');if(!c){c='P'+Math.floor(1000+Math.random()*9000);localStorage.setItem('ms_prayer_code',c);}return c;}
-let prayerMsgs=JSON.parse(localStorage.getItem('ms_prayer_msgs2')||'[]');
-let prayerOpen=false;let prayerSched='';let prayerBlockedCodes=JSON.parse(localStorage.getItem('ms_prayer_blocked')||'[]');
-let prayerLastLive=0;
-function prayerIsReallyOpen(){ return prayerOpen; }
-function prayerIsAdmin(){return location.search.includes('admin=1985');}
-function prayerIsBlocked(){return prayerBlockedCodes.includes(prayerMyCode());}
-async function prayerNtfySend(msg){try{await fetch('https://ntfy.sh/'+PRAYER_TOPIC,{method:'POST',body:msg});}catch(e){}}
-function prayerAdminSend(cmd){ prayerNtfySend('PRAYER_'+cmd+'|'+cmd+'|'+Date.now()); if(cmd==='OPEN'){ prayerOpen=true; prayerLastLive=Date.now(); localStorage.setItem('ms_prayer_open','1'); } else { prayerOpen=false; prayerLastLive=0; localStorage.setItem('ms_prayer_open','0'); } prayerRender(); alert(cmd==='OPEN'?'✅ OPEN అయ్యింది!':'⛔ CLOSE అయ్యింది!'); }
-function prayerSetSched(){let t=document.getElementById('prayerSchedInput').value.trim();if(!t)return;prayerNtfySend('PRAYER_SCHED_'+t);prayerSched=t;prayerRender();alert('✅ షెడ్యూల్ పెట్టారు!');}
-function prayerClearAll(){if(!confirm('అందరికీ మొత్తం క్లియర్ చేయాలా?'))return;prayerMsgs=[];localStorage.setItem('ms_prayer_msgs2',JSON.stringify([]));prayerRender();}
-function prayerRender(){ let open=prayerIsReallyOpen(); let showOpen = prayerIsAdmin() ? prayerOpen : open; let admin=prayerIsAdmin(); document.getElementById('prayerAdminBox').style.display=admin?'block':'none'; document.getElementById('prayerSchedShow').innerText=prayerSched||'ఇంకా షెడ్యూల్ పెట్టలేదు'; let st=document.getElementById('prayerGroupStatus'); if(showOpen){ st.innerText='🟢 LIVE - పాస్టర్ గారు ఆన్ లో ఉన్నారు!'; st.style.color='#2E7D32'; } else { st.innerText='🔴 CLOSE - పాస్టర్ OPEN చేసే వరకు ఆగండి 🙏'; st.style.color='#C62828'; } let blocked=prayerIsBlocked(); document.getElementById('prayerBlockedBox').style.display=blocked?'block':'none'; document.getElementById('prayerClosedBox').style.display=(!showOpen&&!blocked)?'block':'none'; document.getElementById('prayerInputRow').style.display=(showOpen&&!blocked)?'flex':'none'; let box=document.getElementById('prayerMsgs');let myCode=prayerMyCode();let show=admin?prayerMsgs:prayerMsgs.filter(m=>m.showAll); if(!show.length)box.innerHTML='<p style="text-align:center;color:#999">ఇంకా ప్రార్థనలు లేవు 🙏</p>'; else box.innerHTML=show.map(m=>{let canEdit=admin||m.code===myCode;let btns='';if(admin)btns+='<button onclick="prayerApprove(\''+m.id+'\')" style="flex:1;background:#25D366;color:#fff;border:0;padding:8px;border-radius:15px">👁️ చూపించు</button>';if(canEdit)btns+='<button onclick="prayerDel(\''+m.id+'\')" style="background:#ef4444;color:#fff;border:0;padding:8px 12px;border-radius:15px">🗑️</button>';return '<div class="prayer-msg"><b>🙏 '+m.name+'</b><div style="font-size:16px;margin-top:4px">'+m.text+'</div><small style="color:#999">'+m.time+'</small><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+btns+'</div></div>';}).join(''); }
-function prayerSend(){ if(prayerIsBlocked()){alert('🚫 బ్లాక్ అయ్యారు');return;} if(!prayerIsReallyOpen() && !prayerIsAdmin()){alert('⛔ CLOSE లో ఉంది');return;} let t=document.getElementById('prayerInput').value.trim();if(!t)return;let isAdmin=prayerIsAdmin();let name=isAdmin?'అడ్మిన్':(localStorage.getItem('ms_chat_name')||'భక్తుడు');let code=prayerMyCode();let id='M'+Date.now();let m={id:id,name:name,text:t,time:new Date().toLocaleString('te-IN'),showAll:isAdmin?true:false,code:code,isAdmin:isAdmin};prayerMsgs.push(m);localStorage.setItem('ms_prayer_msgs2',JSON.stringify(prayerMsgs));prayerNtfySend('PRAYER_MSG_'+id+'|'+code+'|'+name+'|'+(isAdmin?'1':'0')+'|'+t);prayerNtfySend('PRAYER|'+name+'||'+t+'|');document.getElementById('prayerInput').value='';alert('✅ పంపించారు!');prayerRender(); }
-function prayerApprove(id){let m=prayerMsgs.find(x=>x.id===id);if(!m)return;m.showAll=true;localStorage.setItem('ms_prayer_msgs2',JSON.stringify(prayerMsgs));prayerNtfySend('PRAYER_SHOW_'+id);prayerRender();}
-function prayerDel(id){if(!confirm('డిలీట్ చేయాలా?'))return;prayerMsgs=prayerMsgs.filter(x=>x.id!==id);localStorage.setItem('ms_prayer_msgs2',JSON.stringify(prayerMsgs));prayerNtfySend('PRAYER_DEL_'+id);prayerRender();}
-let prayerSeenIds = new Set();
-async function pollPrayerHome(){ try{ let r = await fetch('https://ntfy.sh/'+PRAYER_TOPIC+'/json?since=all&poll=1'); let txt = await r.text(); let changed = false; let lines = txt.split('\n').filter(Boolean).slice(-30); lines.forEach(l=>{ try{ let j = JSON.parse(l); if(!j.message) return; let key = j.id+'|'+j.message; if(prayerSeenIds.has(key)) return; prayerSeenIds.add(key); if(j.message.startsWith('PRAYER_LIVE|')){ prayerOpen=true; prayerLastLive=Date.now(); localStorage.setItem('ms_prayer_open','1'); changed=true; return; } if(j.message.startsWith('PRAYER_OPEN|')){ prayerOpen=true; prayerLastLive=Date.now(); localStorage.setItem('ms_prayer_open','1'); changed=true; return; } if(j.message.startsWith('PRAYER_CLOSE|')){ prayerOpen=false; prayerLastLive=0; localStorage.setItem('ms_prayer_open','0'); changed=true; return; } if(j.message.startsWith('PRAYER_OPEN')){ prayerOpen=true; prayerLastLive=Date.now(); changed=true; return; } if(j.message.startsWith('PRAYER_CLOSE')){ prayerOpen=false; prayerLastLive=0; changed=true; return; } if(j.message.startsWith('PRAYER_SCHED_')){ prayerSched=j.message.replace('PRAYER_SCHED_',''); changed=true; } if(j.message.startsWith('PRAYER_MSG_')){ let rest=j.message.replace('PRAYER_MSG_',''); let parts=rest.split('|'); let id=parts[0], code=parts[1], name=parts[2], isAdm=parts[3]==='1', text=parts.slice(4).join('|'); if(text && !prayerMsgs.some(x=>x.id===id)){ prayerMsgs.push({id:id, name:name, text:text, time:new Date().toLocaleString('te-IN'), showAll:isAdm?true:false, code:code, isAdmin:isAdm}); localStorage.setItem('ms_prayer_msgs2', JSON.stringify(prayerMsgs)); changed=true; } } if(j.message.startsWith('PRAYER_SHOW_')){ let id=j.message.replace('PRAYER_SHOW_',''); let m=prayerMsgs.find(x=>x.id===id); if(m){ m.showAll=true; localStorage.setItem('ms_prayer_msgs2', JSON.stringify(prayerMsgs)); changed=true; } } if(j.message.startsWith('PRAYER_DEL_')){ let id=j.message.replace('PRAYER_DEL_',''); prayerMsgs=prayerMsgs.filter(x=>x.id!==id); localStorage.setItem('ms_prayer_msgs2', JSON.stringify(prayerMsgs)); changed=true; } if(j.message.startsWith('PRAYER|')){ let p=j.message.split('|'); let nm=p[1], msg=p[3]; if(msg && msg!=='undefined'){ let fakeId='P'+j.time; if(!prayerMsgs.some(x=>x.text===msg && x.name===nm)){ prayerMsgs.push({id:fakeId, name:nm, text:msg, time:new Date().toLocaleString('te-IN'), showAll:true, code:'', isAdmin:false}); localStorage.setItem('ms_prayer_msgs2', JSON.stringify(prayerMsgs)); changed=true; } } } }catch(e){} }); if(changed) prayerRender(); }catch(e){} }
-setInterval(pollPrayerHome, 5000); pollPrayerHome();
-const CHAT_TOPIC='ms2-mahima-sannidhi-chat-2026';
-function getMyCode(){let c=localStorage.getItem('ms_chat_code');if(!c){c=''+Math.floor(1000+Math.random()*9000);localStorage.setItem('ms_chat_code',c);}return c;}
-function isBlocked(){return localStorage.getItem('ms_im_blocked')==='1';}
-function openChat(){document.getElementById('chatModal').style.display='flex';lockBody();document.getElementById('chatName').value=localStorage.getItem('ms_chat_name')||'';document.getElementById('chatVillage').value=localStorage.getItem('ms_chat_village')||'';document.getElementById('chatPhone').value=localStorage.getItem('ms_chat_phone')||'';document.getElementById('blockedBanner').style.display=isBlocked()?'block':'none';}
-function closeChat(){document.getElementById('chatModal').style.display='none';unlockBody();}
-async function sendUserChat(){if(isBlocked()){alert('🚫 బ్లాక్ అయ్యారు!');return;}let name=document.getElementById('chatName').value.trim();let village=document.getElementById('chatVillage').value.trim();let phone=document.getElementById('chatPhone').value.trim();let msg=document.getElementById('chatText').value.trim();if(!msg)return;if(!name)name='భక్తుడు';localStorage.setItem('ms_chat_name',name);localStorage.setItem('ms_chat_village',village);localStorage.setItem('ms_chat_phone',phone);let code=getMyCode();let time=new Date().toLocaleString('te-IN');try{await fetch('https://ntfy.sh/'+CHAT_TOPIC,{method:'POST',body:'USER_MSG_'+code+'|'+name+'|'+village+'|'+phone+'|'+msg+'|'+time});}catch(e){}document.getElementById('chatText').value='';alert('✅ పంపించారు!');}
-document.getElementById('chatModal').addEventListener('click',e=>{if(e.target.id==='chatModal')closeChat();});
-function updateCountdown(){let now=new Date();now.setHours(0,0,0,0);let year=now.getFullYear();let christmas=new Date(year,11,25);let daysEl=document.getElementById('countDays');if(!daysEl)return;let diff=Math.ceil((christmas-now)/(1000*60*60*24));if(diff<0)diff=0;daysEl.textContent=diff+" రోజులు";}
-updateCountdown();
-let _t=new Date();let _mons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];let _lm=document.getElementById('liveMon');if(_lm)_lm.textContent=_mons[_t.getMonth()];let _ld=document.getElementById('liveDay');if(_ld)_ld.textContent=_t.getDate();
-function getItemDate(it){let s=it.date||it.createdAt||it.created||it.updatedAt||it.publishAt||it.schedDate||"";if(!s)return null;let d=parsePostDate(s);if(d)return d;let d2=new Date(s);return isNaN(d2)?null:d2;}
-async function loadTodayUpdates(){let box=document.getElementById('todayUpdatesList');if(!box)return;let all=[];let songs=await fetchFast('songs.json',3000)||[];if(Array.isArray(songs))songs.forEach(s=>{all.push({icon:'🎵',label:'కొత్త పాట',title:s.title||s.name||'పాట',date:getItemDate(s),link:'songs.html'});});let books=await fetchFast('books.json',3000)||[];if(Array.isArray(books))books.forEach(b=>{all.push({icon:'📚',label:'బుక్',title:b.title||'బుక్',date:getItemDate(b),link:'books.html'});});let videos=await fetchFast('videos.json',3000)||[];if(Array.isArray(videos))videos.forEach(v=>{all.push({icon:'🎥',label:'వీడియో',title:v.title||'వీడియో',date:getItemDate(v),link:'videos.html'});});let voice=await fetchFast('voice.json',3000)||[];if(Array.isArray(voice))voice.forEach(v=>{all.push({icon:'🎤',label:'వాయిస్',title:v.title||'వాయిస్',date:getItemDate(v),link:'voice.html'});});all=all.filter(x=>x.date).sort((a,b)=>b.date-a.date);if(!all.length){box.innerHTML='<div style="text-align:center;padding:10px">🙏 త్వరలో కొత్తది వస్తుంది</div>';return;}let latest=all[0];let dStr=latest.date.getDate().toString().padStart(2,'0')+'-'+(latest.date.getMonth()+1).toString().padStart(2,'0')+'-'+latest.date.getFullYear();box.innerHTML=`<div class="today-item" onclick="location.href='${latest.link}'"><span style="font-size:22px">${latest.icon}</span><b>${String(latest.title||'').slice(0,70)}<small>${latest.label} • 📅 ${dStr}</small></b><span class="go">➡️</span></div>`;}
-function openSponImg(src){document.getElementById('sponFullImg').src=src;document.getElementById('sponImgModal').style.display='flex';lockBody();}
-async function loadSponCarousel(){let wrap=document.getElementById('sponScroll');if(!wrap)return;let ads=null;try{let r=await fetch('sponsors.json');ads=await r.json();}catch(e){ads=null;}if(ads&&Array.isArray(ads)&&ads.length){renderSponsors(ads);}else{wrap.innerHTML='<div style="padding:14px;text-align:center;width:100%;color:#222">🙏 స్పాన్సర్స్ త్వరలో...</div>';}}
-function renderSponsors(ads){let wrap=document.getElementById('sponScroll');let dots=document.getElementById('sponDots');if(!wrap)return;wrap.innerHTML=ads.map(a=>{let photo=a.photo?`<img src="${a.photo}" alt="" onclick="openSponImg('${a.photo}')" onerror="this.style.display='none'">`:`<div style="font-size:55px;padding:14px;text-align:center">${a.emoji||'🙏'}</div>`;let wa=a.whatsapp?`<a href="https://wa.me/${a.whatsapp}?text=${encodeURIComponent('🙏 '+(a.name||''))}" target="_blank" style="background:#25D366;color:#fff;padding:7px 12px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px;margin:2px">💚 WhatsApp</a>`:'';let call=a.phone?`<a href="tel:${a.phone}" style="background:#0B3D2E;color:#fff;padding:7px 12px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px;margin:2px">📞 Call</a>`:'';let main=a.link?`<a href="${a.link}" target="_blank" style="background:#FF0000;color:#fff;padding:7px 12px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px;margin:2px">${a.button||'👉 చూడండి'}</a>`:'';return `<div class="spon-slide">${photo}<div style="padding:10px;text-align:center"><small style="color:#666;white-space:pre-line;line-height:1.5">${a.text||''}</small><br><div style="margin-top:6px">${wa}${call}${main}</div></div></div>`;}).join('');dots.innerHTML=ads.map((_,i)=>`<span class="${i==0?'on':''}" onclick="document.getElementById('sponScroll').scrollTo({left:${i}*document.getElementById('sponScroll').clientWidth,behavior:'smooth'})"></span>`).join('');}
-loadPosts();
-setTimeout(()=>{loadTodayUpdates();},2000);
-setTimeout(()=>{loadSponCarousel();},3000);
-prayerRender();
-</script>
-<script>
-const BMMS_SYNC_TOPIC='bmms-sync-all-2026';
-let bmmsSeenMain=JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
-async function bmmsMainSync(){
-  try{
-    let r=await fetch('https://ntfy.sh/'+BMMS_SYNC_TOPIC+'/json?since=all&poll=1');
-    let txt=await r.text();
-    let changedPosts=false, changedToday=false;
-    txt.split('\n').filter(Boolean).slice(-30).forEach(l=>{
-      try{
-        let j=JSON.parse(l);
-        if(!j.message||!j.message.startsWith('BMMS_SYNC|'))return;
-        let p=j.message.split('|');
-        if(bmmsSeenMain.includes(p[1]))return;
-        bmmsSeenMain.push(p[1]);
-        if(bmmsSeenMain.length>100) bmmsSeenMain=bmmsSeenMain.slice(-100);
-        localStorage.setItem('bmms_seen_sync',JSON.stringify(bmmsSeenMain));
-        let type=p[2];
-        let data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
-        let map={vakyam:'posts.json',videos:'videos.json',voice:'voice.json',gallery:'gallery.json',kathalu:'kathalu.json',prarthana:'prarthana.json',bommalu:'bommalu.json',songs:'songs.json',books:'books.json'};
-        let file=map[type]; if(!file) return;
-        let mainObj={title:data.title,content:data.lyrics||data.desc||'',lyrics:data.lyrics||'',desc:data.desc||'',date:data.date||new Date().toLocaleDateString('te-IN'),image:data.img||'',img:data.img||'',link:data.link||'',url:data.link||'',audio:data.link||'',folder:data.folder||'',pages:data.pages||undefined};
-        try{
-          let arr=JSON.parse(localStorage.getItem('cache_'+file)||'[]');
-          if(!arr.some(x=>x.title===mainObj.title && (x.content||x.desc)===(mainObj.content||mainObj.desc))){
-            arr.unshift(mainObj); localStorage.setItem('cache_'+file, JSON.stringify(arr));
-            if(type==='vakyam'){ allPosts.unshift({title:mainObj.title,content:mainObj.content,date:mainObj.date,image:mainObj.image}); try{localStorage.setItem('ms_posts_cache',JSON.stringify(allPosts.slice(0,20)));}catch(e){} changedPosts=true; }
-            changedToday=true;
-          }
-        }catch(e){}
-        try{
-          let arr2=JSON.parse(localStorage.getItem('bmms_main_'+type)||'[]');
-          if(!arr2.some(x=>x.title===data.title)){ arr2.unshift(data); localStorage.setItem('bmms_main_'+type, JSON.stringify(arr2)); }
-        }catch(e){}
-      }catch(e){}
-    });
-    if(changedPosts){ try{renderPosts();}catch(e){} try{loadPosts();}catch(e){} }
-    if(changedToday){ try{loadTodayUpdates();}catch(e){} }
-  }catch(e){}
+let curVersion='te', curView='verse', curBook=0, curChap=1, curVersesTe=[], curVersesEn=[], curVerseText="", curVerseRef="";
+function showTab(id,btn){
+['home','sannidhi','media','prayer','more','bible'].forEach(x=>{let e=document.getElementById('page-'+x); if(e) e.classList.remove('active');});
+document.getElementById('page-'+id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+if(btn && id!=='bible') btn.classList.add('active');
+if(id==='home') document.querySelectorAll('.tabs button')[0].classList.add('active');
+window.scrollTo(0,0);
 }
-setInterval(bmmsMainSync,8000); bmmsMainSync();
-</script>
-<script>
-const versesNew = [
-  "యెషయా 41:10 - నేను నీతో ఉన్నాను, భయపడకుము",
-  "కీర్తనలు 23:1 - యెహోవా నా కాపరి, నాకు లేమి కలుగదు",
-  "యోహాను 3:16 - దేవుడు లోకమును ఎంతో ప్రేమించెను",
-  "ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను"
+function openBible(v){ setVer(v||'te'); showTab('bible',null); renderBooks(); }
+function setVer(v){ curVersion=v; localStorage.setItem('bm_version',v); document.getElementById('vTe').className=v==='te'?'on':''; document.getElementById('vEn').className=v==='en'?'on':''; document.getElementById('vBoth').className=v==='both'?'on':''; if(document.getElementById('bibleView').innerHTML && curChap) openChapter(curBook,curChap); else renderBooks(); }
+let books=[
+{eng:"Genesis",name:"ఆదికాండము",ch:50,author:"మోషే",purpose:"సృష్టి గురించి, దేవుని ప్రజల ఎంపిక.",key:"ఆదికాండము 1:1 - ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.",summary:"సృష్టి, ఆదాము, నోవహు, అబ్రాహాము, యాకోబు, యోసేపు."},
+{eng:"Exodus",name:"నిర్గమకాండము",ch:40,author:"మోషే",purpose:"ఐగుప్తు నుండి విడిపింపు.",key:"నిర్గమకాండము 20:2 - నేనే నీ దేవుడనైన యెహోవాను.",summary:"మోషే, పది ఆజ్ఞలు."},
+{eng:"Leviticus",name:"లేవీయకాండము",ch:27,author:"మోషే",purpose:"పరిశుద్ధంగా జీవించుట.",key:"లేవీయకాండము 19:2 - పరిశుద్ధులైయుండుడి.",summary:"బలులు, యాజకులు."},
+{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36,author:"మోషే",purpose:"ఎడారి ప్రయాణం.",key:"సంఖ్యాకాండము 14:18 - యెహోవా దీర్ఘశాంతుడు.",summary:"ఎడారిలో 40 ఏళ్ళు."},
+{eng:"Deuteronomy",name:"ద్వితీయోపదేశకాండము",ch:34,author:"మోషే",purpose:"ఆజ్ఞలు మళ్ళీ గుర్తు చేయుట.",key:"ద్వితీయోపదేశకాండము 6:5 - పూర్ణహృదయముతో ప్రేమింపవలెను.",summary:"మోషే చివరి ప్రసంగం."},
+{eng:"Joshua",name:"యెహోషువ",ch:24,author:"యెహోషువ",purpose:"వాగ్దాన దేశం.",key:"యెహోషువ 1:9 - ధైర్యముగాను దృఢమనస్సు గలవాడవునై యుండుము.",summary:"యెరికో."},
+{eng:"Judges",name:"న్యాయాధిపతులు",ch:21,author:"సమూయేలు",purpose:"తిరిగితే రక్షణ.",key:"న్యాయాధిపతులు 21:25 - ఆ దినములలో రాజు లేడు.",summary:"గిద్యోను, సంసోను."},
+{eng:"Ruth",name:"రూతు",ch:4,author:"సమూయేలు",purpose:"నమ్మకత్వం.",key:"రూతు 1:16 - నీవు పోవుచోటికే నేను వచ్చెదను.",summary:"రూతు, బోయజు."},
+{eng:"1 Samuel",name:"1 సమూయేలు",ch:31,author:"సమూయేలు",purpose:"రాజ్య స్థాపన.",key:"1 సమూయేలు 16:7 - యెహోవా హృదయమును చూచును.",summary:"సమూయేలు, దావీదు."},
+{eng:"2 Samuel",name:"2 సమూయేలు",ch:24,author:"నాతాను",purpose:"దావీదు రాజ్యం.",key:"2 సమూయేలు 7:16 - నీ సింహాసనము స్థిరపరచబడును.",summary:"దావీదు."},
+{eng:"1 Kings",name:"1 రాజులు",ch:22,author:"యిర్మీయా",purpose:"ఆలయం, చీలిక.",key:"1 రాజులు 8:23 - నిబంధనను కాపాడువాడా.",summary:"సొలొమోను, ఏలీయా."},
+{eng:"2 Kings",name:"2 రాజులు",ch:25,author:"యిర్మీయా",purpose:"అవిధేయత వల్ల పతనం.",key:"2 రాజులు 17:13 - తిరుగుడి.",summary:"ఎలీషా."},
+{eng:"1 Chronicles",name:"1 దినవృత్తాంతములు",ch:29,author:"ఎజ్రా",purpose:"దావీదు వంశం.",key:"1 దినవృత్తాంతములు 16:34 - కృతజ్ఞతాస్తుతులు చెల్లించుడి.",summary:"వంశావళులు."},
+{eng:"2 Chronicles",name:"2 దినవృత్తాంతములు",ch:36,author:"ఎజ్రా",purpose:"ఆరాధన - పునరుద్ధరణ.",key:"2 దినవృత్తాంతములు 7:14 - ప్రార్థన చేసినయెడల.",summary:"సొలొమోను నుండి చెర వరకు."},
+{eng:"Ezra",name:"ఎజ్రా",ch:10,author:"ఎజ్రా",purpose:"ఆలయ పునరుద్ధరణ.",key:"ఎజ్రా 7:10 - ధర్మశాస్త్రమును పరిశోధించుటకు.",summary:"ఆలయం."},
+{eng:"Nehemiah",name:"నెహెమ్యా",ch:13,author:"నెహెమ్యా",purpose:"గోడ పునర్నిర్మాణం.",key:"నెహెమ్యా 6:16 - ఈ పని దేవుని వలన జరిగెను.",summary:"గోడ."},
+{eng:"Esther",name:"ఎస్తేరు",ch:10,author:"మొర్దెకై",purpose:"దేవుడు కాపాడుతాడు.",key:"ఎస్తేరు 4:14 - ఇట్టి కాలమునకై.",summary:"ఎస్తేరు."},
+{eng:"Job",name:"యోబు",ch:42,author:"తెలియదు",purpose:"శ్రమలో విశ్వాసం.",key:"యోబు 19:25 - నా విమోచకుడు సజీవుడు.",summary:"యోబు శ్రమ."},
+{eng:"Psalms",name:"కీర్తనలు",ch:150,author:"దావీదు",purpose:"స్తుతించుట.",key:"కీర్తనలు 23:1 - యెహోవా నా కాపరి.",summary:"150 కీర్తనలు."},
+{eng:"Proverbs",name:"సామెతలు",ch:31,author:"సొలొమోను",purpose:"జ్ఞానంగా జీవించుట.",key:"సామెతలు 3:5 - యెహోవాయందు నమ్మకముంచుము.",summary:"జ్ఞానం."},
+{eng:"Ecclesiastes",name:"ప్రసంగి",ch:12,author:"సొలొమోను",purpose:"దేవుడు లేకుండా వ్యర్థం.",key:"ప్రసంగి 12:13 - భయభక్తులు కలిగి ఆజ్ఞలను గైకొనుము.",summary:"వ్యర్థం."},
+{eng:"Song of Solomon",name:"పరమగీతము",ch:8,author:"సొలొమోను",purpose:"ప్రేమ పవిత్రత.",key:"పరమగీతము 8:7 - ప్రేమను జలములు ఆర్పజాలవు.",summary:"ప్రేమ గీతం."},
+{eng:"Isaiah",name:"యెషయా",ch:66,author:"యెషయా",purpose:"మెస్సీయా రాక.",key:"యెషయా 53:5 - మన అతిక్రమములనుబట్టి గాయపరచబడెను.",summary:"మెస్సీయా ప్రవచనాలు."},
+{eng:"Jeremiah",name:"యిర్మీయా",ch:52,author:"యిర్మీయా",purpose:"కొత్త నిబంధన.",key:"యిర్మీయా 29:11 - నేను ఉద్దేశించిన సంగతులను నేనెరుగుదును.",summary:"ఏడ్చే ప్రవక్త."},
+{eng:"Lamentations",name:"విలాపవాక్యములు",ch:5,author:"యిర్మీయా",purpose:"విలాపంలో కృప.",key:"విలాపవాక్యములు 3:22 - యెహోవా కృపగలవాడు.",summary:"విలాపం."},
+{eng:"Ezekiel",name:"యెహెజ్కేలు",ch:48,author:"యెహెజ్కేలు",purpose:"పునరుద్ధరణ.",key:"యెహెజ్కేలు 37:14 - నా ఆత్మను మీలో ఉంచెదను.",summary:"ఎండిన ఎముకలు."},
+{eng:"Daniel",name:"దానియేలు",ch:12,author:"దానియేలు",purpose:"దేవుడే రాజులను మారుస్తాడు.",key:"దానియేలు 2:21 - కాలములను మార్చువాడు.",summary:"సింహాల గుహ."},
+{eng:"Hosea",name:"హోషేయ",ch:14,author:"హోషేయ",purpose:"నమ్మకమైన ప్రేమ.",key:"హోషేయ 14:4 - తిరుగుబాటును బాగుచేసెదను.",summary:"ప్రేమ."},
+{eng:"Joel",name:"యోవేలు",ch:3,author:"యోవేలు",purpose:"పశ్చాత్తాపం.",key:"యోవేలు 2:28 - నా ఆత్మను కుమ్మరించెదను.",summary:"పశ్చాత్తాపం."},
+{eng:"Amos",name:"ఆమోసు",ch:9,author:"ఆమోసు",purpose:"న్యాయం.",key:"ఆమోసు 5:24 - న్యాయము నదివలె ప్రవహించనిమ్ము.",summary:"న్యాయం."},
+{eng:"Obadiah",name:"ఓబద్యా",ch:1,author:"ఓబద్యా",purpose:"అహంకారం పడిపోతుంది.",key:"ఓబద్యా 1:15 - యెహోవా దినము సమీపము.",summary:"ఎదోము."},
+{eng:"Jonah",name:"యోనా",ch:4,author:"యోనా",purpose:"కనికరం అందరికీ.",key:"యోనా 4:2 - కనికరముగల దేవుడవు.",summary:"నీనెవె."},
+{eng:"Micah",name:"మీకా",ch:7,author:"మీకా",purpose:"మెస్సీయా బెత్లెహేములో.",key:"మీకా 6:8 - న్యాయముగా నడుచుకొనుటయు.",summary:"బెత్లెహేము."},
+{eng:"Nahum",name:"నహూము",ch:3,author:"నహూము",purpose:"దేవుడు న్యాయవంతుడు.",key:"నహూము 1:7 - యెహోవా ఉత్తముడు.",summary:"నీనెవె పతనం."},
+{eng:"Habakkuk",name:"హబక్కూకు",ch:3,author:"హబక్కూకు",purpose:"విశ్వాసంతో జీవించు.",key:"హబక్కూకు 2:4 - నీతిమంతుడు విశ్వాసము వలన జీవించును.",summary:"విశ్వాసం."},
+{eng:"Zephaniah",name:"జెఫన్యా",ch:3,author:"జెఫన్యా",purpose:"తీర్పు తర్వాత పునరుద్ధరణ.",key:"జెఫన్యా 3:17 - యెహోవా నీ మధ్య ఉన్నాడు.",summary:"తీర్పు."},
+{eng:"Haggai",name:"హగ్గయి",ch:2,author:"హగ్గయి",purpose:"దేవుని పని మొదట.",key:"హగ్గయి 1:8 - మందిరమును కట్టుడి.",summary:"ఆలయం."},
+{eng:"Zechariah",name:"జెకర్యా",ch:14,author:"జెకర్యా",purpose:"మెస్సీయా దర్శనాలు.",key:"జెకర్యా 9:9 - నీ రాజు వచ్చుచున్నాడు.",summary:"దర్శనాలు."},
+{eng:"Malachi",name:"మలాకీ",ch:4,author:"మలాకీ",purpose:"మెస్సీయా రాకకు సిద్ధం.",key:"మలాకీ 3:10 - దశమభాగమంతయు తెండు.",summary:"దశమభాగం."},
+{eng:"Matthew",name:"మత్తయి",ch:28,author:"మత్తయి",purpose:"యేసే మెస్సీయా రాజు.",key:"మత్తయి 28:19 - శిష్యులనుగా చేయుడి.",summary:"కొండ మీద ప్రసంగం."},
+{eng:"Mark",name:"మార్కు",ch:16,author:"మార్కు",purpose:"యేసు సేవకుడు.",key:"మార్కు 10:45 - పరిచారము చేయుటకు వచ్చెను.",summary:"అద్భుతాలు."},
+{eng:"Luke",name:"లూకా",ch:24,author:"లూకా",purpose:"యేసు అందరికీ రక్షకుడు.",key:"లూకా 19:10 - తప్పిపోయినదానిని వెదకి రక్షించుటకు.",summary:"కనికరం."},
+{eng:"John",name:"యోహాను",ch:21,author:"యోహాను",purpose:"యేసు దేవుని కుమారుడు.",key:"యోహాను 3:16 - దేవుడు లోకమును ఎంతో ప్రేమించెను.",summary:"నిత్యజీవం."},
+{eng:"Acts",name:"అపొస్తలుల కార్యములు",ch:28,author:"లూకా",purpose:"సంఘం పెరుగుదల.",key:"అపొస్తలుల కార్యములు 1:8 - పరిశుద్ధాత్మ మీ మీదికి వచ్చునప్పుడు.",summary:"పెంతెకొస్తు."},
+{eng:"Romans",name:"రోమా",ch:16,author:"పౌలు",purpose:"విశ్వాసం ద్వారా రక్షణ.",key:"రోమా 3:23 - అందరును పాపము చేసి.",summary:"కృప."},
+{eng:"1 Corinthians",name:"1 కొరింథీ",ch:16,author:"పౌలు",purpose:"సంఘ సమస్యలకు జవాబు.",key:"1 కొరింథీ 13:13 - గొప్పది ప్రేమ.",summary:"ప్రేమ అధ్యాయం."},
+{eng:"2 Corinthians",name:"2 కొరింథీ",ch:13,author:"పౌలు",purpose:"బలహీనతలో బలం.",key:"2 కొరింథీ 12:9 - నా కృప నీకు చాలును.",summary:"కృప."},
+{eng:"Galatians",name:"గలతీ",ch:6,author:"పౌలు",purpose:"విశ్వాసం వల్లనే రక్షణ.",key:"గలతీ 5:22 - ఆత్మఫలమేమనగా ప్రేమ.",summary:"ఆత్మ ఫలం."},
+{eng:"Ephesians",name:"ఎఫెసీ",ch:6,author:"పౌలు",purpose:"క్రీస్తులో స్థానం.",key:"ఎఫెసీ 2:8 - కృపచేతనే రక్షింపబడియున్నారు.",summary:"సర్వాంగ కవచం."},
+{eng:"Philippians",name:"ఫిలిప్పీ",ch:4,author:"పౌలు",purpose:"జైలులో కూడా సంతోషం.",key:"ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు.",summary:"సంతోషం."},
+{eng:"Colossians",name:"కొలొస్సీ",ch:4,author:"పౌలు",purpose:"క్రీస్తు ప్రధానుడు.",key:"కొలొస్సీ 1:18 - అన్నిటిలో ప్రధానుడు.",summary:"సంపూర్ణత."},
+{eng:"1 Thessalonians",name:"1 థెస్సలొనీక",ch:5,author:"పౌలు",purpose:"రెండవ రాక నిరీక్షణ.",key:"1 థెస్సలొనీక 4:16 - ప్రభువు తానే దిగివచ్చును.",summary:"రెండవ రాక."},
+{eng:"2 Thessalonians",name:"2 థెస్సలొనీక",ch:3,author:"పౌలు",purpose:"అంత్యకాలం.",key:"2 థెస్సలొనీక 3:10 - పనిచేయనొల్లని వాడు భోజనము చేయకూడదు.",summary:"అంత్యకాలం."},
+{eng:"1 Timothy",name:"1 తిమోతి",ch:6,author:"పౌలు",purpose:"నాయకులకు సూచనలు.",key:"1 తిమోతి 4:12 - నీ యౌవనమునుబట్టి.",summary:"నాయకత్వం."},
+{eng:"2 Timothy",name:"2 తిమోతి",ch:4,author:"పౌలు",purpose:"వాక్యం ప్రకటించు.",key:"2 తిమోతి 4:7 - మంచి పోరాటము పోరాడితిని.",summary:"విశ్వాసం."},
+{eng:"Titus",name:"తీతు",ch:3,author:"పౌలు",purpose:"సరైన బోధ.",key:"తీతు 2:11 - రక్షణకరమైన కృప.",summary:"మంచి పనులు."},
+{eng:"Philemon",name:"ఫిలేమోను",ch:1,author:"పౌలు",purpose:"క్షమాపణ.",key:"ఫిలేమోను 1:17 - నన్ను స్నేహితునిగా ఎంచినయెడల.",summary:"క్షమాపణ."},
+{eng:"Hebrews",name:"హెబ్రీ",ch:13,author:"తెలియదు",purpose:"యేసు గొప్పవాడు.",key:"హెబ్రీ 11:1 - విశ్వాసము నిరీక్షింపబడువాటియొక్క స్వరూపము.",summary:"విశ్వాస వీరులు."},
+{eng:"James",name:"యాకోబు",ch:5,author:"యాకోబు",purpose:"విశ్వాసం క్రియలలో.",key:"యాకోబు 2:17 - క్రియలు లేని విశ్వాసము మృతము.",summary:"క్రియలు."},
+{eng:"1 Peter",name:"1 పేతురు",ch:5,author:"పేతురు",purpose:"శ్రమలో నిరీక్షణ.",key:"1 పేతురు 5:7 - మీ చింత ఆయనమీద వేయుడి.",summary:"శ్రమ."},
+{eng:"2 Peter",name:"2 పేతురు",ch:3,author:"పేతురు",purpose:"అబద్ధ బోధ హెచ్చరిక.",key:"2 పేతురు 3:9 - ప్రభువు ఆలస్యము చేయువాడు కాడు.",summary:"రెండవ రాక."},
+{eng:"1 John",name:"1 యోహాను",ch:5,author:"యోహాను",purpose:"దేవుడు ప్రేమ.",key:"1 యోహాను 4:19 - ఆయన మొదట మనలను ప్రేమించెను.",summary:"ప్రేమ."},
+{eng:"2 John",name:"2 యోహాను",ch:1,author:"యోహాను",purpose:"సత్యంలో నడుచుకో.",key:"2 యోహాను 1:6 - ఆజ్ఞలనుబట్టి నడుచుటయే ప్రేమ.",summary:"సత్యం."},
+{eng:"3 John",name:"3 యోహాను",ch:1,author:"యోహాను",purpose:"సత్యంలో నడిచేవారిని ప్రశంస.",key:"3 యోహాను 1:4 - నా పిల్లలు సత్యమందు నడుచుకొనుచున్నారు.",summary:"ఆతిథ్యం."},
+{eng:"Jude",name:"యూదా",ch:1,author:"యూదా",purpose:"విశ్వాసం కోసం పోరాడు.",key:"యూదా 1:3 - విశ్వాసమును గూర్చి పోరాడవలెనని.",summary:"పోరాటం."},
+{eng:"Revelation",name:"ప్రకటన",ch:22,author:"యోహాను",purpose:"యేసు గెలుస్తాడు.",key:"ప్రకటన 21:4 - ప్రతి బాష్పబిందువును తుడిచివేయును.",summary:"కొత్త యెరూషలేము."}
 ];
-</script>
-<script>
-const BDAY_TOPIC='ms2-bday-sync-2026';
-let bdaySeen=new Set();
-function isAdminMode(){ return location.search.includes('admin=1985'); }
-function getBdays(){ try{ return JSON.parse(localStorage.getItem('ms_bdays')||'[]'); }catch(e){ return []; } }
-function saveBdaysArr(arr){ localStorage.setItem('ms_bdays', JSON.stringify(arr)); }
-async function bdayNtfySend(msg){ try{ await fetch('https://ntfy.sh/'+BDAY_TOPIC,{method:'POST',body:msg}); }catch(e){} }
-function saveBday(){
-  let n=document.getElementById('bdayName').value.trim();
-  let t=document.getElementById('bdayType').value;
-  let d=document.getElementById('bdayDate').value;
-  if(!n||!d){ alert('🙏 పేరు + తేదీ పెట్టండి'); return; }
-  let id='B'+Date.now()+''+Math.floor(Math.random()*1000);
-  let obj={id:id,name:n,type:t,date:d};
-  let arr=getBdays(); arr.push(obj); saveBdaysArr(arr);
-  bdayNtfySend('BDAY_ADD_'+id+'|'+encodeURIComponent(n)+'|'+encodeURIComponent(t)+'|'+d);
-  document.getElementById('bdayName').value='';
-  alert('✅ నమోదు అయ్యింది! అందరికీ కనిపిస్తుంది 🙏');
-  renderBday();
-}
-function renderBday(){
-  let arr=getBdays(); let today=new Date();
-  let td=String(today.getDate()).padStart(2,'0')+'-'+String(today.getMonth()+1).padStart(2,'0');
-  let todays=arr.filter(x=>{ let p=x.date.split('-'); return p[2]+'-'+p[1]===td; });
-  let tb=document.getElementById('todayBday');
-  if(todays.length){ tb.innerHTML=todays.map(x=>`🎉 <b>${x.name}</b> - ${x.type} 🙏<br><small>ఈరోజు వీరి కోసం ప్రార్థించండి</small><br><button onclick="prayFor('${x.name}')" style="background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;margin-top:4px">🙏 ప్రార్థించాను</button>`).join('<hr>'); }
-  else { tb.innerHTML='🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు'; }
-  let admin=isAdminMode();
-  document.getElementById('adminClearBox').style.display=admin?'block':'none';
-  document.getElementById('bdayList').innerHTML=arr.slice(-5).map((x)=>{
-    let delBtn = admin ? `<button onclick="delBday('${x.id}')" style="background:#C62828;color:#fff;border:none;padding:6px 10px;border-radius:15px;font-size:12px;width:auto;margin:0">🗑️ Delete</button>` : '';
-    return `<div class="bday-item"><span style="font-size:24px">🎂</span><b>${x.name}<br><small style="color:#666">${x.type} • ${x.date}</small></b>${delBtn}</div>`;
-  }).join('');
-}
-function delBday(id){
-  if(!confirm('ఈ పుట్టినరోజు అందరికీ తీసేయాలా?')) return;
-  let arr=getBdays().filter(x=>x.id!==id); saveBdaysArr(arr);
-  bdayNtfySend('BDAY_DEL_'+id);
-  renderBday(); alert('✅ అందరికీ Delete అయ్యింది!');
-}
-function clearAllBdays(){
-  if(!confirm('అందరికీ అన్ని పుట్టినరోజులు Clear చేయాలా?')) return;
-  saveBdaysArr([]); bdayNtfySend('BDAY_CLEAR_ALL');
-  renderBday(); alert('✅ అందరికీ Clear అయ్యాయి!');
-}
-function clearBibleTracker(){
-  if(!confirm('బైబిల్ ట్రాకర్ Reset చేయాలా? 0 రోజులు అవుతుంది')) return;
-  localStorage.removeItem('ms_bible_days'); renderTracker(); alert('✅ Reset అయ్యింది!');
-}
-function prayFor(name){ alert('🙏 '+name+' గారి కోసం ప్రార్థించినందుకు ధన్యవాదాలు! దేవుడు దీవించును గాక!'); }
-renderBday();
-(function migrateBday(){
-  let arr=getBdays();
-  if(arr.length && !arr[0].id){ arr=arr.map(x=>({id:'B'+Date.now()+''+Math.floor(Math.random()*9000),name:x.name,type:x.type,date:x.date})); saveBdaysArr(arr); renderBday(); }
-})();
-async function pollBday(){
-  try{
-    let r=await fetch('https://ntfy.sh/'+BDAY_TOPIC+'/json?since=all&poll=1');
-    let txt=await r.text(); let changed=false;
-    txt.split('\n').filter(Boolean).slice(-30).forEach(l=>{
-      try{
-        let j=JSON.parse(l); if(!j.message) return;
-        let key=j.id+'|'+j.message; if(bdaySeen.has(key)) return; bdaySeen.add(key);
-        if(j.message.startsWith('BDAY_ADD_')){
-          let rest=j.message.replace('BDAY_ADD_',''); let p=rest.split('|');
-          let id=p[0], name=decodeURIComponent(p[1]), type=decodeURIComponent(p[2]), date=p[3];
-          let arr=getBdays();
-          if(!arr.some(x=>x.id===id)){ arr.push({id:id,name:name,type:type,date:date}); saveBdaysArr(arr); changed=true; }
-        }
-        if(j.message.startsWith('BDAY_DEL_')){
-          let id=j.message.replace('BDAY_DEL_','');
-          let arr=getBdays(); if(arr.some(x=>x.id===id)){ arr=arr.filter(x=>x.id!==id); saveBdaysArr(arr); changed=true; }
-        }
-        if(j.message.startsWith('BDAY_CLEAR_ALL')){
-          if(getBdays().length){ saveBdaysArr([]); changed=true; }
-        }
-      }catch(e){}
-    });
-    if(changed) renderBday();
-  }catch(e){}
-}
-setInterval(pollBday,5000); pollBday();
-function getBibleDays(){ try{ return JSON.parse(localStorage.getItem('ms_bible_days')||'[]'); }catch(e){ return []; } }
-function calcStreak(){
-  let days=getBibleDays(); if(!days.length) return 0;
-  days.sort(); let streak=0; let d=new Date(); d.setHours(0,0,0,0);
-  let todayStr=d.toISOString().slice(0,10);
-  if(!days.includes(todayStr)){ d.setDate(d.getDate()-1); }
-  while(true){ let s=d.toISOString().slice(0,10); if(days.includes(s)){ streak++; d.setDate(d.getDate()-1); } else break; }
-  return streak;
-}
-function renderTracker(){
-  let s=calcStreak();
-  document.getElementById('trackStreak').textContent=s+' రోజులు';
-  document.getElementById('trackFire').textContent = s>=30?'🏆':s>=7?'🔥':s>=1?'📖':'📖';
-  let badge='';
-  if(s>=30) badge='<span class="track-badge">🏆 30 రోజులు - బైబిల్ వీరుడు!</span>';
-  else if(s>=7) badge='<span class="track-badge">🔥 7 రోజులు - సూపర్!</span>';
-  else if(s>=3) badge='<span class="track-badge">⭐ 3 రోజులు - కంటిన్యూ చేయండి</span>';
-  document.getElementById('trackBadge').innerHTML=badge;
-  let today=new Date().toISOString().slice(0,10);
-  if(getBibleDays().includes(today)) document.getElementById('trackMsg').textContent='✅ ఈరోజు చదివేసారు! దేవునికి స్తోత్రం 🙏';
-}
-function markBibleRead(){
-  let days=getBibleDays(); let today=new Date().toISOString().slice(0,10);
-  if(days.includes(today)){ alert('✅ ఈరోజు ఇప్పటికే చదివేసారు!'); return; }
-  days.push(today); localStorage.setItem('ms_bible_days', JSON.stringify(days));
-  alert('🙏 దేవునికి స్తోత్రం! ఈరోజు బైబిల్ చదివారు!');
-  renderTracker();
-}
-renderTracker();
-let voiceRecorder=null, voiceChunks=[], voiceBlob=null;
-async function startVoiceRec(){
-  try{
-    let stream=await navigator.mediaDevices.getUserMedia({audio:true});
-    voiceRecorder=new MediaRecorder(stream); voiceChunks=[];
-    voiceRecorder.ondataavailable=e=>{ if(e.data.size) voiceChunks.push(e.data); };
-    voiceRecorder.onstop=()=>{
-      voiceBlob=new Blob(voiceChunks,{type:'audio/webm'});
-      let url=URL.createObjectURL(voiceBlob);
-      let p=document.getElementById('voicePlayer'); p.src=url; p.style.display='block';
-      document.getElementById('voiceSendBtn').style.display='block';
-      document.getElementById('voiceStatus').textContent='✅ రికార్డ్ అయ్యింది! విని, అడ్మిన్ కి పంపండి';
-    };
-    voiceRecorder.start();
-    document.getElementById('voiceStatus').textContent='🔴 రికార్డ్ అవుతోంది... పాడండి...';
-  }catch(e){ alert('🎤 మైక్ Permission ఇవ్వండి - Allow నొక్కండి'); }
-}
-function stopVoiceRec(){ if(voiceRecorder && voiceRecorder.state!=='inactive') voiceRecorder.stop(); document.getElementById('voiceStatus').textContent='⏹️ ఆపేసాను'; }
-function sendVoiceToAdmin(){
-  let name=document.getElementById('voiceName').value.trim()||'భక్తుడు';
-  if(!voiceBlob){ alert('ముందు రికార్డ్ చేయండి'); return; }
-  let a=document.createElement('a'); a.href=URL.createObjectURL(voiceBlob); a.download=name+'-paata.webm'; a.click();
-  let msg='🙏 BM మహిమ సన్నిధి - నేను పాట పాడాను\n👤 పేరు: '+name+'\n🎤 ఆడియో డౌన్లోడ్ అయ్యింది, దాన్ని ఇక్కడ పంపుతున్నాను 👆';
-  window.open('https://wa.me/919885579798?text='+encodeURIComponent(msg),'_blank');
-  alert('✅ ఆడియో డౌన్లోడ్ అయ్యింది! WhatsApp లో ఆ ఆడియోని కూడా పంపండి 🙏');
-}
+let ABBREV=["gn","ex","lv","nm","dt","js","jg","rt","1sa","2sa","1ki","2ki","1ch","2ch","ezr","neh","est","job","psa","pro","ecc","sng","isa","jer","lam","ezk","dan","hos","jol","amo","oba","jon","mic","nam","hab","zep","hag","zec","mal","mat","mrk","luk","jhn","act","rom","1co","2co","gal","eph","php","col","1th","2th","1ti","2ti","tit","phm","heb","jas","1pe","2pe","1jn","2jn","3jn","jud","rev"];
+let oldTelugu=null, kjvData=null;
+function clean(t){return String(t||"").replace(/<[^>]*>/g,"").trim();}
+function getOldVerses(data,bi,cn){try{let a=data.Book||data.Books||data.books||(Array.isArray(data)?data:[STRIPPED] if(!a) return[]; let bk=a[bi]; if(!bk) return[]; let chs=bk.Chapter||bk.Chapters||bk.chapters||[]; let ch=chs[cn-1]; if(!ch) return[]; let vs=ch.Verse||ch.Verses||ch.verses||[]; if(!Array.isArray(vs)) return[]; let o=[]; vs.forEach(v=>{if(typeof v==="string")o.push(clean(v)); else if(v&&v.Verse)o.push(clean(v.Verse)); else if(v&&v.text)o.push(clean(v.text));}); return o;}catch(e){return[];}}
+async function fetchTelugu(i,c){try{if(!oldTelugu){let r=await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); oldTelugu=await r.json();} let v=getOldVerses(oldTelugu,i,c); if(v.length) return v;}catch(e){} return[];}
+async function fetchEnglish(i,c){try{if(!kjvData){let r=await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json"); kjvData=await r.json();} let b=kjvData.find(x=>(x.abbrev||"").toLowerCase()===ABBREV[i])||kjvData[i]; if(!b) return[]; return (b.chapters||[])[c-1]?.map(clean)||[];}catch(e){return[];}}
+function showAnalysis(i){document.getElementById('analysisView').innerHTML=`<div style="background:#FFF8EE;border:1px solid #E8D9B0;border-radius:12px;padding:14px;margin-top:10px"><b>📖 ${books[i].name} - ${books[i].eng}</b><br><br><b>✍️ రచయిత:</b> ${books[i].author}<br><br><b>🎯 ఉద్దేశ్యం:</b> ${books[i].purpose}<br><br><b>⭐ ముఖ్య వాక్యం:</b> ${books[i].key}<br><br><b>📚 సారాంశం:</b> ${books[i].summary}</div><button class="backBtn" onclick="openBook(${i})">📖 ఈ పుస్తకం చదవండి</button>`;}
+function renderBooks(filter=""){document.getElementById('bibleView').innerHTML=""; document.getElementById('analysisBox').style.display='none'; let h=""; books.forEach((b,i)=>{if(filter && !b.name.includes(filter) && !b.eng.toLowerCase().includes(filter.toLowerCase())) return; h+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`;}); document.getElementById('bookList').innerHTML=h; document.getElementById('bookList').style.display='block';}
+function openBook(i){let b=books[i]; document.getElementById('bookList').style.display='none'; let ch=""; for(let c=1;c<=b.ch;c++) ch+=`<button onclick="openChapter(${i},${c})">${c}</button>`; document.getElementById('bibleView').innerHTML=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng}</b><br><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${ch}</div><button style="width:100%;padding:12px;border-radius:12px;border:0;background:#E8EEF7;font-weight:bold;cursor:pointer" onclick="showAnalysisBox(${i})">📖 గ్రంథ విశ్లేషణ చూడండి</button></div>`; window.scrollTo(0,0);}
+function showAnalysisBox(i){document.getElementById('analysisBox').style.display='block'; let sel=document.getElementById('analysisBook'); if(!sel.options.length){books.forEach((b,ix)=>{sel.innerHTML+=`<option value="${ix}">${b.name}</option>`;});} sel.value=i; showAnalysis(i); window.scrollTo(0,0);}
+function getPrev(i,c){if(c>1) return[i,c-1]; if(i>0) return[i-1,books[i-1].ch]; return null;}
+function getNext(i,c){if(c<books[i].ch) return[i,c+1]; if(i<books.length-1) return[i+1,1]; return null;}
+async function openChapter(i,c){curBook=i; curChap=c; let b=books[i]; document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let te=[],en=[]; if(curVersion==='te'||curVersion==='both') te=await fetchTelugu(i,c); if(curVersion==='en'||curVersion==='both') en=await fetchEnglish(i,c); curVersesTe=te; curVersesEn=en; let verses=curVersion==='en'?en:te; if(!te.length && !en.length){document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="backBtn" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return;} let prev=getPrev(i,c), next=getNext(i,c); let max=Math.max(te.length,en.length); let html=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><div style="display:flex;gap:8px;margin:12px 0"><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div>`; for(let idx=0; idx<max; idx++){let t=te[idx]||"", e=en[idx]||""; if(curVersion==='te') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}</div>`; else if(curVersion==='en') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${e}</div>`; else html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}<span class="en">${e}</span></div>`;} html+=`<br><button class="backBtn" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML=html;}
+function openVerse(idx){let te=curVersesTe[idx]||"", en=curVersesEn[idx]||""; curVerseText=curVersion==='en'?en:te; curVerseRef=books[curBook].name+" - "+curChap+" : "+(idx+1); document.getElementById('verseModalTitle').innerText="📖 "+curVerseRef; document.getElementById('verseModalText').innerText=curVerseText+(curVersion==='both'&&en?"\n\n"+en:""); document.getElementById('verseModal').style.display='flex';}
+function closeVerseModal(){document.getElementById('verseModal').style.display='none';}
+function saveCurrentVerse(){alert("❤️ వచనం సేవ్ అయింది!\n"+curVerseRef); closeVerseModal();}
+async function shareCurrentVerse(){let t=curVerseRef+"\n"+curVerseText+"\n\n- BM Bible - Mahima Sannidhi"; try{if(navigator.share) await navigator.share({title:"BM Bible",text:t}); else{await navigator.clipboard.writeText(t); alert("📋 కాపీ అయింది!");}}catch(e){alert(t);}}
+async function copyCurrentVerse(){try{await navigator.clipboard.writeText(curVerseRef+"\n"+curVerseText); alert("📋 కాపీ అయింది!");}catch(e){alert(curVerseText);}}
+renderBooks();
 </script>
 </body>
-  </html>
+</html>
