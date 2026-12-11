@@ -8,30 +8,26 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:sans-serif;background:#E8EEF7}
-.app{max-width:480px;margin:auto;background:#E8EEF7;min-height:100vh;padding-bottom:20px}
-/* HEADER */
+.app{max-width:480px;margin:auto;background:#E8EEF7;min-height:100vh;padding-bottom:30px}
 .header{background:#7A0C1D;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;position:sticky;top:0;z-index:99}
-.header h1{font-size:22px;margin:0;text-align:center;flex:1}
+.header h1{font-size:22px;margin:0;flex:1;text-align:center}
 .header span{font-size:24px;cursor:pointer}
-/* TABS */
 .tabs{display:flex;background:#fff;position:sticky;top:52px;z-index:98;border-bottom:2px solid #E8EEF7}
 .tabs button{flex:1;background:none;border:0;padding:10px 2px;font-size:14px;font-weight:bold;color:#555;cursor:pointer;border-bottom:3px solid transparent}
 .tabs button.active{color:#7A0C1D;border-bottom:3px solid #7A0C1D}
 .tabs button i{font-size:22px;display:block;font-style:normal}
-/* PAGES */
 .page{display:none;padding:14px 12px}
 .page.active{display:block}
 .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-/* HOME */
+.card h3{color:#7A0C1D;margin:0 0 10px}
+.card p{color:#333;line-height:1.7;margin:0}
 .homeTitle{text-align:center}
 .homeTitle h2{color:#0A1A5C;font-size:32px;margin:8px 0 4px}
 .homeTitle p{color:#444;font-size:15px;margin:0}
-.logoCircle{width:290px;height:290px;border-radius:50%;overflow:hidden;margin:18px auto;border:5px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.15);background:linear-gradient(180deg,#2A0A5E,#7A0C1D);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;position:relative}
-.logoCircle .cross{font-size:110px;line-height:1}
-.logoCircle .side{position:absolute;top:95px;font-size:13px;background:rgba(255,255,255,.95);color:#222;border-radius:20px;padding:6px 8px}
-.logoCircle .left{left:8px}
-.logoCircle .right{right:8px}
-.logoCircle .banner{background:#B8860B;color:#fff;padding:6px 18px;border-radius:20px;font-weight:bold;margin-top:10px;font-size:14px}
+.logoWrap{width:290px;height:290px;border-radius:50%;overflow:hidden;margin:18px auto;border:5px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.15);background:#fff}
+.logoWrap img{width:100%;height:100%;object-fit:cover;display:block}
+.jesusWrap{width:200px;height:200px;border-radius:50%;overflow:hidden;margin:14px auto;border:4px solid #B8860B}
+.jesusWrap img{width:100%;height:100%;object-fit:cover}
 .verseCard{text-align:center}
 .verseCard h3{color:#0A1A5C;font-size:26px;margin:0;line-height:1.5}
 .verseCard small{color:#777;font-size:14px}
@@ -41,51 +37,57 @@ body{margin:0;font-family:sans-serif;background:#E8EEF7}
 .btnEnglish{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C !important}
 .btnSOS{background:#E53935;color:#fff}
 .btnInstall{background:#fff;color:#7A0C1D;border:2px solid #7A0C1D !important}
-.note{text-align:center;color:#555;font-size:14px;margin:6px 0}
-/* BIBLE INSIDE MAIN APP */
+.note{text-align:center;color:#555;font-size:14px}
 .bibleHead{background:#0A1A5C;color:#fff;border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
 .bibleHead h2{margin:0;font-size:22px}
 .bibleHead p{font-size:13px;opacity:.9;margin:6px 0 0}
 .verRow{display:flex;gap:8px;margin-bottom:10px}
 .verRow button{flex:1;padding:11px;border-radius:12px;border:0;background:#E8EEF7;font-weight:bold;cursor:pointer}
 .verRow button.on{background:#7A0C1D;color:#fff}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #D9D9D9;font-size:16px;margin-bottom:10px;background:#fff}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #D9D9D9;font-size:16px;margin-bottom:10px;background:#fff}
 .book{background:#fff;border-radius:12px;padding:14px 16px;margin-bottom:9px;font-size:18px;font-weight:bold;display:flex;justify-content:space-between;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .book span{color:#7A0C1D;font-size:15px}
 .chap{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chap button{background:#E8EEF7;border:0;width:52px;height:52px;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
-.chap button:active{background:#7A0C1D;color:#fff}
 .v{padding:12px 8px;border-bottom:1px solid #eee;font-size:18px;line-height:1.7;cursor:pointer}
 .v b{color:#7A0C1D;margin-right:6px}
 .v .en{color:#666;font-size:15px;display:block}
 .backBtn{background:#2E7D5B;color:#fff;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;display:block;margin:12px auto;cursor:pointer}
 .backBtn2{background:#0A1A5C;color:#fff;border:0;padding:12px 20px;border-radius:25px;font-weight:bold;display:block;margin:8px auto;cursor:pointer}
-/* SANNIDHI */
 .sannidhiItem{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.05);cursor:pointer}
 .sannidhiItem b{color:#0A1A5C;font-size:18px;display:block}
 .sannidhiItem small{color:#666}
 .sannidhiItem .ic{font-size:32px}
-/* MEDIA - NO YELLOW NEW DESIGN */
-.mediaTop{text-align:center;margin-bottom:12px}
+.subCard{background:#FFF8EE;border:1px solid #E8D9B0;border-radius:14px;padding:14px;margin-top:10px}
+.subCard b{color:#7A0C1D}
+.songItem{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.songItem b{color:#0A1A5C}
+.songItem button{background:#7A0C1D;color:#fff;border:0;padding:9px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
+.mediaTop{text-align:center}
 .mediaTop h2{color:#7A0C1D;margin:0}
 .mediaCard{border-radius:18px;overflow:hidden;background:#fff;margin-bottom:14px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .mediaHead{padding:18px;color:#fff}
-.mediaHead h3{margin:0;font-size:20px}
-.mediaHead p{margin:6px 0 0;opacity:.9;font-size:14px}
+.mediaHead h3{margin:0;font-size:20px;color:#fff}
+.mediaHead p{margin:6px 0 0;opacity:.9;font-size:14px;color:#fff}
 .m1{background:linear-gradient(135deg,#7A0C1D,#3A0A2E)}
 .m2{background:linear-gradient(135deg,#0A1A5C,#1A4A7A)}
 .m3{background:linear-gradient(135deg,#0F766E,#2E7D5B)}
 .mediaBody{padding:14px;display:flex;justify-content:space-between;align-items:center}
 .mediaBody button{border:0;padding:11px 22px;border-radius:25px;font-weight:bold;color:#fff;cursor:pointer}
 .m1btn{background:#7A0C1D}.m2btn{background:#0A1A5C}.m3btn{background:#2E7D5B}
-/* PRAYER / MORE */
 .prayerBox{background:linear-gradient(135deg,#7A0C1D,#3A0A2E);color:#fff;border-radius:18px;padding:18px;text-align:center}
-.prayerBox textarea{width:100%;border-radius:12px;padding:12px;border:0;font-size:16px;margin:10px 0;min-height:90px}
+.prayerBox textarea{min-height:90px}
 .prayerBox button{background:#fff;color:#7A0C1D;border:0;padding:12px 26px;border-radius:25px;font-weight:bold;cursor:pointer}
 .moreItem{background:#fff;border-radius:14px;padding:16px;margin-bottom:10px;font-weight:bold;color:#0A1A5C;cursor:pointer;display:flex;justify-content:space-between}
+.birthdayItem{background:#FFF8EE;border-radius:14px;padding:14px;margin-bottom:10px;text-align:center}
+.birthdayItem b{color:#7A0C1D;font-size:18px}
+.eventBox{background:#0A1A5C;color:#fff;border-radius:16px;padding:16px;margin-bottom:12px}
+.eventBox h3{color:#fff;margin:0}
+.eventBox p{color:#E8EEF7}
 .modal{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.55);z-index:999;display:none;align-items:flex-end;justify-content:center}
 .modalBox{background:#fff;width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px;padding-bottom:28px}
 .modalBox button{width:100%;padding:13px;border-radius:12px;border:0;font-weight:bold;margin-top:8px;cursor:pointer}
+.small{font-size:13px;color:#777}
 </style>
 </head>
 <body>
@@ -99,167 +101,114 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #D9D9D9
 <button onclick="showTab('more',this)"><i>•••</i>మరిన్ని</button>
 </div>
 
-<!-- HOME -->
+<!-- ================= HOME ================= -->
 <div id="page-home" class="page active">
 <div class="homeTitle"><h2>BM Mahima Sannidhi</h2><p>తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</p></div>
-<div class="logoCircle"><div style="font-size:16px">🕊️ 🕊️</div><div class="cross">✝️</div><div class="side left">✝️ యేసు</div><div class="side right">దేవదాసు<br>అయ్యగారు</div><div style="font-size:15px;margin-top:8px">మా సందేశం మహిమ సన్నిధి</div><div class="banner">బైబిల్ మిషన్</div></div>
-<!-- యోహాను 2:5 పైన "నేటి వాక్యం" లేదు - వాక్యం మాత్రమే -->
+<div class="logoWrap">
+<img src="logo.jpg" onerror="this.onerror=null;this.src='logo.png';this.onerror=function(){this.onerror=null;this.src='sannidhi-logo.jpg';}" alt="BM Mahima Sannidhi">
+</div>
 <div class="card verseCard"><h3>యోహాను 2:5 - ఆయన మీతో<br>చెప్పునది చేయుడి.</h3><br><small>బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</small></div>
 <div class="btnRow"><button class="btnTelugu" onclick="openBible('te')">📖 తెలుగు బైబిల్</button><button class="btnEnglish" onclick="openBible('en')">📖 English Bible</button></div>
-<div class="btnRow"><button class="btnSOS" onclick="alert('🙏 SOS - ప్రార్థన కోసం సంప్రదించండి')">🆘 SOS</button><button class="btnInstall" onclick="alert('📱 Chrome ⋮ → Add to Home Screen')">📱 Install App</button></div>
+<div class="btnRow"><button class="btnSOS" onclick="showTab('prayer',document.querySelectorAll('.tabs button')[3])">🆘 SOS</button><button class="btnInstall" onclick="alert('📱 Chrome పైన ⋮ → Add to Home Screen')">📱 Install App</button></div>
 <p class="note">👆 పైన బటన్స్ - సన్నిధి లో అన్నీ ఉంటాయి 👆</p>
+<div class="card"><h3>🙏 మరనాత - స్వాగతం</h3><p>బి.ఎమ్. మహిమ సన్నిధి యాప్ కి స్వాగతం. ఇక్కడ బైబిల్, పాటలు, ప్రార్థన, దేవుని కథలు, పిల్లల ప్రపంచం - అన్నీ ఒకే చోట ఉంటాయి.</p></div>
+<div class="card"><h3>📖 ఈ రోజు వాక్యం</h3><p id="todayVerseHome"><b>యోహాను 3:16 -</b> దేవుడు లోకమును ఎంతో ప్రేమించెను.</p></div>
+<div class="card"><h3>📅 ఈ రోజు ఈవెంట్</h3><p><b>మహాసభలు</b> - తదుపరి ఈవెంట్. వివరాల కోసం సన్నిధి లో Event Box చూడండి.</p><br><button class="backBtn2" onclick="showTab('sannidhi',document.querySelectorAll('.tabs button')[1])">Event Box చూడండి</button></div>
 </div>
 
-<!-- BIBLE - INSIDE MAIN APP, NOT SEPARATE APP -->
+<!-- ================= BIBLE - INSIDE MAIN APP ================= -->
 <div id="page-bible" class="page">
 <div class="bibleHead"><h2>📖 పరిశుద్ధ బైబిల్</h2><p>బైబిల్ మన యాప్ లోనే ఓపెన్ అవుతుంది - వేరే యాప్ కాదు • 66 పుస్తకాలు</p></div>
+<div class="jesusWrap"><img src="jesus.jpg" onerror="this.onerror=null;this.src='jesus.png'" alt="Jesus"></div>
 <div class="verRow"><button id="vTe" class="on" onclick="setVer('te')">తెలుగు</button><button id="vEn" onclick="setVer('en')">English</button><button id="vBoth" onclick="setVer('both')">తెలుగు + English</button></div>
-<div id="analysisBox" style="display:none"><div class="card"><b>📖 గ్రంథ విశ్లేషణ</b><br><br><select id="analysisBook" onchange="showAnalysis(parseInt(this.value))"></select><div id="analysisView"></div></div></div>
 <div id="searchBox"><input id="searchInput" placeholder="🔍 పుస్తకం వెతకండి... ఉదా: యోహాను" oninput="renderBooks(this.value)"></div>
 <div id="bookList"></div>
 <div id="bibleView"></div>
+<div class="card"><h3>🔖 నా బుక్ మార్క్ లు</h3><p id="bookmarkList">ఇంకా బుక్ మార్క్ లు లేవు. ఏదైనా అధ్యాయంలో 🔖 నొక్కండి.</p></div>
 <button class="backBtn" onclick="showTab('home',document.querySelector('.tabs button'))">⬅ హోమ్ కి వెళ్ళు</button>
 </div>
 
-<!-- SANNIDHI - PAGE 2 -->
+<!-- ================= SANNIDHI ================= -->
 <div id="page-sannidhi" class="page">
 <h2 style="text-align:center;color:#7A0C1D">✝️ సన్నిధి</h2>
-<div class="sannidhiItem"><span class="ic">👶</span><div><b>1. పిల్లల ప్రపంచం</b><small>పిల్లల కోసం కథలు, పాటలు</small></div></div>
-<div class="sannidhiItem"><span class="ic">📢</span><div><b>2. మన Ads</b><small>మన సన్నిధి ప్రకటనలు</small></div></div>
-<div class="sannidhiItem"><span class="ic">📖</span><div><b>3. దేవుని కథలు</b><small>యేసు ప్రభువు కథలు</small></div></div>
-<div class="sannidhiItem"><span class="ic">🎂</span><div><b>4. పుట్టినరోజు</b><small>ఈ రోజు పుట్టినరోజు వారికి ప్రార్థన</small></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub1')"><span class="ic">👶</span><div><b>1. పిల్లల ప్రపంచం</b><small>పిల్లల కోసం కథలు, పాటలు</small></div></div>
+<div id="sub1" style="display:none"><div class="card"><h3>👶 పిల్లల ప్రపంచం</h3><p>• దావీదు & గొల్యాతు<br>• నోవహు ఓడ<br>• దానియేలు & సింహాలు<br>• యేసు ప్రభువు పుట్టుక<br>• మంచి సమరయుడు</p><div class="subCard"><b>🎵 పిల్లల పాట:</b><br>యేసు నన్ను ప్రేమించును - బైబిల్ చెప్పును</div></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub2')"><span class="ic">📢</span><div><b>2. మన Ads</b><small>మన సన్నిధి ప్రకటనలు</small></div></div>
+<div id="sub2" style="display:none"><div class="card"><h3>📢 మన Ads</h3><p>• ఆదివారం ఆరాధన - ఉదయం 10 గంటలు<br>• బైబిల్ స్టడీ - బుధవారం సాయంత్రం<br>• ప్రార్థన కూటమి - శుక్రవారం<br>• యువజన కూటమి - శనివారం</p></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub3')"><span class="ic">📖</span><div><b>3. దేవుని కథలు</b><small>యేసు ప్రభువు కథలు - మాత్రమే</small></div></div>
+<div id="sub3" style="display:none"><div class="card"><h3>📖 దేవుని కథలు</h3><p>• సృష్టి కథ<br>• అబ్రాహాము విశ్వాసం<br>• మోషే & ఎర్ర సముద్రం<br>• దావీదు విజయం<br>• యేసు అద్భుతాలు<br>• పునరుత్థానం</p></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub4')"><span class="ic">🎂</span><div><b>4. పుట్టినరోజు</b><small>ఈ రోజు పుట్టినరోజు వారికి ప్రార్థన</small></div></div>
+<div id="sub4" style="display:none"><div class="card"><h3>🎂 పుట్టినరోజు శుభాకాంక్షలు</h3><div class="birthdayItem"><b>🎉 పుట్టినరోజు శుభాకాంక్షలు!</b><br>దేవుడు మిమ్మల్ని దీవించును గాక!<br>కీర్తనలు 20:4</div><p>మీ పుట్టినరోజు తేదీని కింద రాయండి, మేము ప్రార్థిస్తాము.</p><input id="bdayName" placeholder="మీ పేరు"><input id="bdayDate" type="date"><button class="backBtn" onclick="alert('🎂 పుట్టినరోజు నమోదు అయింది! దేవుడు దీవించును గాక!')">🎂 నమోదు చేయండి</button></div></div>
 <div class="sannidhiItem" onclick="openBible('te')"><span class="ic">📖</span><div><b>5. ఈ రోజు బైబిల్ చదివారా?</b><small>నొక్కితే బైబిల్ ఓపెన్ అవుతుంది</small></div></div>
-<div class="sannidhiItem"><span class="ic">🎵</span><div><b>6. పాట పాడండి</b><small>మహిమ సన్నిధి పాటలు</small></div></div>
-<div class="sannidhiItem"><span class="ic">✨</span><div><b>7. ఈ రోజు వాక్యం</b><small id="dailyRef2">యోహాను 3:16</small></div></div>
-<div class="sannidhiItem"><span class="ic">📅</span><div><b>8. Event Box</b><small>మహాసభలు - తదుపరి ఈవెంట్</small></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub6')"><span class="ic">🎵</span><div><b>6. పాట పాడండి</b><small>మహిమ సన్నిధి పాటలు</small></div></div>
+<div id="sub6" style="display:none"><div class="card"><h3>🎵 పాటలు</h3><div id="sannidhiSongs"></div></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub7')"><span class="ic">✨</span><div><b>7. ఈ రోజు వాక్యం</b><small id="dailyRef2">యోహాను 3:16</small></div></div>
+<div id="sub7" style="display:none"><div class="card"><h3>✨ ఈ రోజు వాక్యం</h3><p id="dailyVerseText"><b>యోహాను 3:16 -</b> దేవుడు లోకమును ఎంతో ప్రేమించెను.</p><br><button class="backBtn2" onclick="shareVerse()">📤 షేర్ చేయండి</button></div></div>
+<div class="sannidhiItem" onclick="toggleSub('sub8')"><span class="ic">📅</span><div><b>8. Event Box</b><small>మహాసభలు - తదుపరి ఈవెంట్</small></div></div>
+<div id="sub8" style="display:none"><div class="eventBox"><h3>📅 Event Box - మహాసభలు</h3><p>మహాసభలు - మన సన్నిధి తదుపరి పెద్ద ఈవెంట్.<br><br>📍 స్థలం: BM Mahima Sannidhi<br>🙏 అందరూ రండి, ప్రార్థించండి!</p></div><div class="card"><h3>📅 ఇతర ఈవెంట్స్</h3><p>• క్రిస్మస్ ఆరాధన<br>• నూతన సంవత్సర ప్రార్థన<br>• ఈస్టర్ ఆరాధన</p></div></div>
 </div>
 
-<!-- MEDIA - PAGE 3 - NEW DESIGN, NO YELLOW -->
+<!-- ================= MEDIA ================= -->
 <div id="page-media" class="page">
 <div class="mediaTop"><h2>🎬 మీడియా</h2><p style="color:#555">పాటలు • వీడియోలు • ఫోటోలు</p></div>
-<div class="mediaCard"><div class="mediaHead m1"><h3>🎵 పాటలు</h3><p>మహిమ సన్నిధి పాటలు - ఆరాధన పాటలు</p></div><div class="mediaBody"><span>20+ పాటలు</span><button class="m1btn" onclick="alert('🎵 పాటలు త్వరలో')">▶️ వినండి</button></div></div>
-<div class="mediaCard"><div class="mediaHead m2"><h3>🎥 వీడియోలు</h3><p>ప్రసంగాలు & ఆరాధన వీడియోలు</p></div><div class="mediaBody"><span>ప్రసంగాలు</span><button class="m2btn" onclick="alert('🎥 వీడియోలు త్వరలో')">▶️ చూడండి</button></div></div>
-<div class="mediaCard"><div class="mediaHead m3"><h3>🖼️ ఫోటోలు</h3><p>సన్నిధి జ్ఞాపకాలు - ఫోటోలు</p></div><div class="mediaBody"><span>జ్ఞాపకాలు</span><button class="m3btn" onclick="alert('🖼️ ఫోటోలు త్వరలో')">👁️ చూడండి</button></div></div>
+<div class="mediaCard"><div class="mediaHead m1"><h3>🎵 పాటలు</h3><p>మహిమ సన్నిధి పాటలు - ఆరాధన పాటలు</p></div><div class="mediaBody"><span>10 పాటలు</span><button class="m1btn" onclick="showTab('media',document.querySelectorAll('.tabs button')[2]);document.getElementById('songList').scrollIntoView()">▶️ వినండి</button></div></div>
+<div class="mediaCard"><div class="mediaHead m2"><h3>🎥 వీడియోలు</h3><p>ప్రసంగాలు & ఆరాధన వీడియోలు</p></div><div class="mediaBody"><span>ప్రసంగాలు</span><button class="m2btn" onclick="alert('🎥 వీడియోలు - త్వరలో')">▶️ చూడండి</button></div></div>
+<div class="mediaCard"><div class="mediaHead m3"><h3>🖼️ ఫోటోలు</h3><p>సన్నిధి జ్ఞాపకాలు - ఫోటోలు</p></div><div class="mediaBody"><span>జ్ఞాపకాలు</span><button class="m3btn" onclick="alert('🖼️ ఫోటోలు - త్వరలో')">👁️ చూడండి</button></div></div>
+<div class="card"><h3>🎵 మా పాటలు</h3><div id="songList"></div></div>
+<div class="card"><h3>📖 యేసు ప్రభువు ఫోటో</h3><div class="jesusWrap"><img src="jesus.jpg" onerror="this.onerror=null;this.src='jesus.png'"></div><p style="text-align:center">యేసు ప్రభువు - మన రక్షకుడు</p></div>
 </div>
 
-<!-- PRAYER -->
+<!-- ================= PRAYER ================= -->
 <div id="page-prayer" class="page">
-<div class="prayerBox"><h2>🙏 ప్రార్థన అడగండి</h2><p>మేము మీ కోసం ప్రార్థిస్తాము. ఆమేన్.</p><textarea placeholder="మీ ప్రార్థన అవసరం ఇక్కడ రాయండి..."></textarea><br><button onclick="alert('🙏 మీ ప్రార్థన అందింది! మేము ప్రార్థిస్తాము.')">🙏 ప్రార్థన పంపండి</button></div>
-<div class="card" style="margin-top:14px;text-align:center"><b style="color:#7A0C1D">📞 సంప్రదించండి</b><br>BM Mahima Sannidhi - Bible Mission</div>
+<div class="prayerBox"><h2>🙏 ప్రార్థన అడగండి</h2><p>మేము మీ కోసం ప్రార్థిస్తాము. ఆమేన్.</p><input id="prayerName" placeholder="మీ పేరు"><textarea id="prayerText" placeholder="మీ ప్రార్థన అవసరం ఇక్కడ రాయండి..."></textarea><br><button onclick="submitPrayer()">🙏 ప్రార్థన పంపండి</button></div>
+<div class="card" style="margin-top:14px"><h3>🙏 ప్రార్థన అంశాలు</h3><p>• కుటుంబం కోసం<br>• ఆరోగ్యం కోసం<br>• ఉద్యోగం కోసం<br>• చదువు కోసం<br>• శాంతి కోసం</p></div>
+<div class="card"><h3>📞 సంప్రదించండి</h3><p>BM Mahima Sannidhi - Bible Mission<br>దేవదాసు అయ్యగారు</p></div>
 </div>
 
-<!-- MORE -->
+<!-- ================= MORE ================= -->
 <div id="page-more" class="page">
 <h2 style="text-align:center;color:#7A0C1D">••• మరిన్ని</h2>
 <div class="moreItem" onclick="openBible('te')">📖 బైబిల్ <span>›</span></div>
-<div class="moreItem">ℹ️ మా గురించి <span>›</span></div>
-<div class="moreItem">📱 App Share చేయండి <span>›</span></div>
-<div class="moreItem">⭐ Rate చేయండి <span>›</span></div>
-<div class="moreItem">🙏 మరనాత <span>›</span></div>
+<div class="moreItem" onclick="alert('BM Mahima Sannidhi - Bible Mission. దేవదాసు అయ్యగారు స్థాపించిన సంఘం.')">ℹ️ మా గురించి <span>›</span></div>
+<div class="moreItem" onclick="alert('📱 App Share చేయండి - లింక్ కాపీ అయింది!')">📱 App Share చేయండి <span>›</span></div>
+<div class="moreItem" onclick="alert('⭐ ధన్యవాదాలు!')">⭐ Rate చేయండి <span>›</span></div>
+<div class="moreItem" onclick="alert('🙏 మరనాత! ప్రభువు వచ్చుచున్నాడు!')">🙏 మరనాత <span>›</span></div>
+<div class="card"><h3>🙏 మరనాత</h3><p>ప్రభువైన యేసు క్రీస్తు త్వరలో వచ్చుచున్నాడు. సిద్ధంగా ఉందాము.</p></div>
 </div>
 </div>
 
 <div id="verseModal" class="modal" onclick="if(event.target===this) closeVerseModal()"><div class="modalBox"><h3 id="verseModalTitle" style="color:#7A0C1D;text-align:center">📖 వచనం</h3><p id="verseModalText" style="font-size:19px;line-height:1.7"></p><button style="background:#E8EEF7" onclick="saveCurrentVerse()">🔖 వచనం సేవ్ చేయి</button><button style="background:#2E7D5B;color:#fff" onclick="shareCurrentVerse()">📤 వచనం షేర్ చేయి</button><button style="background:#0A1A5C;color:#fff" onclick="copyCurrentVerse()">📋 కాపీ చేయి</button><button style="background:#eee" onclick="closeVerseModal()">❌ మూసివేయి</button></div></div>
 
 <script>
-let curVersion='te', curView='verse', curBook=0, curChap=1, curVersesTe=[], curVersesEn=[], curVerseText="", curVerseRef="";
-function showTab(id,btn){
-['home','sannidhi','media','prayer','more','bible'].forEach(x=>{let e=document.getElementById('page-'+x); if(e) e.classList.remove('active');});
-document.getElementById('page-'+id).classList.add('active');
-document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-if(btn && id!=='bible') btn.classList.add('active');
-if(id==='home') document.querySelectorAll('.tabs button')[0].classList.add('active');
-window.scrollTo(0,0);
-}
-function openBible(v){ setVer(v||'te'); showTab('bible',null); renderBooks(); }
-function setVer(v){ curVersion=v; localStorage.setItem('bm_version',v); document.getElementById('vTe').className=v==='te'?'on':''; document.getElementById('vEn').className=v==='en'?'on':''; document.getElementById('vBoth').className=v==='both'?'on':''; if(document.getElementById('bibleView').innerHTML && curChap) openChapter(curBook,curChap); else renderBooks(); }
-let books=[
-{eng:"Genesis",name:"ఆదికాండము",ch:50,author:"మోషే",purpose:"సృష్టి గురించి, దేవుని ప్రజల ఎంపిక.",key:"ఆదికాండము 1:1 - ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.",summary:"సృష్టి, ఆదాము, నోవహు, అబ్రాహాము, యాకోబు, యోసేపు."},
-{eng:"Exodus",name:"నిర్గమకాండము",ch:40,author:"మోషే",purpose:"ఐగుప్తు నుండి విడిపింపు.",key:"నిర్గమకాండము 20:2 - నేనే నీ దేవుడనైన యెహోవాను.",summary:"మోషే, పది ఆజ్ఞలు."},
-{eng:"Leviticus",name:"లేవీయకాండము",ch:27,author:"మోషే",purpose:"పరిశుద్ధంగా జీవించుట.",key:"లేవీయకాండము 19:2 - పరిశుద్ధులైయుండుడి.",summary:"బలులు, యాజకులు."},
-{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36,author:"మోషే",purpose:"ఎడారి ప్రయాణం.",key:"సంఖ్యాకాండము 14:18 - యెహోవా దీర్ఘశాంతుడు.",summary:"ఎడారిలో 40 ఏళ్ళు."},
-{eng:"Deuteronomy",name:"ద్వితీయోపదేశకాండము",ch:34,author:"మోషే",purpose:"ఆజ్ఞలు మళ్ళీ గుర్తు చేయుట.",key:"ద్వితీయోపదేశకాండము 6:5 - పూర్ణహృదయముతో ప్రేమింపవలెను.",summary:"మోషే చివరి ప్రసంగం."},
-{eng:"Joshua",name:"యెహోషువ",ch:24,author:"యెహోషువ",purpose:"వాగ్దాన దేశం.",key:"యెహోషువ 1:9 - ధైర్యముగాను దృఢమనస్సు గలవాడవునై యుండుము.",summary:"యెరికో."},
-{eng:"Judges",name:"న్యాయాధిపతులు",ch:21,author:"సమూయేలు",purpose:"తిరిగితే రక్షణ.",key:"న్యాయాధిపతులు 21:25 - ఆ దినములలో రాజు లేడు.",summary:"గిద్యోను, సంసోను."},
-{eng:"Ruth",name:"రూతు",ch:4,author:"సమూయేలు",purpose:"నమ్మకత్వం.",key:"రూతు 1:16 - నీవు పోవుచోటికే నేను వచ్చెదను.",summary:"రూతు, బోయజు."},
-{eng:"1 Samuel",name:"1 సమూయేలు",ch:31,author:"సమూయేలు",purpose:"రాజ్య స్థాపన.",key:"1 సమూయేలు 16:7 - యెహోవా హృదయమును చూచును.",summary:"సమూయేలు, దావీదు."},
-{eng:"2 Samuel",name:"2 సమూయేలు",ch:24,author:"నాతాను",purpose:"దావీదు రాజ్యం.",key:"2 సమూయేలు 7:16 - నీ సింహాసనము స్థిరపరచబడును.",summary:"దావీదు."},
-{eng:"1 Kings",name:"1 రాజులు",ch:22,author:"యిర్మీయా",purpose:"ఆలయం, చీలిక.",key:"1 రాజులు 8:23 - నిబంధనను కాపాడువాడా.",summary:"సొలొమోను, ఏలీయా."},
-{eng:"2 Kings",name:"2 రాజులు",ch:25,author:"యిర్మీయా",purpose:"అవిధేయత వల్ల పతనం.",key:"2 రాజులు 17:13 - తిరుగుడి.",summary:"ఎలీషా."},
-{eng:"1 Chronicles",name:"1 దినవృత్తాంతములు",ch:29,author:"ఎజ్రా",purpose:"దావీదు వంశం.",key:"1 దినవృత్తాంతములు 16:34 - కృతజ్ఞతాస్తుతులు చెల్లించుడి.",summary:"వంశావళులు."},
-{eng:"2 Chronicles",name:"2 దినవృత్తాంతములు",ch:36,author:"ఎజ్రా",purpose:"ఆరాధన - పునరుద్ధరణ.",key:"2 దినవృత్తాంతములు 7:14 - ప్రార్థన చేసినయెడల.",summary:"సొలొమోను నుండి చెర వరకు."},
-{eng:"Ezra",name:"ఎజ్రా",ch:10,author:"ఎజ్రా",purpose:"ఆలయ పునరుద్ధరణ.",key:"ఎజ్రా 7:10 - ధర్మశాస్త్రమును పరిశోధించుటకు.",summary:"ఆలయం."},
-{eng:"Nehemiah",name:"నెహెమ్యా",ch:13,author:"నెహెమ్యా",purpose:"గోడ పునర్నిర్మాణం.",key:"నెహెమ్యా 6:16 - ఈ పని దేవుని వలన జరిగెను.",summary:"గోడ."},
-{eng:"Esther",name:"ఎస్తేరు",ch:10,author:"మొర్దెకై",purpose:"దేవుడు కాపాడుతాడు.",key:"ఎస్తేరు 4:14 - ఇట్టి కాలమునకై.",summary:"ఎస్తేరు."},
-{eng:"Job",name:"యోబు",ch:42,author:"తెలియదు",purpose:"శ్రమలో విశ్వాసం.",key:"యోబు 19:25 - నా విమోచకుడు సజీవుడు.",summary:"యోబు శ్రమ."},
-{eng:"Psalms",name:"కీర్తనలు",ch:150,author:"దావీదు",purpose:"స్తుతించుట.",key:"కీర్తనలు 23:1 - యెహోవా నా కాపరి.",summary:"150 కీర్తనలు."},
-{eng:"Proverbs",name:"సామెతలు",ch:31,author:"సొలొమోను",purpose:"జ్ఞానంగా జీవించుట.",key:"సామెతలు 3:5 - యెహోవాయందు నమ్మకముంచుము.",summary:"జ్ఞానం."},
-{eng:"Ecclesiastes",name:"ప్రసంగి",ch:12,author:"సొలొమోను",purpose:"దేవుడు లేకుండా వ్యర్థం.",key:"ప్రసంగి 12:13 - భయభక్తులు కలిగి ఆజ్ఞలను గైకొనుము.",summary:"వ్యర్థం."},
-{eng:"Song of Solomon",name:"పరమగీతము",ch:8,author:"సొలొమోను",purpose:"ప్రేమ పవిత్రత.",key:"పరమగీతము 8:7 - ప్రేమను జలములు ఆర్పజాలవు.",summary:"ప్రేమ గీతం."},
-{eng:"Isaiah",name:"యెషయా",ch:66,author:"యెషయా",purpose:"మెస్సీయా రాక.",key:"యెషయా 53:5 - మన అతిక్రమములనుబట్టి గాయపరచబడెను.",summary:"మెస్సీయా ప్రవచనాలు."},
-{eng:"Jeremiah",name:"యిర్మీయా",ch:52,author:"యిర్మీయా",purpose:"కొత్త నిబంధన.",key:"యిర్మీయా 29:11 - నేను ఉద్దేశించిన సంగతులను నేనెరుగుదును.",summary:"ఏడ్చే ప్రవక్త."},
-{eng:"Lamentations",name:"విలాపవాక్యములు",ch:5,author:"యిర్మీయా",purpose:"విలాపంలో కృప.",key:"విలాపవాక్యములు 3:22 - యెహోవా కృపగలవాడు.",summary:"విలాపం."},
-{eng:"Ezekiel",name:"యెహెజ్కేలు",ch:48,author:"యెహెజ్కేలు",purpose:"పునరుద్ధరణ.",key:"యెహెజ్కేలు 37:14 - నా ఆత్మను మీలో ఉంచెదను.",summary:"ఎండిన ఎముకలు."},
-{eng:"Daniel",name:"దానియేలు",ch:12,author:"దానియేలు",purpose:"దేవుడే రాజులను మారుస్తాడు.",key:"దానియేలు 2:21 - కాలములను మార్చువాడు.",summary:"సింహాల గుహ."},
-{eng:"Hosea",name:"హోషేయ",ch:14,author:"హోషేయ",purpose:"నమ్మకమైన ప్రేమ.",key:"హోషేయ 14:4 - తిరుగుబాటును బాగుచేసెదను.",summary:"ప్రేమ."},
-{eng:"Joel",name:"యోవేలు",ch:3,author:"యోవేలు",purpose:"పశ్చాత్తాపం.",key:"యోవేలు 2:28 - నా ఆత్మను కుమ్మరించెదను.",summary:"పశ్చాత్తాపం."},
-{eng:"Amos",name:"ఆమోసు",ch:9,author:"ఆమోసు",purpose:"న్యాయం.",key:"ఆమోసు 5:24 - న్యాయము నదివలె ప్రవహించనిమ్ము.",summary:"న్యాయం."},
-{eng:"Obadiah",name:"ఓబద్యా",ch:1,author:"ఓబద్యా",purpose:"అహంకారం పడిపోతుంది.",key:"ఓబద్యా 1:15 - యెహోవా దినము సమీపము.",summary:"ఎదోము."},
-{eng:"Jonah",name:"యోనా",ch:4,author:"యోనా",purpose:"కనికరం అందరికీ.",key:"యోనా 4:2 - కనికరముగల దేవుడవు.",summary:"నీనెవె."},
-{eng:"Micah",name:"మీకా",ch:7,author:"మీకా",purpose:"మెస్సీయా బెత్లెహేములో.",key:"మీకా 6:8 - న్యాయముగా నడుచుకొనుటయు.",summary:"బెత్లెహేము."},
-{eng:"Nahum",name:"నహూము",ch:3,author:"నహూము",purpose:"దేవుడు న్యాయవంతుడు.",key:"నహూము 1:7 - యెహోవా ఉత్తముడు.",summary:"నీనెవె పతనం."},
-{eng:"Habakkuk",name:"హబక్కూకు",ch:3,author:"హబక్కూకు",purpose:"విశ్వాసంతో జీవించు.",key:"హబక్కూకు 2:4 - నీతిమంతుడు విశ్వాసము వలన జీవించును.",summary:"విశ్వాసం."},
-{eng:"Zephaniah",name:"జెఫన్యా",ch:3,author:"జెఫన్యా",purpose:"తీర్పు తర్వాత పునరుద్ధరణ.",key:"జెఫన్యా 3:17 - యెహోవా నీ మధ్య ఉన్నాడు.",summary:"తీర్పు."},
-{eng:"Haggai",name:"హగ్గయి",ch:2,author:"హగ్గయి",purpose:"దేవుని పని మొదట.",key:"హగ్గయి 1:8 - మందిరమును కట్టుడి.",summary:"ఆలయం."},
-{eng:"Zechariah",name:"జెకర్యా",ch:14,author:"జెకర్యా",purpose:"మెస్సీయా దర్శనాలు.",key:"జెకర్యా 9:9 - నీ రాజు వచ్చుచున్నాడు.",summary:"దర్శనాలు."},
-{eng:"Malachi",name:"మలాకీ",ch:4,author:"మలాకీ",purpose:"మెస్సీయా రాకకు సిద్ధం.",key:"మలాకీ 3:10 - దశమభాగమంతయు తెండు.",summary:"దశమభాగం."},
-{eng:"Matthew",name:"మత్తయి",ch:28,author:"మత్తయి",purpose:"యేసే మెస్సీయా రాజు.",key:"మత్తయి 28:19 - శిష్యులనుగా చేయుడి.",summary:"కొండ మీద ప్రసంగం."},
-{eng:"Mark",name:"మార్కు",ch:16,author:"మార్కు",purpose:"యేసు సేవకుడు.",key:"మార్కు 10:45 - పరిచారము చేయుటకు వచ్చెను.",summary:"అద్భుతాలు."},
-{eng:"Luke",name:"లూకా",ch:24,author:"లూకా",purpose:"యేసు అందరికీ రక్షకుడు.",key:"లూకా 19:10 - తప్పిపోయినదానిని వెదకి రక్షించుటకు.",summary:"కనికరం."},
-{eng:"John",name:"యోహాను",ch:21,author:"యోహాను",purpose:"యేసు దేవుని కుమారుడు.",key:"యోహాను 3:16 - దేవుడు లోకమును ఎంతో ప్రేమించెను.",summary:"నిత్యజీవం."},
-{eng:"Acts",name:"అపొస్తలుల కార్యములు",ch:28,author:"లూకా",purpose:"సంఘం పెరుగుదల.",key:"అపొస్తలుల కార్యములు 1:8 - పరిశుద్ధాత్మ మీ మీదికి వచ్చునప్పుడు.",summary:"పెంతెకొస్తు."},
-{eng:"Romans",name:"రోమా",ch:16,author:"పౌలు",purpose:"విశ్వాసం ద్వారా రక్షణ.",key:"రోమా 3:23 - అందరును పాపము చేసి.",summary:"కృప."},
-{eng:"1 Corinthians",name:"1 కొరింథీ",ch:16,author:"పౌలు",purpose:"సంఘ సమస్యలకు జవాబు.",key:"1 కొరింథీ 13:13 - గొప్పది ప్రేమ.",summary:"ప్రేమ అధ్యాయం."},
-{eng:"2 Corinthians",name:"2 కొరింథీ",ch:13,author:"పౌలు",purpose:"బలహీనతలో బలం.",key:"2 కొరింథీ 12:9 - నా కృప నీకు చాలును.",summary:"కృప."},
-{eng:"Galatians",name:"గలతీ",ch:6,author:"పౌలు",purpose:"విశ్వాసం వల్లనే రక్షణ.",key:"గలతీ 5:22 - ఆత్మఫలమేమనగా ప్రేమ.",summary:"ఆత్మ ఫలం."},
-{eng:"Ephesians",name:"ఎఫెసీ",ch:6,author:"పౌలు",purpose:"క్రీస్తులో స్థానం.",key:"ఎఫెసీ 2:8 - కృపచేతనే రక్షింపబడియున్నారు.",summary:"సర్వాంగ కవచం."},
-{eng:"Philippians",name:"ఫిలిప్పీ",ch:4,author:"పౌలు",purpose:"జైలులో కూడా సంతోషం.",key:"ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు.",summary:"సంతోషం."},
-{eng:"Colossians",name:"కొలొస్సీ",ch:4,author:"పౌలు",purpose:"క్రీస్తు ప్రధానుడు.",key:"కొలొస్సీ 1:18 - అన్నిటిలో ప్రధానుడు.",summary:"సంపూర్ణత."},
-{eng:"1 Thessalonians",name:"1 థెస్సలొనీక",ch:5,author:"పౌలు",purpose:"రెండవ రాక నిరీక్షణ.",key:"1 థెస్సలొనీక 4:16 - ప్రభువు తానే దిగివచ్చును.",summary:"రెండవ రాక."},
-{eng:"2 Thessalonians",name:"2 థెస్సలొనీక",ch:3,author:"పౌలు",purpose:"అంత్యకాలం.",key:"2 థెస్సలొనీక 3:10 - పనిచేయనొల్లని వాడు భోజనము చేయకూడదు.",summary:"అంత్యకాలం."},
-{eng:"1 Timothy",name:"1 తిమోతి",ch:6,author:"పౌలు",purpose:"నాయకులకు సూచనలు.",key:"1 తిమోతి 4:12 - నీ యౌవనమునుబట్టి.",summary:"నాయకత్వం."},
-{eng:"2 Timothy",name:"2 తిమోతి",ch:4,author:"పౌలు",purpose:"వాక్యం ప్రకటించు.",key:"2 తిమోతి 4:7 - మంచి పోరాటము పోరాడితిని.",summary:"విశ్వాసం."},
-{eng:"Titus",name:"తీతు",ch:3,author:"పౌలు",purpose:"సరైన బోధ.",key:"తీతు 2:11 - రక్షణకరమైన కృప.",summary:"మంచి పనులు."},
-{eng:"Philemon",name:"ఫిలేమోను",ch:1,author:"పౌలు",purpose:"క్షమాపణ.",key:"ఫిలేమోను 1:17 - నన్ను స్నేహితునిగా ఎంచినయెడల.",summary:"క్షమాపణ."},
-{eng:"Hebrews",name:"హెబ్రీ",ch:13,author:"తెలియదు",purpose:"యేసు గొప్పవాడు.",key:"హెబ్రీ 11:1 - విశ్వాసము నిరీక్షింపబడువాటియొక్క స్వరూపము.",summary:"విశ్వాస వీరులు."},
-{eng:"James",name:"యాకోబు",ch:5,author:"యాకోబు",purpose:"విశ్వాసం క్రియలలో.",key:"యాకోబు 2:17 - క్రియలు లేని విశ్వాసము మృతము.",summary:"క్రియలు."},
-{eng:"1 Peter",name:"1 పేతురు",ch:5,author:"పేతురు",purpose:"శ్రమలో నిరీక్షణ.",key:"1 పేతురు 5:7 - మీ చింత ఆయనమీద వేయుడి.",summary:"శ్రమ."},
-{eng:"2 Peter",name:"2 పేతురు",ch:3,author:"పేతురు",purpose:"అబద్ధ బోధ హెచ్చరిక.",key:"2 పేతురు 3:9 - ప్రభువు ఆలస్యము చేయువాడు కాడు.",summary:"రెండవ రాక."},
-{eng:"1 John",name:"1 యోహాను",ch:5,author:"యోహాను",purpose:"దేవుడు ప్రేమ.",key:"1 యోహాను 4:19 - ఆయన మొదట మనలను ప్రేమించెను.",summary:"ప్రేమ."},
-{eng:"2 John",name:"2 యోహాను",ch:1,author:"యోహాను",purpose:"సత్యంలో నడుచుకో.",key:"2 యోహాను 1:6 - ఆజ్ఞలనుబట్టి నడుచుటయే ప్రేమ.",summary:"సత్యం."},
-{eng:"3 John",name:"3 యోహాను",ch:1,author:"యోహాను",purpose:"సత్యంలో నడిచేవారిని ప్రశంస.",key:"3 యోహాను 1:4 - నా పిల్లలు సత్యమందు నడుచుకొనుచున్నారు.",summary:"ఆతిథ్యం."},
-{eng:"Jude",name:"యూదా",ch:1,author:"యూదా",purpose:"విశ్వాసం కోసం పోరాడు.",key:"యూదా 1:3 - విశ్వాసమును గూర్చి పోరాడవలెనని.",summary:"పోరాటం."},
-{eng:"Revelation",name:"ప్రకటన",ch:22,author:"యోహాను",purpose:"యేసు గెలుస్తాడు.",key:"ప్రకటన 21:4 - ప్రతి బాష్పబిందువును తుడిచివేయును.",summary:"కొత్త యెరూషలేము."}
-];
+let curVersion='te',curBook=0,curChap=1,curVersesTe=[],curVersesEn=[],curVerseText="",curVerseRef="";
+function showTab(id,btn){['home','sannidhi','media','prayer','more','bible'].forEach(x=>{let e=document.getElementById('page-'+x); if(e) e.classList.remove('active');}); document.getElementById('page-'+id).classList.add('active'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); if(btn&&id!=='bible') btn.classList.add('active'); if(id==='home') document.querySelectorAll('.tabs button')[0].classList.add('active'); window.scrollTo(0,0);}
+function toggleSub(id){let e=document.getElementById(id); e.style.display=e.style.display==='none'?'block':'none';}
+function openBible(v){setVer(v||'te'); showTab('bible',null); renderBooks();}
+function setVer(v){curVersion=v; document.getElementById('vTe').className=v==='te'?'on':''; document.getElementById('vEn').className=v==='en'?'on':''; document.getElementById('vBoth').className=v==='both'?'on':''; if(document.getElementById('bibleView').innerHTML&&curChap) openChapter(curBook,curChap); else renderBooks();}
+function submitPrayer(){let n=document.getElementById('prayerName').value; let t=document.getElementById('prayerText').value; if(!t){alert('🙏 దయచేసి ప్రార్థన రాయండి'); return;} alert('🙏 మీ ప్రార్థన అందింది '+(n||'సోదరా/సోదరీ')+'! మేము ప్రార్థిస్తాము. ఆమేన్.'); document.getElementById('prayerText').value='';}
+function shareVerse(){let t=document.getElementById('dailyVerseText').innerText; if(navigator.share) navigator.share({title:'BM Bible',text:t}); else alert(t);}
+let songs=["యేసు నన్ను ప్రేమించును","నా యేసు నా ప్రాణము","స్తుతింతును ప్రభువా","మహిమ సన్నిధిలో","ప్రభువా నీ కృప","ఆరాధింతుము యేసుని","నీ ప్రేమ ఎంతో గొప్పది","హల్లెలూయా పాడెదము","శాంతి దాత యేసు","మరనాత పాట"];
+function renderSongs(){let h=""; songs.forEach((s,i)=>{h+=`<div class="songItem"><b>${i+1}. ${s}</b><button onclick="alert('🎵 ${s} - ప్లే అవుతుంది')">▶️</button></div>`;}); let a=document.getElementById('songList'); if(a) a.innerHTML=h; let b=document.getElementById('sannidhiSongs'); if(b) b.innerHTML=h;}
+let dailyVerses=[["యోహాను 3:16","దేవుడు లోకమును ఎంతో ప్రేమించెను."],["కీర్తనలు 23:1","యెహోవా నా కాపరి; నాకు లేమి కలుగదు."],["యెషయా 41:10","భయపడకుము, నేను నీకు తోడైయున్నాను."],["ఫిలిప్పీ 4:13","నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను."],["కీర్తనలు 119:105","నీ వాక్యము నా పాదములకు దీపమును."]];
+let di=(new Date().getDate()-1)%dailyVerses.length; document.getElementById('todayVerseHome').innerHTML="<b>"+dailyVerses[di][0]+" -</b> "+dailyVerses[di][1]; document.getElementById('dailyVerseText').innerHTML="<b>"+dailyVerses[di][0]+" -</b> "+dailyVerses[di][1]; document.getElementById('dailyRef2').innerText=dailyVerses[di][0];
+let books=[{eng:"Genesis",name:"ఆదికాండము",ch:50},{eng:"Exodus",name:"నిర్గమకాండము",ch:40},{eng:"Leviticus",name:"లేవీయకాండము",ch:27},{eng:"Numbers",name:"సంఖ్యాకాండము",ch:36},{eng:"Deuteronomy",name:"ద్వితీయోపదేశకాండము",ch:34},{eng:"Joshua",name:"యెహోషువ",ch:24},{eng:"Judges",name:"న్యాయాధిపతులు",ch:21},{eng:"Ruth",name:"రూతు",ch:4},{eng:"1 Samuel",name:"1 సమూయేలు",ch:31},{eng:"2 Samuel",name:"2 సమూయేలు",ch:24},{eng:"1 Kings",name:"1 రాజులు",ch:22},{eng:"2 Kings",name:"2 రాజులు",ch:25},{eng:"1 Chronicles",name:"1 దినవృత్తాంతములు",ch:29},{eng:"2 Chronicles",name:"2 దినవృత్తాంతములు",ch:36},{eng:"Ezra",name:"ఎజ్రా",ch:10},{eng:"Nehemiah",name:"నెహెమ్యా",ch:13},{eng:"Esther",name:"ఎస్తేరు",ch:10},{eng:"Job",name:"యోబు",ch:42},{eng:"Psalms",name:"కీర్తనలు",ch:150},{eng:"Proverbs",name:"సామెతలు",ch:31},{eng:"Ecclesiastes",name:"ప్రసంగి",ch:12},{eng:"Song of Solomon",name:"పరమగీతము",ch:8},{eng:"Isaiah",name:"యెషయా",ch:66},{eng:"Jeremiah",name:"యిర్మీయా",ch:52},{eng:"Lamentations",name:"విలాపవాక్యములు",ch:5},{eng:"Ezekiel",name:"యెహెజ్కేలు",ch:48},{eng:"Daniel",name:"దానియేలు",ch:12},{eng:"Hosea",name:"హోషేయ",ch:14},{eng:"Joel",name:"యోవేలు",ch:3},{eng:"Amos",name:"ఆమోసు",ch:9},{eng:"Obadiah",name:"ఓబద్యా",ch:1},{eng:"Jonah",name:"యోనా",ch:4},{eng:"Micah",name:"మీకా",ch:7},{eng:"Nahum",name:"నహూము",ch:3},{eng:"Habakkuk",name:"హబక్కూకు",ch:3},{eng:"Zephaniah",name:"జెఫన్యా",ch:3},{eng:"Haggai",name:"హగ్గయి",ch:2},{eng:"Zechariah",name:"జెకర్యా",ch:14},{eng:"Malachi",name:"మలాకీ",ch:4},{eng:"Matthew",name:"మత్తయి",ch:28},{eng:"Mark",name:"మార్కు",ch:16},{eng:"Luke",name:"లూకా",ch:24},{eng:"John",name:"యోహాను",ch:21},{eng:"Acts",name:"అపొస్తలుల కార్యములు",ch:28},{eng:"Romans",name:"రోమా",ch:16},{eng:"1 Corinthians",name:"1 కొరింథీ",ch:16},{eng:"2 Corinthians",name:"2 కొరింథీ",ch:13},{eng:"Galatians",name:"గలతీ",ch:6},{eng:"Ephesians",name:"ఎఫెసీ",ch:6},{eng:"Philippians",name:"ఫిలిప్పీ",ch:4},{eng:"Colossians",name:"కొలొస్సీ",ch:4},{eng:"1 Thessalonians",name:"1 థెస్సలొనీక",ch:5},{eng:"2 Thessalonians",name:"2 థెస్సలొనీక",ch:3},{eng:"1 Timothy",name:"1 తిమోతి",ch:6},{eng:"2 Timothy",name:"2 తిమోతి",ch:4},{eng:"Titus",name:"తీతు",ch:3},{eng:"Philemon",name:"ఫిలేమోను",ch:1},{eng:"Hebrews",name:"హెబ్రీ",ch:13},{eng:"James",name:"యాకోబు",ch:5},{eng:"1 Peter",name:"1 పేతురు",ch:5},{eng:"2 Peter",name:"2 పేతురు",ch:3},{eng:"1 John",name:"1 యోహాను",ch:5},{eng:"2 John",name:"2 యోహాను",ch:1},{eng:"3 John",name:"3 యోహాను",ch:1},{eng:"Jude",name:"యూదా",ch:1},{eng:"Revelation",name:"ప్రకటన",ch:22}];
 let ABBREV=["gn","ex","lv","nm","dt","js","jg","rt","1sa","2sa","1ki","2ki","1ch","2ch","ezr","neh","est","job","psa","pro","ecc","sng","isa","jer","lam","ezk","dan","hos","jol","amo","oba","jon","mic","nam","hab","zep","hag","zec","mal","mat","mrk","luk","jhn","act","rom","1co","2co","gal","eph","php","col","1th","2th","1ti","2ti","tit","phm","heb","jas","1pe","2pe","1jn","2jn","3jn","jud","rev"];
-let oldTelugu=null, kjvData=null;
+let oldTelugu=null,kjvData=null;
 function clean(t){return String(t||"").replace(/<[^>]*>/g,"").trim();}
 function getOldVerses(data,bi,cn){try{let a=data.Book||data.Books||data.books||(Array.isArray(data)?data:[STRIPPED] if(!a) return[]; let bk=a[bi]; if(!bk) return[]; let chs=bk.Chapter||bk.Chapters||bk.chapters||[]; let ch=chs[cn-1]; if(!ch) return[]; let vs=ch.Verse||ch.Verses||ch.verses||[]; if(!Array.isArray(vs)) return[]; let o=[]; vs.forEach(v=>{if(typeof v==="string")o.push(clean(v)); else if(v&&v.Verse)o.push(clean(v.Verse)); else if(v&&v.text)o.push(clean(v.text));}); return o;}catch(e){return[];}}
 async function fetchTelugu(i,c){try{if(!oldTelugu){let r=await fetch("https://cdn.jsdelivr.net/gh/godlytalias/Bible-Database@master/Telugu/bible.json"); oldTelugu=await r.json();} let v=getOldVerses(oldTelugu,i,c); if(v.length) return v;}catch(e){} return[];}
 async function fetchEnglish(i,c){try{if(!kjvData){let r=await fetch("https://cdn.jsdelivr.net/gh/thiagobodruk/bible@master/json/en_kjv.json"); kjvData=await r.json();} let b=kjvData.find(x=>(x.abbrev||"").toLowerCase()===ABBREV[i])||kjvData[i]; if(!b) return[]; return (b.chapters||[])[c-1]?.map(clean)||[];}catch(e){return[];}}
-function showAnalysis(i){document.getElementById('analysisView').innerHTML=`<div style="background:#FFF8EE;border:1px solid #E8D9B0;border-radius:12px;padding:14px;margin-top:10px"><b>📖 ${books[i].name} - ${books[i].eng}</b><br><br><b>✍️ రచయిత:</b> ${books[i].author}<br><br><b>🎯 ఉద్దేశ్యం:</b> ${books[i].purpose}<br><br><b>⭐ ముఖ్య వాక్యం:</b> ${books[i].key}<br><br><b>📚 సారాంశం:</b> ${books[i].summary}</div><button class="backBtn" onclick="openBook(${i})">📖 ఈ పుస్తకం చదవండి</button>`;}
-function renderBooks(filter=""){document.getElementById('bibleView').innerHTML=""; document.getElementById('analysisBox').style.display='none'; let h=""; books.forEach((b,i)=>{if(filter && !b.name.includes(filter) && !b.eng.toLowerCase().includes(filter.toLowerCase())) return; h+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`;}); document.getElementById('bookList').innerHTML=h; document.getElementById('bookList').style.display='block';}
-function openBook(i){let b=books[i]; document.getElementById('bookList').style.display='none'; let ch=""; for(let c=1;c<=b.ch;c++) ch+=`<button onclick="openChapter(${i},${c})">${c}</button>`; document.getElementById('bibleView').innerHTML=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng}</b><br><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${ch}</div><button style="width:100%;padding:12px;border-radius:12px;border:0;background:#E8EEF7;font-weight:bold;cursor:pointer" onclick="showAnalysisBox(${i})">📖 గ్రంథ విశ్లేషణ చూడండి</button></div>`; window.scrollTo(0,0);}
-function showAnalysisBox(i){document.getElementById('analysisBox').style.display='block'; let sel=document.getElementById('analysisBook'); if(!sel.options.length){books.forEach((b,ix)=>{sel.innerHTML+=`<option value="${ix}">${b.name}</option>`;});} sel.value=i; showAnalysis(i); window.scrollTo(0,0);}
+function renderBooks(filter=""){document.getElementById('bibleView').innerHTML=""; let h=""; books.forEach((b,i)=>{if(filter && !b.name.includes(filter) && !b.eng.toLowerCase().includes(filter.toLowerCase())) return; h+=`<div class="book" onclick="openBook(${i})">${b.name}<span>${b.ch} అధ్యాయాలు ›</span></div>`;}); document.getElementById('bookList').innerHTML=h; document.getElementById('bookList').style.display='block';}
+function openBook(i){let b=books[i]; document.getElementById('bookList').style.display='none'; let ch=""; for(let c=1;c<=b.ch;c++) ch+=`<button onclick="openChapter(${i},${c})">${c}</button>`; document.getElementById('bibleView').innerHTML=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng}</b><br><br>అధ్యాయం ఎంచుకోండి:<div class="chap">${ch}</div></div>`; window.scrollTo(0,0);}
 function getPrev(i,c){if(c>1) return[i,c-1]; if(i>0) return[i-1,books[i-1].ch]; return null;}
 function getNext(i,c){if(c<books[i].ch) return[i,c+1]; if(i<books.length-1) return[i+1,1]; return null;}
-async function openChapter(i,c){curBook=i; curChap=c; let b=books[i]; document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let te=[],en=[]; if(curVersion==='te'||curVersion==='both') te=await fetchTelugu(i,c); if(curVersion==='en'||curVersion==='both') en=await fetchEnglish(i,c); curVersesTe=te; curVersesEn=en; let verses=curVersion==='en'?en:te; if(!te.length && !en.length){document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="backBtn" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return;} let prev=getPrev(i,c), next=getNext(i,c); let max=Math.max(te.length,en.length); let html=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><div style="display:flex;gap:8px;margin:12px 0"><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div>`; for(let idx=0; idx<max; idx++){let t=te[idx]||"", e=en[idx]||""; if(curVersion==='te') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}</div>`; else if(curVersion==='en') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${e}</div>`; else html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}<span class="en">${e}</span></div>`;} html+=`<br><button class="backBtn" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML=html;}
+async function openChapter(i,c){curBook=i; curChap=c; let b=books[i]; document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c} అధ్యాయం</b><br><br>⏳ వచనాలు వస్తున్నాయి...</div>`; window.scrollTo(0,0); let te=[],en=[]; if(curVersion==='te'||curVersion==='both') te=await fetchTelugu(i,c); if(curVersion==='en'||curVersion==='both') en=await fetchEnglish(i,c); curVersesTe=te; curVersesEn=en; if(!te.length && !en.length){document.getElementById('bibleView').innerHTML=`<div class="card"><b>${b.name} - ${c}</b><br><br>⚠️ నెట్ స్లో గా ఉంది!<br><br><button class="backBtn" onclick="openChapter(${i},${c})">🔄 మళ్ళీ ప్రయత్నించు</button></div>`; return;} let prev=getPrev(i,c), next=getNext(i,c); let max=Math.max(te.length,en.length); let html=`<div class="card"><button class="backBtn2" onclick="renderBooks()">⬅ అన్ని పుస్తకాలు</button><b style="font-size:21px">${b.name} - ${b.eng} - ${c} అధ్యాయం</b><br><div style="display:flex;gap:8px;margin:12px 0"><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${prev?`onclick="openChapter(${prev[0]},${prev[1]})"`:'disabled'}>⏮️ ముందు</button><button style="flex:1;padding:12px;border:0;border-radius:12px;background:#0A1A5C;color:#fff;font-weight:bold" ${next?`onclick="openChapter(${next[0]},${next[1]})"`:'disabled'}>తర్వాత ⏭️</button></div>`; for(let idx=0; idx<max; idx++){let t=te[idx]||"", e=en[idx]||""; if(curVersion==='te') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}</div>`; else if(curVersion==='en') html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${e}</div>`; else html+=`<div class="v" onclick="openVerse(${idx})"><b>${idx+1}</b> ${t}<span class="en">${e}</span></div>`;} html+=`<br><button class="backBtn" onclick="openBook(${i})">⬅ అధ్యాయాలు</button></div>`; document.getElementById('bibleView').innerHTML=html; document.getElementById('bookmarkList').innerHTML="🔖 చివరిగా చదివినది: "+b.name+" - "+c+" అధ్యాయం";}
 function openVerse(idx){let te=curVersesTe[idx]||"", en=curVersesEn[idx]||""; curVerseText=curVersion==='en'?en:te; curVerseRef=books[curBook].name+" - "+curChap+" : "+(idx+1); document.getElementById('verseModalTitle').innerText="📖 "+curVerseRef; document.getElementById('verseModalText').innerText=curVerseText+(curVersion==='both'&&en?"\n\n"+en:""); document.getElementById('verseModal').style.display='flex';}
 function closeVerseModal(){document.getElementById('verseModal').style.display='none';}
 function saveCurrentVerse(){alert("❤️ వచనం సేవ్ అయింది!\n"+curVerseRef); closeVerseModal();}
 async function shareCurrentVerse(){let t=curVerseRef+"\n"+curVerseText+"\n\n- BM Bible - Mahima Sannidhi"; try{if(navigator.share) await navigator.share({title:"BM Bible",text:t}); else{await navigator.clipboard.writeText(t); alert("📋 కాపీ అయింది!");}}catch(e){alert(t);}}
 async function copyCurrentVerse(){try{await navigator.clipboard.writeText(curVerseRef+"\n"+curVerseText); alert("📋 కాపీ అయింది!");}catch(e){alert(curVerseText);}}
-renderBooks();
+renderSongs(); renderBooks();
 </script>
 </body>
 </html>
