@@ -1,6 +1,6 @@
-const CACHE = 'bm-v5';
-const CORE_FILES = ['index.html','kids.html','daily.html','quiz.html','gallery.html','archive.html','prayer.html','bible.html','books.html','songs.html','voice.html','videos.html','calendar.html','kathalu-cover.html','sponsors.html','posts.json','manifest.json','icon-192.png','icon-512.png'];
-const OPTIONAL_FILES = ['bible.json','books.json','songs.json','videos.json','voice.json','gallery.json','jesus.jpg','devadasu.jpg'];
+const CACHE = 'bm-v6';
+const CORE_FILES = ['index.html','kids.html','daily.html','quiz.html','gallery.html','archive.html','prayer.html','books.html','songs.html','voice.html','videos.html','calendar.html','kathalu-cover.html','sponsors.html','posts.json','manifest.json','icon-192.png','icon-512.png','logo.png','jesus.jpg','devadasu.jpg','kathalu-top.jpg'];
+const OPTIONAL_FILES = ['bible.json','books.json','songs.json','videos.json','voice.json','gallery.json','sponsors.json','kathalu.json','prarthana.json','bommalu.json','IMG-20260824-WA0007.jpg','IMG-20261106-WA0037.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(async c => {
@@ -34,7 +34,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // HTML కోసం - ముందు నెట్, నెట్ లేకపోతే కాష్
-  if(e.request.destination === 'document'){
+  if(e.request.destination === 'document' || e.request.mode === 'navigate'){
     e.respondWith(fetch(e.request).then(res => {
       if(res && res.status===200){
         let copy = res.clone();
