@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#7A0C1D">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="మహిమ సన్నిధి">
 <style>
 *{box-sizing:border-box;font-weight:900 !important}
@@ -16,10 +17,10 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .topbar{position:fixed;top:0;left:0;right:0;z-index:200;background:#7A0C1D;color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px;height:46px}
 .topbar button{background:transparent;border:none;color:#fff;font-size:24px;cursor:pointer}
 .topbar b{flex:1;text-align:center;font-size:18px;color:#fff !important}
-.fb-nav{position:fixed;top:46px;left:0;right:0;z-index:199;background:#fff;display:flex;justify-content:space-around;align-items:center;border-bottom:2px solid #eee;padding:6px 2px 0;overflow-x:auto}
-.fb-nav a,.fb-nav button{flex:1;min-width:68px;text-align:center;text-decoration:none;color:#666;background:none;border:none;font-size:11px;cursor:pointer;padding:8px 2px 10px;border-bottom:3px solid transparent;white-space:nowrap}
+.fb-nav{position:fixed;top:46px;left:0;right:0;z-index:199;background:#fff;display:flex;justify-content:space-around;align-items:center;border-bottom:2px solid #eee;padding:6px 4px 0}
+.fb-nav a,.fb-nav button{flex:1;text-align:center;text-decoration:none;color:#666;background:none;border:none;font-size:12px;cursor:pointer;padding:8px 2px 10px;border-bottom:3px solid transparent}
 .fb-nav a.active,.fb-nav button.active{color:#7A0C1D;border-bottom:3px solid #7A0C1D}
-.fb-nav .ic{font-size:22px;display:block;line-height:1}
+.fb-nav .ic{font-size:24px;display:block;line-height:1}
 .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300}
 .drawer.open{display:block}
 .drawerBox{background:#fff;width:82%;max-width:320px;height:100%;overflow-y:auto}
@@ -30,6 +31,12 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .site-link{background:#fff;border:1px solid #E8C86A;color:#222;border-radius:16px;padding:16px;margin:12px;text-align:center}
 .site-link a{color:#0A1A5C;word-break:break-all}
 .site-link button{background:#7A0C1D;color:#fff;border:none;padding:10px 18px;border-radius:20px;margin-top:10px;cursor:pointer}
+.best-header{background:#7A0C1D;color:#fff;padding:14px;border-radius:0 0 24px 24px;display:flex;align-items:center;gap:10px}
+.best-header .logo{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid #FFD54F}
+.best-header h1{margin:0;font-size:22px;color:#fff !important}
+.best-header p{margin:2px 0 0;font-size:12px;color:#fff !important}
+.best-header .icons{margin-left:auto;display:flex;gap:14px;font-size:20px}
+.best-header .icons span{cursor:pointer;padding:6px}
 .header{background:#FFFFFF;color:#7A0C1D;padding:12px 10px;text-align:center;width:100%;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:2px solid #FFD54F}
 .header img{width:56px;height:56px;border-radius:50%;border:3px solid #FFD54F;object-fit:cover;flex-shrink:0}
 .bible-mission{font-size:13px;color:#7A0C1D}
@@ -71,6 +78,8 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .upi-box{background:#fff;border:1px dashed #065F46;padding:10px;border-radius:10px;margin-top:10px;font-size:14px;word-break:break-all;color:#065F46}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99;align-items:flex-end;justify-content:center}
 .modalBox{background:white;width:100%;max-width:600px;max-height:88vh;border-radius:20px 20px 0 0;padding:18px;overflow-y:auto;color:#222}
+.chatMsg{padding:10px;border-radius:12px;margin:8px 0;font-size:15px}
+#chatMsgs{max-height:38vh;overflow-y:auto}
 .today-box{background:#FFFFFF;border:2px solid #FFD54F;border-radius:16px;padding:14px;margin:12px}
 .today-box h3{margin:0 0 8px;color:#7A0C1D;font-size:18px}
 .today-item{display:flex;gap:10px;align-items:center;background:#fff;padding:8px;border-radius:12px;margin:0 0 6px;cursor:pointer;border:1px solid #E8C86A}
@@ -111,23 +120,27 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .kathalu-banner img{width:100%;display:block;height:240px;object-fit:cover}
 .kathalu-banner .kb-txt{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;padding:38px 12px 12px;text-align:center}
 .kathalu-banner .kb-txt b{font-size:22px}
+.kathalu-banner .kb-txt p{margin:4px 0 0;font-size:13px}
 .kids-btn{background:#FF7043;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer}
-/* HOME = COVER STYLE, KANI COVER PAGE KADU */
-.home-cover{background:#DCEEFF;text-align:center;padding:16px 12px 22px}
-.home-cover h1{color:#0A1A5C;font-size:30px;margin:6px 0 4px}
-.home-cover .sub{color:#333;font-size:12px}
-.home-cover .logo-box{width:250px;height:250px;margin:14px auto;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 4px 15px #0002}
-.home-cover .logo-box img{width:100%;height:100%;object-fit:cover;display:block;border:none;margin:0}
-.home-cover .verse{background:#fff;margin:0 4px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
-.home-cover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
-.home-cover .bible{display:flex;gap:12px;padding:14px 4px}
-.home-cover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
-.home-cover .telugu{background:#0A1A5C;color:#fff}
-.home-cover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
-.home-cover .cover-row{display:flex;gap:10px;padding:0 4px 6px}
-.home-cover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
-.home-cover .sos{background:#E53935;color:#fff}
-.home-cover .cover-install{background:#FFD54F;color:#000}
+#newCover{position:fixed;inset:0;z-index:1000;background:#DCEEFF;overflow-y:auto;padding-bottom:60px;text-align:center}
+#newCover h1{color:#0A1A5C;font-size:30px;margin:16px 0 4px}
+#newCover .sub{color:#333;font-size:12px}
+#newCover .logo-box{width:250px;height:250px;margin:14px auto;border-radius:50%;overflow:hidden;border:4px solid #fff;background:#fff;box-shadow:0 4px 15px #0002}
+#newCover .logo-box img{width:100%;height:100%;object-fit:cover;display:block;border:none;margin:0}
+#newCover .verse{background:#fff;margin:0 16px;padding:16px;border-radius:14px;box-shadow:0 2px 10px #0001}
+#newCover .verse h2{font-size:21px;color:#0A1A5C;margin:6px 0;line-height:1.5}
+#newCover .bible{display:flex;gap:12px;padding:16px}
+#newCover .bible a{flex:1;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
+#newCover .telugu{background:#0A1A5C;color:#fff}
+#newCover .english{background:#fff;color:#0A1A5C;border:2px solid #0A1A5C}
+#newCover .cover-row{display:flex;gap:10px;padding:0 16px 14px}
+#newCover .cover-row a{flex:1;padding:14px 6px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:16px;text-align:center;display:block}
+#newCover .cover-row .sos{background:#E53935;color:#fff}
+#newCover .cover-row .cover-install{background:#FFD54F;color:#000}
+#newCover .enter{display:block;margin:0 16px;background:#0A1A5C;color:#fff;padding:15px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:20px}
+#newCover .ticker{background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;position:fixed;bottom:0;left:0;right:0}
+#newCover .ticker span{display:inline-block;padding-left:100%;animation:scrollNew 25s linear infinite}
+@keyframes scrollNew{to{transform:translateX(-100%)}}
 .bday-box{background:#FFF3E0;border:2px solid #FF7043;border-radius:16px;padding:14px;margin:12px}
 .bday-box h3{margin:0 0 8px;color:#D84315}
 .bday-box input,.bday-box select{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0;font-size:15px}
@@ -145,91 +158,108 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .voice-box .rec{background:#E53935;color:#fff}
 .voice-box .stop{background:#222;color:#fff}
 .voice-box .send{background:#25D366;color:#fff;width:100%}
-.event-box{background:#FFFFFF;border:2px solid #FFD54F;border-radius:18px;padding:16px;margin:12px;text-align:center}
-.event-box h3{color:#7A0C1D;margin:0 0 10px;font-size:18px}
-.event-item{background:#FFF8E1;border:1px solid #FFD54F;border-radius:12px;padding:12px;margin:8px 0}
-.event-item b{color:#7A0C1D;font-size:16px}
-.event-item .days{font-size:32px;color:#7A0C1D;line-height:1.2}
 </style>
 </head>
 <body>
-<!-- COVER PAGE THEESESAM - APP OPEN AYYAGANE DIRECT HOME VASTHUNDI -->
-
+<div id="newCover">
+  <h1>BM Mahima Sannidhi</h1>
+  <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
+  <div class="logo-box"><img src="logo.png?v=2" alt="BMMS Logo"></div>
+  <div class="verse">
+    <b style="color:#0A1A5C">నేటి వాక్యం</b>
+    <h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2>
+    <span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span>
+  </div>
+  <div class="bible">
+    <a class="telugu" href="bible.html?lang=te">📖 తెలుగు బైబిల్</a>
+    <a class="english" href="bible.html?lang=en">📖 English Bible</a>
+  </div>
+  <div class="cover-row">
+    <a class="sos" href="#" onclick="document.getElementById('newCover').style.display='none';openChat();return false">🆘 SOS</a>
+    <a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a>
+  </div>
+  <a class="enter" href="#" onclick="document.getElementById('newCover').style.display='none';return false">👉 లోపలికి వెళ్ళండి</a>
+  <div class="ticker"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
+</div>
 <div class="topbar" id="topbar"><button onclick="document.getElementById('drawer').classList.add('open')">☰</button><b>🙏 BM మహిమ సన్నిధి</b><button onclick="location.href='books.html'">📚</button></div>
-
-<!-- 5 PAGES NAV -->
 <div class="fb-nav" id="fbNav">
 <a href="#" id="nav-home" class="active" onclick="showPage('home');return false"><span class="ic">🏠</span>హోమ్</a>
-<a href="#" id="nav-sannidhi" onclick="showPage('sannidhi');return false"><span class="ic">✝️</span>సన్నిధి</a>
 <a href="#" id="nav-media" onclick="showPage('media');return false"><span class="ic">▶️</span>మీడియా</a>
-<a href="#" id="nav-prayer" onclick="showPage('prayer');return false"><span class="ic">🙏</span>ప్రార్థన</a>
+<a href="#" id="nav-prayer" onclick="showPage('prayer');return false"><span class="badge"><span class="ic">🙏</span></span>ప్రార్థన</a>
 <button id="nav-more" onclick="showPage('more')"><span class="ic">•••</span>మరిన్ని</button>
 </div>
-
 <div class="drawer" id="drawer" onclick="if(event.target.id==='drawer') this.classList.remove('open')"><div class="drawerBox">
 <div class="drawerTop" style="background-image:url('jesus.jpg')"><span>🙏 BM మహిమ సన్నిధి<br><small>మరనాత ✝️</small></span></div>
-<div class="menu-item" onclick="showPage('home');document.getElementById('drawer').classList.remove('open')">🏠 <span>Home<small>కవర్ లాంటి హోమ్</small></span></div>
-<div class="menu-item" onclick="showPage('sannidhi');document.getElementById('drawer').classList.remove('open')">✝️ <span>సన్నిధి<small>పాత హోమ్</small></span></div>
+<div class="menu-item" onclick="showPage('home');document.getElementById('drawer').classList.remove('open')">🏠 <span>Home<small>మెయిన్ పేజీ</small></span></div>
 <div class="menu-item" onclick="location.href='kids.html'">👶 <span>పిల్లల ప్రపంచం<small>కలరింగ్ + హీరోలు + డ్రాయింగ్స్</small></span></div>
 <div class="menu-item" onclick="showPage('prayer');document.getElementById('drawer').classList.remove('open')">🙏 <span>ప్రార్థన<small>ప్రార్థన మెసేజ్</small></span></div>
 <div class="menu-item" onclick="location.href='bible.html'">📖 <span>Bible<small>తెలుగు + KJV</small></span></div>
 <div class="menu-item" onclick="location.href='calendar.html'">📅 <span>Calendar<small>క్యాలండర్</small></span></div>
 <div class="menu-item" onclick="location.href='books.html'">📚 <span>Books<small>పుస్తకాలు</small></span></div>
 <div class="menu-item" onclick="location.href='songs.html'">🎵 <span>Songs<small>పాటలు</small></span></div>
-<div class="menu-item" onclick="location.href='kathalu-cover.html'">📖 <span>దేవుని కథలు<small>దేవుని కథలు</small></span></div>
+<div class="menu-item" onclick="location.href='kathalu-cover.html'">📖 <span>దేవుని కథలు<small>కథలు పోటీ - బహుమతి! 🏆</small></span></div>
 <div class="menu-item" onclick="location.href='gallery.html'">🖼️ <span>Gallery<small>ఫోటోలు</small></span></div>
 <div class="menu-item" onclick="location.href='voice.html'">🎤 <span>Voice Gallery<small>వాయిస్ సందేశాలు</small></span></div>
 <div class="menu-item" onclick="location.href='videos.html'">🎥 <span>Videos<small>వీడియోలు</small></span></div>
 <div class="menu-item" onclick="shareAnyPage()">📤 <span>Share App</span></div>
 </div></div>
-
-<!-- 1. HOME - COVER LAAGA -->
+<div class="best-header" id="bestHeader"><div class="logo">✝️</div><div><h1>BM మహిమ సన్నిధి</h1><p>తెలుగు క్రిస్టియన్ యాప్</p></div><div class="icons"><span onclick="showPage('home');document.getElementById('todayUpdatesBox').scrollIntoView({behavior:'smooth'})">🔔</span><span onclick="showPage('home');setTimeout(()=>document.getElementById('searchBox').focus(),300)">🔍</span><span onclick="openChat()">👤</span></div></div>
+<div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><div class="bible-mission">📖 బైబిల్ మిషన్</div><h1 style="margin:4px 0;font-size:24px;line-height:1.2;color:#7A0C1D">మహిమ సన్నిధి</h1><div style="font-size:12px;color:#222">సన్నిధి వర్తమానములు</div><div style="margin-top:4px;font-size:12px;color:#222">John Dalli | మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
 <div id="page-home" class="page active">
-  <div class="home-cover">
-    <h1>BM Mahima Sannidhi</h1>
-    <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
-    <div class="logo-box"><img src="logo.png?v=2" alt="BMMS Logo"></div>
-    <div class="verse"><b style="color:#0A1A5C">నేటి వాక్యం</b><h2>యోహాను 2:5 - ఆయన మీతో చెప్పునది చేయుడి.</h2><span style="font-size:13px;color:#666">బైబిల్ మిషన్ (దేవదాసు అయ్యగారు)</span></div>
-    <div class="bible"><a class="telugu" href="bible.html?lang=te">📖 తెలుగు బైబిల్</a><a class="english" href="bible.html?lang=en">📖 English Bible</a></div>
-    <div class="cover-row"><a class="sos" href="#" onclick="openChat();return false">🆘 SOS</a><a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a></div>
-    <div style="font-size:13px;color:#333">👆 పైన బటన్స్ - సన్నిధి లో అన్నీ ఉంటాయి 👇</div>
+<div class="search-wrap"><input class="search" id="searchBox" placeholder="🔍 వెతకండి..." oninput="globalSearch()"><div id="globalResult" style="display:none;margin-top:8px"></div></div>
+<div id="todayUpdatesBox" class="today-box"><h3>📣 లాస్ట్ అప్డేట్</h3><div id="todayUpdatesList" style="font-size:14px;color:#222;text-align:center;padding:8px">🙏 లాస్ట్ అప్డేట్ వస్తోంది...</div></div>
+<div class="bday-box">
+  <h3>🎂 పుట్టినరోజు / పెళ్ళిరోజు ప్రార్థన</h3>
+  <div id="todayBday" style="font-size:14px;color:#555">🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు</div>
+  <input id="bdayName" placeholder="👤 పేరు - ఉదా: రాజు">
+  <select id="bdayType"><option value="🎂 పుట్టినరోజు">🎂 పుట్టినరోజు</option><option value="💍 పెళ్ళిరోజు">💍 పెళ్ళిరోజు</option></select>
+  <input id="bdayDate" type="date">
+  <button onclick="saveBday()">✅ నమోదు చేయండి</button>
+  <div id="adminClearBox" style="display:none;margin-top:8px">
+    <button onclick="clearAllBdays()" style="background:#C62828">🧹 అందరికీ అన్ని పుట్టినరోజులు Clear</button>
+    <button onclick="clearBibleTracker()" style="background:#222;margin-top:6px">🧹 బైబిల్ ట్రాకర్ Reset</button>
   </div>
-  <div style="background:#0A1A5C;color:#fff;text-align:center;padding:12px;margin:12px;border-radius:12px;cursor:pointer" onclick="showPage('sannidhi')">👉 సన్నిధి లోకి వెళ్ళండి 👈</div>
+  <div id="bdayList"></div>
 </div>
-
-<!-- 2. SANNIDHI - PATHA HOME, KOTTHA ORDER -->
-<div id="page-sannidhi" class="page">
-  <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><div class="bible-mission">📖 బైబిల్ మిషన్</div><h1 style="margin:4px 0;font-size:24px;line-height:1.2;color:#7A0C1D">మహిమ సన్నిధి</h1><div style="font-size:12px;color:#222">సన్నిధి వర్తమానములు</div><div style="margin-top:4px;font-size:12px;color:#222">John Dalli | మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
-  <div class="search-wrap"><input class="search" id="searchBox" placeholder="🔍 వెతకండి..." oninput="globalSearch()"><div id="globalResult" style="display:none;margin-top:8px"></div></div>
-  <div id="todayUpdatesBox" class="today-box"><h3>📣 లాస్ట్ అప్డేట్</h3><div id="todayUpdatesList" style="font-size:14px;color:#222;text-align:center;padding:8px">🙏 లాస్ట్ అప్డేట్ వస్తోంది...</div></div>
-  <!-- 1 PILLALA PRAPANCHAM -->
-  <div class="kids-btn" onclick="location.href='kids.html'"><div style="font-size:32px">👶</div><div style="color:#fff;font-size:22px">👶 పిల్లల ప్రపంచం</div><div style="color:#FFE082;font-size:13px;margin-top:4px">కలరింగ్ + బైబిల్ హీరోలు 👆 నొక్కండి</div></div>
-  <!-- 2 MANA ADS -->
-  <div class="spon-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#7A0C1D;font-size:15px">🙏 మన యాడ్స్ 🌐</b><a href="sponsors.html" style="font-size:12px">రేట్స్ చూడండి 👉</a></div><div class="spon-scroll" id="sponScroll"><div style="padding:14px;text-align:center;width:100%;color:#222">🙏 యాడ్స్ లోడ్ అవుతున్నాయి...</div></div><div class="spon-dots" id="sponDots"></div><div style="text-align:center;margin-top:8px"><a href="sponsors.html" style="background:#FFD54F;color:#222;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">👉 మన యాడ్స్ చూడండి</a> <a href="https://wa.me/919885579798?text=🙏%20మా%20యాడ్%20BM%20App%20లో%20పెట్టాలి" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">💰 మీ యాడ్ ₹100 నుండి</a></div></div>
-  <!-- 3 DEVUNI KATHALU - KEVALAM EE MATA MATREME -->
-  <div class="kathalu-banner" onclick="location.href='kathalu-cover.html'"><img src="kathalu-top.jpg"><div class="kb-txt"><b>📖 దేవుని కథలు</b></div></div>
-  <!-- 4 APP DOWNLOAD THEESESAM -->
-  <!-- 5 PUTTINAROJU -->
-  <div class="bday-box"><h3>🎂 పుట్టినరోజు / పెళ్ళిరోజు ప్రార్థన</h3><div id="todayBday" style="font-size:14px;color:#555">🙏 ఈరోజు ఎవరి పుట్టినరోజు లేదు</div><input id="bdayName" placeholder="👤 పేరు - ఉదా: రాజు"><select id="bdayType"><option value="🎂 పుట్టినరోజు">🎂 పుట్టినరోజు</option><option value="💍 పెళ్ళిరోజు">💍 పెళ్ళిరోజు</option></select><input id="bdayDate" type="date"><button onclick="saveBday()">✅ నమోదు చేయండి</button><div id="adminClearBox" style="display:none;margin-top:8px"><button onclick="clearAllBdays()" style="background:#C62828">🧹 అందరికీ అన్ని పుట్టినరోజులు Clear</button><button onclick="clearBibleTracker()" style="background:#222;margin-top:6px">🧹 బైబిల్ ట్రాకర్ Reset</button></div><div id="bdayList"></div></div>
-  <!-- 6 EE ROJU BIBLE CHADIVARA -->
-  <div class="track-box"><h3>📖 ఈ రోజు బైబిల్ చదివారా?</h3><div class="track-fire" id="trackFire">📖</div><div style="font-size:18px"><b id="trackStreak">0 రోజులు</b> <span style="font-size:13px;color:#555">కంటిన్యూగా చదివారు</span></div><div id="trackBadge"></div><button onclick="markBibleRead()" style="margin-top:10px">✅ నేను ఈరోజు బైబిల్ చదివాను</button><div id="trackMsg" style="font-size:13px;color:#2E7D32;margin-top:6px"></div></div>
-  <!-- 7 PAATA PAADANDI -->
-  <div class="voice-box"><h3>🎤 పాట పాడి పంపండి</h3><p style="font-size:13px;color:#555;margin:4px 0">మీరే పాట పాడండి - అందరూ వింటారు 🙏</p><input id="voiceName" placeholder="👤 మీ పేరు" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0"><div><button class="rec" onclick="startVoiceRec()">🔴 రికార్డ్</button><button class="stop" onclick="stopVoiceRec()">⏹️ ఆపండి</button></div><div id="voiceStatus" style="font-size:13px;color:#7B1FA2;margin:6px 0">🎤 రికార్డ్ నొక్కి పాడండి</div><audio id="voicePlayer" controls style="width:100%;display:none"></audio><button class="send" onclick="sendVoiceToAdmin()" style="display:none" id="voiceSendBtn">💚 అడ్మిన్ కి పంపండి</button><div id="voiceList"></div></div>
-  <!-- 8 EE ROJU VAKYAM -->
-  <div class="vakya-card" id="topCard"><div style="font-size:28px">✝️</div><img id="topImage" src="" loading="lazy"><div style="color:#7A0C1D">💬 వాక్యం</div><div id="topTitle" style="margin:12px 0;font-size:22px;color:#7A0C1D;line-height:1.4">మెలుకువ కలిగి ప్రార్థించండి</div><div id="topContent" style="white-space:pre-line;font-size:17px;color:#222;line-height:1.7"></div><div id="topDate" style="color:#666">📅 4/11/2026</div><div id="topShare" class="share-row"></div></div>
-  <!-- 9+10 EVENT BOX - CHRISTMAS + MAHASABHALU -->
-  <div class="event-box"><h3>📅 ఈవెంట్ బాక్స్</h3><div class="event-item"><b>🎄 క్రిస్మస్</b><div class="days" id="countDays">--</div><div style="font-size:13px;color:#222">డిసెంబర్ 25 వరకు</div></div><div class="event-item"><b>📅 మహాసభలు</b><div style="font-size:18px;color:#7A0C1D;margin-top:4px">జన 24, 25, 26 - మహా సభలు</div><div style="font-size:13px;color:#666">క్రిస్మస్ తరువాత ఈవెంట్ ఇదే</div></div></div>
-  <div class="section" style="padding:10px"><button onclick="toggleRecent()" id="recentBtn" style="width:100%;background:#7A0C1D;color:#fff;border:none;padding:12px;border-radius:12px;font-size:15px;cursor:pointer">📜 నిన్న + ఈ రోజు 👆</button><div id="recentWrap" style="display:none"><div id="postsList">లోడ్ అవుతోంది...</div><div id="booksResult"></div></div></div>
+<div class="track-box">
+  <h3>📖 బైబిల్ చదివారా?</h3>
+  <div class="track-fire" id="trackFire">📖</div>
+  <div style="font-size:18px"><b id="trackStreak">0 రోజులు</b> <span style="font-size:13px;color:#555">కంటిన్యూగా చదివారు</span></div>
+  <div id="trackBadge"></div>
+  <button onclick="markBibleRead()" style="margin-top:10px">✅ నేను ఈరోజు బైబిల్ చదివాను</button>
+  <div id="trackMsg" style="font-size:13px;color:#2E7D32;margin-top:6px"></div>
 </div>
-
-<!-- 3 MEDIA - MAMULE -->
+<div class="voice-box">
+  <h3>🎤 పాట పాడి పంపండి</h3>
+  <p style="font-size:13px;color:#555;margin:4px 0">మీరే పాట పాడండి - అందరూ వింటారు 🙏</p>
+  <input id="voiceName" placeholder="👤 మీ పేరు" style="width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:5px 0">
+  <div>
+    <button class="rec" onclick="startVoiceRec()">🔴 రికార్డ్</button>
+    <button class="stop" onclick="stopVoiceRec()">⏹️ ఆపండి</button>
+  </div>
+  <div id="voiceStatus" style="font-size:13px;color:#7B1FA2;margin:6px 0">🎤 రికార్డ్ నొక్కి పాడండి</div>
+  <audio id="voicePlayer" controls style="width:100%;display:none"></audio>
+  <button class="send" onclick="sendVoiceToAdmin()" style="display:none" id="voiceSendBtn">💚 అడ్మిన్ కి పంపండి</button>
+  <div id="voiceList"></div>
+</div>
+<div onclick="showPage('more');setTimeout(()=>document.getElementById('installBtn').click(),300)" style="background:#0A1A5C;border:2px solid #FFD54F;border-radius:14px;padding:16px;margin:12px;text-align:center;cursor:pointer"><div style="font-size:32px">📲</div><div style="color:#fff;font-size:20px">📲 యాప్ డౌన్లోడ్ చేసుకోండి</div><div style="color:#FFE082;font-size:13px;margin-top:4px">ఇక్కడ నొక్కండి 👆 - ఫోన్ లో యాప్ వస్తుంది</div></div>
+<div class="kids-btn" onclick="location.href='kids.html'"><div style="font-size:32px">👶</div><div style="color:#fff;font-size:22px">👶 పిల్లల ప్రపంచం</div><div style="color:#FFE082;font-size:13px;margin-top:4px">కలరింగ్ + బైబిల్ హీరోలు 👆 నొక్కండి</div></div>
+<div class="spon-wrap"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#7A0C1D;font-size:15px">🙏 మన స్పాన్సర్స్ 🌐</b><a href="sponsors.html" style="font-size:12px">రేట్స్ చూడండి 👉</a></div><div class="spon-scroll" id="sponScroll"><div style="padding:14px;text-align:center;width:100%;color:#222">🙏 యాడ్స్ లోడ్ అవుతున్నాయి...</div></div><div class="spon-dots" id="sponDots"></div><div style="text-align:center;margin-top:8px"><a href="sponsors.html" style="background:#FFD54F;color:#222;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">👉 Sponsors చూడండి</a> <a href="https://wa.me/919885579798?text=🙏%20మా%20యాడ్%20BM%20App%20లో%20పెట్టాలి" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;display:inline-block;text-decoration:none;font-size:13px">💰 మీ యాడ్ ₹100 నుండి</a></div></div>
+<div class="kathalu-banner" onclick="location.href='kathalu-cover.html'"><img src="kathalu-top.jpg"><div class="kb-txt"><b>📖 దేవుని కథలు - పోటీ! 🏆</b><p>కథ రాయండి - లైక్స్ కొట్టండి - బహుమతి గెలవండి! 👆 నొక్కండి</p></div></div>
+<div class="vakya-card" id="topCard"><div style="font-size:28px">✝️</div><img id="topImage" src="" loading="lazy"><div style="color:#7A0C1D">💬 వాక్యం</div><div id="topTitle" style="margin:12px 0;font-size:22px;color:#7A0C1D;line-height:1.4">మెలుకువ కలిగి ప్రార్థించండి</div><div id="topContent" style="white-space:pre-line;font-size:17px;color:#222;line-height:1.7"></div><div id="topDate" style="color:#666">📅 4/11/2026</div><div id="topShare" class="share-row"></div></div>
+<div id="countBox" style="background:#fff;color:#7A0C1D;border-radius:18px;padding:16px;margin:12px;text-align:center;border:2px solid #FFD54F"><div id="countTitle" style="font-size:17px;color:#7A0C1D">🎄 క్రిస్మస్ కి మిగిలినవి</div><div id="countDays" style="font-size:36px;line-height:1.2;color:#7A0C1D">--</div><div id="countSub" style="font-size:13px;color:#222">డిసెంబర్ 25 వరకు</div></div>
+<div onclick="location.href='calendar.html'" style="background:#fff;border:2px solid #FFD54F;border-radius:14px;padding:11px;margin:0 12px 12px;text-align:center;cursor:pointer"><div style="color:#7A0C1D">📅 జన 24, 25, 26 - మహా సభలు</div></div>
+<div class="section" style="padding:10px"><button onclick="toggleRecent()" id="recentBtn" style="width:100%;background:#7A0C1D;color:#fff;border:none;padding:12px;border-radius:12px;font-size:15px;cursor:pointer">📜 నిన్న + ఈ రోజు 👆</button><div id="recentWrap" style="display:none"><div id="postsList">లోడ్ అవుతోంది...</div><div id="booksResult"></div></div></div>
+</div>
 <div id="page-media" class="page">
 <div class="door3">
 <div class="doorCard c1" onclick="openDoorCard(this,'quiz.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">🏆</div></div><div class="doorTxt"><b>🏆 క్విజ్</b><small>బైబిల్ క్విజ్ 👆</small></div></div>
 <div class="doorCard c2" onclick="openDoorCard(this,'daily.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">📖</div></div><div class="doorTxt"><b>📖 దినవరి వాక్యం</b><small>ఈరోజు వచనం 👆</small></div></div>
 <div class="doorCard c3" onclick="openDoorCard(this,'prayer.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">🙏</div></div><div class="doorTxt"><b>🙏 ప్రార్థన డైరీ</b><small>మీ ప్రార్థనలు 👆</small></div></div>
 </div>
-<div class="logo-row"><a href="kids.html"><div class="circle" style="border:2px solid #FF7043;background:#FFF3E0">👶</div><div class="lname">పిల్లలు</div></a><a href="bible.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">📖</div><div class="lname">బైబిల్</div></a><a href="calendar.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0;flex-direction:column;line-height:1"><span id="liveMon" style="font-size:11px;color:#C62828">NOV</span><span id="liveDay" style="font-size:22px;color:#222">20</span></div><div class="lname">క్యాలండర్</div></a><a href="gallery.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">🖼️</div><div class="lname">ఫోటోలు</div></a><a href="archive.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">వాక్యం</div></a><a href="voice.html"><div class="circle" style="border:2px solid #FFD54F;background:#FCE4EC">🎤</div><div class="lname">వాయిస్</div></a><a href="books.html"><div class="circle" style="border:2px solid #FFD54F;background:#E3F2FD">📚</div><div class="lname">బుక్స్</div></a><a href="videos.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFEBEE">🎥</div><div class="lname">వీడియోస్</div></a><a href="songs.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF8E1">🎵</div><div class="lname">పాటలు</div></a><a href="kathalu-cover.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">కథలు</div></a><a href="https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46" target="_blank"><div class="circle" style="border:2px solid #25D366"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></div><div class="lname">Channel</div></a><a href="https://www.facebook.com/share/1Hj7LwsXjP/" target="_blank"><div class="circle" style="border:2px solid #1877F2"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png"></div><div class="lname">Facebook</div></a><a href="https://youtube.com/@maasandesham_mahimasannidhi?si=mYsvkZn4owe6bKkC" target="_blank"><div class="circle" style="border:2px solid #FF0000"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png"></div><div class="lname">YouTube</div></a><a href="#" onclick="openChat();return false"><div class="circle" style="border:2px solid #673AB7;background:#EDE7F6">💬</div><div class="lname">అడ్మిన్ చాట్</div></a></div>
+<div class="logo-row"><a href="kids.html"><div class="circle" style="border:2px solid #FF7043;background:#FFF3E0">👶</div><div class="lname">పిల్లలు</div></a><a href="bible.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">📖</div><div class="lname">బైబిల్</div></a><a href="calendar.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0;flex-direction:column;line-height:1"><span id="liveMon" style="font-size:11px;color:#C62828">NOV</span><span id="liveDay" style="font-size:22px;color:#222">20</span></div><div class="lname">క్యాలండర్</div></a><a href="gallery.html"><div class="circle" style="border:2px solid #FFD54F;background:#E8F5E9">🖼️</div><div class="lname">ఫోటోలు</div></a><a href="archive.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">వాక్యం</div></a><a href="voice.html"><div class="circle" style="border:2px solid #FFD54F;background:#FCE4EC">🎤</div><div class="lname">వాయిస్</div></a><a href="books.html"><div class="circle" style="border:2px solid #FFD54F;background:#E3F2FD">📚</div><div class="lname">బుక్స్</div></a><a href="videos.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFEBEE">🎥</div><div class="lname">వీడియోస్</div></a><a href="songs.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF8E1">🎵</div><div class="lname">పాటలు</div></a>
+<a href="kathalu-cover.html"><div class="circle" style="border:2px solid #FFD54F;background:#FFF3E0">📖</div><div class="lname">కథలు 🏆</div></a>
+<a href="https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46" target="_blank"><div class="circle" style="border:2px solid #25D366"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"></div><div class="lname">Channel</div></a><a href="https://www.facebook.com/share/1Hj7LwsXjP/" target="_blank"><div class="circle" style="border:2px solid #1877F2"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Facebook_Logo_2023.png"></div><div class="lname">Facebook</div></a><a href="https://youtube.com/@maasandesham_mahimasannidhi?si=mYsvkZn4owe6bKkC" target="_blank"><div class="circle" style="border:2px solid #FF0000"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ef/Youtube_logo.png"></div><div class="lname">YouTube</div></a><a href="#" onclick="openChat();return false"><div class="circle" style="border:2px solid #673AB7;background:#EDE7F6">💬</div><div class="lname">అడ్మిన్ చాట్</div></a></div>
 <div class="sev-box"><div class="sev-head"><b>✦ సేవలు ✦</b></div><div class="sev-grid">
 <div class="sev-card" onclick="location.href='kids.html'"><div class="sev-big">👶</div><b>పిల్లల ప్రపంచం</b><br><small>కలరింగ్ + హీరోలు</small><br><a href="kids.html">👉 తెరవండి</a></div>
 <div class="sev-card" onclick="location.href='bible.html'"><div class="sev-big">📖</div><b>బైబిల్</b><br><small>తెలుగు + KJV</small><br><a href="bible.html">👉 చదవండి</a></div>
@@ -244,40 +274,39 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 <div class="sev-card" onclick="location.href='gallery.html'"><div class="sev-big">🖼️</div><b>గ్యాలరీ</b><br><small>ఫోటోలు</small><br><a href="gallery.html">👉 చూడండి</a></div>
 <div class="sev-card" onclick="location.href='voice.html'"><div class="sev-big">🎤</div><b>వాయిస్</b><br><small>వాయిస్ సందేశాలు</small><br><a href="voice.html">👉 వినండి</a></div>
 <div class="sev-card" onclick="location.href='archive.html'"><div class="sev-big">📜</div><b>వాక్యం</b><br><small>పాత వాక్యాలు</small><br><a href="archive.html">👉 చదవండి</a></div>
-<div class="sev-card" onclick="location.href='kathalu-cover.html'"><div class="sev-big">📖</div><b>దేవుని కథలు</b><br><small>దేవుని కథలు</small><br><a href="kathalu-cover.html">👉 కథలు చదవండి</a></div>
+<div class="sev-card" onclick="location.href='kathalu-cover.html'"><div class="sev-big">📖</div><b>దేవుని కథలు</b><br><small>కథలు పోటీ 🏆</small><br><a href="kathalu-cover.html">👉 కథలు చదవండి</a></div>
 </div><div class="sev-footer">✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦<small>మరనాత ✝️</small></div></div>
 <div class="ms-footer"><div style="font-size:28px">✝️</div><b>✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦</b><p>సన్నిధి వర్తమానములు<br>John Dalli | మరనాత ✝️</p></div>
 </div>
-
-<!-- 4 PRAYER - MAMULE -->
 <div id="page-prayer" class="page">
 <div style="background:#075E54;color:#fff;padding:16px;text-align:center;border-radius:0 0 20px 20px"><div style="font-size:32px">🙏💬</div><b style="font-size:20px">ప్రార్థన - మెసేజ్</b></div>
 <div style="background:#FFF7CC;border:2px solid #FFD54F;border-radius:14px;padding:12px;margin:12px;text-align:center"><div style="font-size:15px">📅 <b>షెడ్యూల్</b></div><div id="prayerSchedShow" style="font-size:14px;color:#7a3b00;margin-top:4px">ఇంకా షెడ్యూల్ పెట్టలేదు</div></div>
-<div class="prayer-card"><div style="font-size:16px">🙏 <b>ప్రార్థన గ్రూప్</b></div><div id="prayerGroupStatus" style="font-size:13px;color:#075E54;margin-top:6px">● చూస్తున్నాం...</div><button onclick="location.href='prayer-chat.html'" style="width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:20px;font-size:16px;margin-top:10px">💬 LIVE ప్రార్థన చాట్ లోకి వెళ్ళండి 👉</button><div id="prayerAdminBox" style="display:none;margin-top:10px"><button onclick="prayerAdminSend('OPEN')" style="width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px">✅ గ్రూప్ OPEN</button><button onclick="prayerAdminSend('CLOSE')" style="width:100%;background:#ef4444;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">⛔ గ్రూప్ CLOSE</button><button onclick="prayerClearAll()" style="width:100%;background:#222;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">🧹 అందరికీ క్లియర్</button><div style="margin-top:10px;text-align:left"><input id="prayerSchedInput" placeholder="రేపు ఉదయం ప్రార్థన" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;margin-top:4px"><button onclick="prayerSetSched()" style="width:100%;background:#FFD54F;border:0;padding:10px;border-radius:20px;margin-top:6px">📅 షెడ్యూల్ పెట్టండి</button></div><div id="prayerTimerShow" style="font-size:14px;color:#075E54;margin-top:8px"></div></div></div>
+<div class="prayer-card"><div style="font-size:16px">🙏 <b>ప్రార్థన గ్రూప్</b></div><div id="prayerGroupStatus" style="font-size:13px;color:#075E54;margin-top:6px">● చూస్తున్నాం...</div>
+<button onclick="location.href='prayer-chat.html'" style="width:100%;background:#25D366;color:#fff;border:0;padding:14px;border-radius:20px;font-size:16px;margin-top:10px">💬 LIVE ప్రార్థన చాట్ లోకి వెళ్ళండి 👉</button>
+<div id="prayerAdminBox" style="display:none;margin-top:10px"><button onclick="prayerAdminSend('OPEN')" style="width:100%;background:#25D366;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px">✅ గ్రూప్ OPEN</button><button onclick="prayerAdminSend('CLOSE')" style="width:100%;background:#ef4444;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">⛔ గ్రూప్ CLOSE</button><button onclick="prayerClearAll()" style="width:100%;background:#222;color:#fff;border:0;padding:12px;border-radius:20px;font-size:15px;margin-top:8px">🧹 అందరికీ క్లియర్</button><div style="margin-top:10px;text-align:left"><input id="prayerSchedInput" placeholder="రేపు ఉదయం ప్రార్థన" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;margin-top:4px"><button onclick="prayerSetSched()" style="width:100%;background:#FFD54F;border:0;padding:10px;border-radius:20px;margin-top:6px">📅 షెడ్యూల్ పెట్టండి</button></div><div id="prayerTimerShow" style="font-size:14px;color:#075E54;margin-top:8px"></div></div></div>
 <div id="prayerBlockedBox" style="display:none;background:#ffebee;color:#c62828;text-align:center;padding:14px;margin:12px;border-radius:14px">🚫 మీరు బ్లాక్ అయ్యారు</div>
 <div id="prayerClosedBox" style="display:none;background:#ffebee;color:#c62828;text-align:center;padding:16px;margin:12px;border-radius:14px">⛔ ప్రార్థన గ్రూప్ CLOSE లో ఉంది</div>
 <div id="prayerMsgs"></div>
 <div style="display:flex;gap:6px;padding:10px" id="prayerInputRow"><input id="prayerInput" placeholder="🙏 ఎవరి కోసం ప్రార్థన..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ccc"><button onclick="prayerSend()" style="background:#25D366;color:#fff;border:0;padding:12px 18px;border-radius:25px">➤ పంపు</button></div>
 </div>
-
-<!-- 5 MORE - MAMULE -->
 <div id="page-more" class="page">
 <div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p></div>
 <div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #FFD54F;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg'"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>Google Pay / PhonePe / Paytm</small></div></div>
 <div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
 <div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
 </div>
-
 <div class="modal" id="postModal"><div class="modalBox"><div style="text-align:right"><button onclick="closePost()" style="border:none;background:#eee;padding:8px 14px;border-radius:20px">✖️ మూసేయండి</button></div><div id="postModalContent"></div></div></div>
 <div class="modal" id="sponImgModal" style="align-items:center"><div style="background:#000;width:100%;max-width:600px;padding:10px;text-align:center"><img id="sponFullImg" src="" style="width:100%;height:auto;max-height:85vh;object-fit:contain;border-radius:12px"><br><button onclick="document.getElementById('sponImgModal').style.display='none';unlockBody()" style="background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;margin-top:8px">✖️ మూసేయండి</button></div></div>
 <div class="modal" id="chatModal"><div class="modalBox"><h3 style="margin:0;color:#0B3D2E">💬 అడ్మిన్ చాట్</h3><div id="blockedBanner" style="display:none;background:#FFEBEE;border:2px solid #E53935;padding:10px;border-radius:10px;color:#C62828;text-align:center;margin-bottom:10px">🚫 మీరు బ్లాక్ అయ్యారు</div><label>👤 మీ పేరు</label><input id="chatName" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="మీ పేరు"><label>🏡 మీ ఊరు</label><input id="chatVillage" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: పలుకుర్తి"><label>📞 ఫోన్ నంబర్</label><input id="chatPhone" type="tel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: 98765 43210"><div id="chatMsgs"></div><textarea id="chatText" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc" placeholder="ఇక్కడ ప్రార్థన రాయండి..."></textarea><button onclick="sendUserChat()" style="width:100%;padding:13px;background:#0B3D2E;color:white;border:none;border-radius:25px;font-size:16px;margin-top:8px">📩 పంపండి</button><button onclick="closeChat()" style="width:100%;padding:10px;background:#999;color:white;border:none;border-radius:25px;margin-top:8px">✖️ మూసేయండి</button></div></div>
-
 <script>
 let coverDeferred = null;
 window.addEventListener('beforeinstallprompt', (e)=>{ e.preventDefault(); coverDeferred = e; let b=document.getElementById('coverInstallBtn'); if(b) b.textContent='📲 Install App 👆'; });
-function doCoverInstall(){ if(coverDeferred){ coverDeferred.prompt(); coverDeferred.userChoice.then((r)=>{ if(r.outcome==='accepted') alert('🙏 దేవునికి స్తోత్రం! యాప్ ఇన్స్టాల్ అయ్యింది'); coverDeferred=null; }); } else { alert('📲 పైన ⋮ -> Add to Home Screen / Install App నొక్కండి'); } }
+function doCoverInstall(){
+  if(coverDeferred){ coverDeferred.prompt(); coverDeferred.userChoice.then((r)=>{ if(r.outcome==='accepted') alert('🙏 దేవునికి స్తోత్రం! యాప్ ఇన్స్టాల్ అయ్యింది'); coverDeferred=null; }); }
+  else { alert('📲 పైన ⋮ -> Add to Home Screen / Install App నొక్కండి'); }
+}
 function openDoorCard(el,link){el.classList.add('open');setTimeout(()=>{location.href=link;},700);}
-function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));let el=document.getElementById('page-'+p);if(el)el.classList.add('active');document.querySelectorAll('.fb-nav a, .fb-nav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});let col=p==='media'?'#5B8DEF':p==='prayer'?'#075E54':p==='more'?'#065F46':p==='sannidhi'?'#7A0C1D':'#7A0C1D';let tb=document.getElementById('topbar');if(tb)tb.style.background=col;if(p==='prayer'){prayerRender();}}
+function showPage(p){document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));let el=document.getElementById('page-'+p);if(el)el.classList.add('active');document.querySelectorAll('.fb-nav a, .fb-nav button').forEach(b=>b.classList.remove('active'));let nav=document.getElementById('nav-'+p);if(nav)nav.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});let col=p==='media'?'#5B8DEF':p==='prayer'?'#075E54':p==='more'?'#065F46':'#7A0C1D';let tb=document.getElementById('topbar');if(tb)tb.style.background=col;let bh=document.getElementById('bestHeader');if(bh)bh.style.background=col;if(p==='prayer'){prayerRender();}}
 function toggleRecent(){let w=document.getElementById('recentWrap');let b=document.getElementById('recentBtn');if(!w)return;let open=w.style.display==='none';w.style.display=open?'block':'none';if(b)b.textContent=open?'📜 మూసేయండి ✖️':'📜 నిన్న + ఈ రోజు 👆';if(open){renderPosts();}}
 async function fetchFast(url,ms=3000){let file=url.split('?')[0];try{let cached=localStorage.getItem('cache_'+file);if(cached)return JSON.parse(cached);}catch(e){}try{let c=new AbortController();let t=setTimeout(()=>c.abort(),ms);let r=await fetch(file,{signal:c.signal});clearTimeout(t);if(!r.ok)return null;let j=await r.json();try{localStorage.setItem('cache_'+file,JSON.stringify(j));}catch(e){}return j;}catch(e){return null;}}
 async function askNotif(){if(!('Notification' in window)){alert('ఈ ఫోన్ లో నోటిఫికేషన్ రాదు!');return;}let p=await Notification.requestPermission();let st=document.getElementById('notifStatus');if(p==='granted'){localStorage.setItem('ms_notif_on','1');if(st)st.textContent='✅ ఆన్ అయ్యింది!';alert('✅ నోటిఫికేషన్ ఆన్ అయ్యింది!');}else{if(st)st.textContent='❌ Allow నొక్కలేదు';}}
@@ -300,8 +329,25 @@ function openPost(i){let p=allPosts[i];if(!p)return;document.getElementById('pos
 function closePost(){document.getElementById('postModal').style.display='none';unlockBody();}
 document.getElementById('postModal').addEventListener('click',e=>{if(e.target.id==='postModal')closePost();});
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', (e)=>{e.preventDefault();deferredPrompt = e;window.deferredPrompt = e;let b = document.getElementById('installBtn');if(b) b.style.display = 'block';let h = document.getElementById('installHint');if(h) h.textContent = "✅ యాప్ రెడీ! బటన్ నొక్కండి";});
-document.getElementById('installBtn').onclick = ()=>{if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then((r)=>{if(r.outcome === 'accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); }deferredPrompt = null;window.deferredPrompt = null;});}};
+window.addEventListener('beforeinstallprompt', (e)=>{
+e.preventDefault();
+deferredPrompt = e;
+window.deferredPrompt = e;
+let b = document.getElementById('installBtn');
+if(b) b.style.display = 'block';
+let h = document.getElementById('installHint');
+if(h) h.textContent = "✅ యాప్ రెడీ! బటన్ నొక్కండి";
+});
+document.getElementById('installBtn').onclick = ()=>{
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then((r)=>{
+if(r.outcome === 'accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); }
+deferredPrompt = null;
+window.deferredPrompt = null;
+});
+}
+};
 function installAppUniversal(){ document.getElementById('installBtn').click(); }
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 const PRAYER_TOPIC='ms2-prayer-chat-2026';
@@ -330,7 +376,7 @@ function openChat(){document.getElementById('chatModal').style.display='flex';lo
 function closeChat(){document.getElementById('chatModal').style.display='none';unlockBody();}
 async function sendUserChat(){if(isBlocked()){alert('🚫 బ్లాక్ అయ్యారు!');return;}let name=document.getElementById('chatName').value.trim();let village=document.getElementById('chatVillage').value.trim();let phone=document.getElementById('chatPhone').value.trim();let msg=document.getElementById('chatText').value.trim();if(!msg)return;if(!name)name='భక్తుడు';localStorage.setItem('ms_chat_name',name);localStorage.setItem('ms_chat_village',village);localStorage.setItem('ms_chat_phone',phone);let code=getMyCode();let time=new Date().toLocaleString('te-IN');try{await fetch('https://ntfy.sh/'+CHAT_TOPIC,{method:'POST',body:'USER_MSG_'+code+'|'+name+'|'+village+'|'+phone+'|'+msg+'|'+time});}catch(e){}document.getElementById('chatText').value='';alert('✅ పంపించారు!');}
 document.getElementById('chatModal').addEventListener('click',e=>{if(e.target.id==='chatModal')closeChat();});
-function updateCountdown(){let now=new Date();now.setHours(0,0,0,0);let year=now.getFullYear();let christmas=new Date(year,11,25);let daysEl=document.getElementById('countDays');if(!daysEl)return;let diff=Math.ceil((christmas-now)/(1000*60*60*24));if(diff<0)diff=0;daysEl.textContent=diff+" రోజులు";}
+function updateCountdown(){let now=new Date();now.setHours(0,0,0,0);let year=now.getFullYear();let christmas=new Date(year,11,25);let daysEl=document.getElementById('countDays');let title=document.getElementById('countTitle');let sub=document.getElementById('countSub');if(!daysEl)return;let diff=Math.ceil((christmas-now)/(1000*60*60*24));if(diff<0)diff=0;title.textContent="🎄 క్రిస్మస్ కి మిగిలినవి";daysEl.textContent=diff+" రోజులు";sub.textContent="డిసెంబర్ 25 వరకు";}
 updateCountdown();
 let _t=new Date();let _mons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];let _lm=document.getElementById('liveMon');if(_lm)_lm.textContent=_mons[_t.getMonth()];let _ld=document.getElementById('liveDay');if(_ld)_ld.textContent=_t.getDate();
 function getItemDate(it){let s=it.date||it.createdAt||it.created||it.updatedAt||it.publishAt||it.schedDate||"";if(!s)return null;let d=parsePostDate(s);if(d)return d;let d2=new Date(s);return isNaN(d2)?null:d2;}
@@ -392,8 +438,10 @@ const versesNew = [
   "యోహాను 3:16 - దేవుడు లోకమును ఎంతో ప్రేమించెను",
   "ఫిలిప్పీ 4:13 - నన్ను బలపరచువానియందు నేను సమస్తమును చేయగలను"
 ];
+document.getElementById('dailyNew').textContent = "📖 Daily Verse: " + versesNew[new Date().getDate() % versesNew.length] + "  •  ఆదివారం ప్రార్థన సభ - ఉదయం 10 గంటలకు  •  ";
 </script>
 <script>
+// ===== 3. BIRTHDAY - ప్రార్థన చాట్ లాగా SYNC =====
 const BDAY_TOPIC='ms2-bday-sync-2026';
 let bdaySeen=new Set();
 function isAdminMode(){ return location.search.includes('admin=1985'); }
@@ -408,6 +456,7 @@ function saveBday(){
   let id='B'+Date.now()+''+Math.floor(Math.random()*1000);
   let obj={id:id,name:n,type:t,date:d};
   let arr=getBdays(); arr.push(obj); saveBdaysArr(arr);
+  // అందరికీ పంపు - ప్రార్థన చాట్ లాగా
   bdayNtfySend('BDAY_ADD_'+id+'|'+encodeURIComponent(n)+'|'+encodeURIComponent(t)+'|'+d);
   document.getElementById('bdayName').value='';
   alert('✅ నమోదు అయ్యింది! అందరికీ కనిపిస్తుంది 🙏');
@@ -444,10 +493,12 @@ function clearBibleTracker(){
 }
 function prayFor(name){ alert('🙏 '+name+' గారి కోసం ప్రార్థించినందుకు ధన్యవాదాలు! దేవుడు దీవించును గాక!'); }
 renderBday();
+// --- పాతవి కూడా కొత్త ID తో మార్చు (ఒకసారి మాత్రమే) ---
 (function migrateBday(){
   let arr=getBdays();
   if(arr.length && !arr[0].id){ arr=arr.map(x=>({id:'B'+Date.now()+''+Math.floor(Math.random()*9000),name:x.name,type:x.type,date:x.date})); saveBdaysArr(arr); renderBday(); }
 })();
+// --- ప్రార్థన చాట్ లాగా Poll - అడ్మిన్ Delete అందరికీ ---
 async function pollBday(){
   try{
     let r=await fetch('https://ntfy.sh/'+BDAY_TOPIC+'/json?since=all&poll=1');
@@ -475,6 +526,7 @@ async function pollBday(){
   }catch(e){}
 }
 setInterval(pollBday,5000); pollBday();
+// ===== 4. BIBLE TRACKER =====
 function getBibleDays(){ try{ return JSON.parse(localStorage.getItem('ms_bible_days')||'[]'); }catch(e){ return []; } }
 function calcStreak(){
   let days=getBibleDays(); if(!days.length) return 0;
@@ -504,6 +556,7 @@ function markBibleRead(){
   renderTracker();
 }
 renderTracker();
+// ===== 6. VOICE RECORD =====
 let voiceRecorder=null, voiceChunks=[], voiceBlob=null;
 async function startVoiceRec(){
   try{
