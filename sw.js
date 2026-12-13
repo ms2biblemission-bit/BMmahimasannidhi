@@ -1,6 +1,6 @@
-const CACHE = 'bm-v7';
-const CORE_FILES = ['index.html','kids.html','daily.html','quiz.html','gallery.html','archive.html','prayer.html','prayer-chat.html','books.html','songs.html','voice.html','videos.html','calendar.html','kathalu-cover.html','kathalu.html','sponsors.html','posts.json','manifest.json','icon-192.png','icon-512.png','logo.png','jesus.jpg','devadasu.jpg','kathalu-top.jpg'];
-const OPTIONAL_FILES = ['bible.json','books.json','songs.json','videos.json','voice.json','gallery.json','sponsors.json','kathalu.json','prarthana.json','bommalu.json','kids.json','posts.json','IMG-20260824-WA0007.jpg','IMG-20261106-WA0037.jpg'];
+const CACHE = 'bm-v8';
+const CORE_FILES = ['index.html','bible.html','kids.html','daily.html','quiz.html','gallery.html','archive.html','prayer.html','prayer-chat.html','books.html','songs.html','voice.html','videos.html','calendar.html','kathalu-cover.html','kathalu.html','sponsors.html','posts.json','manifest.json','icon-192.png','icon-512.png','logo.png','jesus.jpg','devadasu.jpg','kathalu-top.jpg'];
+const OPTIONAL_FILES = ['bible.json','bible-audio.json','books.json','songs.json','videos.json','voice.json','gallery.json','sponsors.json','kathalu.json','prarthana.json','bommalu.json','kids.json','posts.json','IMG-20260824-WA0007.jpg','IMG-20261106-WA0037.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE).then(async c => {
