@@ -55,6 +55,13 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .sev-card b{display:block;font-size:16px;color:#0A1A5C;margin-top:8px;line-height:1.3}
 .sev-card small{color:#fff;font-size:12px;background:#0A1A5C;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px}
 .sev-card a{display:inline-block;background:#C5D3EA;color:#222;padding:8px 18px;border-radius:25px;text-decoration:none;margin-top:8px;font-size:13px;border:1px solid #0A1A5C}
+/* మార్పు 1 - మీడియా సేవలు: ఒక్కో బాక్స్ కి ఒక్కో కలర్ మాత్రమే */
+.sev-grid .sev-card:nth-child(6n+1){background:#DCEEFF}
+.sev-grid .sev-card:nth-child(6n+2){background:#D9F2DF}
+.sev-grid .sev-card:nth-child(6n+3){background:#FBD9E8}
+.sev-grid .sev-card:nth-child(6n+4){background:#E3D9FB}
+.sev-grid .sev-card:nth-child(6n+5){background:#FFE0C2}
+.sev-grid .sev-card:nth-child(6n+6){background:#C9EEEA}
 .sev-footer{background:#0A1A5C;color:#fff;text-align:center;padding:12px 10px;font-size:16px;border-top:2px solid #C5D3EA;margin:0 -12px}
 .sev-footer small{display:block;color:#fff;font-size:12px}
 .ms-footer{background:#FFFFFF;border:2px solid #0A1A5C;color:#0A1A5C;text-align:center;padding:16px 12px;margin:12px 10px 10px;border-radius:18px}
@@ -186,7 +193,7 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 <div class="coverPage">
   <h1>BM Mahima Sannidhi</h1>
   <div class="sub">తెలుగు క్రైస్తవ బైబిల్ • ప్రార్థన • ధ్యానం</div>
-  <div class="logo-box"><img src="logo.png?v=2" alt="BMMS Logo"></div>
+  <div class="logo-box"><img src="logo.png" alt="BMMS Logo"></div>
   <div class="cover-row">
     <a class="sos" href="#" onclick="openChat();return false">🆘 SOS</a>
     <a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a>
@@ -274,7 +281,7 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 
 <div id="page-more" class="page">
 <div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p></div>
-<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg'"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>Google Pay / PhonePe / Paytm</small></div></div>
+<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg'"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>【entity-Google Pay¦canonical_name=Google Pay】 / 【entity-PhonePe¦canonical_name=PhonePe】 / 【entity-Paytm¦canonical_name=Paytm】</small></div></div>
 <div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
 <div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
 </div>
@@ -527,6 +534,48 @@ function sendVoiceToAdmin(){
   window.open('https://wa.me/919885579798?text='+encodeURIComponent(msg),'_blank');
   alert('✅ ఆడియో డౌన్లోడ్ అయ్యింది! WhatsApp లో ఆ ఆడియోని కూడా పంపండి 🙏');
 }
+</script>
+<script>
+/* మార్పు 3 - ఆప్ మొత్తం Swipe మాత్రమే */
+(function(){
+  var PAGES=['cover','home','media','prayer','more'];
+  var sx=0, sy=0, started=false;
+  function isModalOpen(){
+    var m1=document.getElementById('chatModal');
+    var m2=document.getElementById('postModal');
+    var m3=document.getElementById('sponImgModal');
+    var dr=document.getElementById('drawer');
+    if(m1&&m1.style.display==='flex')return true;
+    if(m2&&m2.style.display==='flex')return true;
+    if(m3&&m3.style.display==='flex')return true;
+    if(dr&&dr.classList.contains('open'))return true;
+    return false;
+  }
+  document.addEventListener('touchstart',function(e){
+    if(isModalOpen()){started=false;return;}
+    var t=e.target;
+    if(t.closest('input,textarea,select,audio,.spon-scroll,.logo-row,.drawer,.modal')){started=false;return;}
+    if(!e.touches||!e.touches.length)return;
+    sx=e.touches[0].clientX; sy=e.touches[0].clientY; started=true;
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(!started)return; started=false;
+    if(isModalOpen())return;
+    if(!e.changedTouches||!e.changedTouches.length)return;
+    var dx=e.changedTouches[0].clientX-sx;
+    var dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dy)>60)return;
+    var cur=document.querySelector('.page.active');
+    var curName=cur?cur.id.replace('page-',''):'cover';
+    var idx=PAGES.indexOf(curName);
+    if(idx<0)idx=0;
+    var next=idx;
+    if(dx<0)next=idx+1;
+    else next=idx-1;
+    if(next<0||next>=PAGES.length)return;
+    showPage(PAGES[next]);
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
