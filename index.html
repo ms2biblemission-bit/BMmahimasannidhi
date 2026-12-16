@@ -55,6 +55,7 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .sev-card b{display:block;font-size:16px;color:#0A1A5C;margin-top:8px;line-height:1.3}
 .sev-card small{color:#fff;font-size:12px;background:#0A1A5C;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:6px}
 .sev-card a{display:inline-block;background:#C5D3EA;color:#222;padding:8px 18px;border-radius:25px;text-decoration:none;margin-top:8px;font-size:13px;border:1px solid #0A1A5C}
+/* మార్పు 1 - మీడియా సేవలు: ఒక్కో బాక్స్ కి ఒక్కో కలర్ మాత్రమే */
 .sev-grid .sev-card:nth-child(6n+1){background:#DCEEFF}
 .sev-grid .sev-card:nth-child(6n+2){background:#D9F2DF}
 .sev-grid .sev-card:nth-child(6n+3){background:#FBD9E8}
@@ -159,15 +160,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 .event-box h3{margin:0 0 10px;color:#7A0C1D;font-size:18px;text-align:center}
 .event-box .event-count{background:#fff;color:#7A0C1D;border-radius:14px;padding:12px;text-align:center;border:2px solid #C5D3EA}
 .event-box .event-next{background:#fff;border:2px solid #C5D3EA;border-radius:14px;padding:11px;margin-top:10px;text-align:center;cursor:pointer;color:#7A0C1D}
-/* === కొత్తది మాత్రమే - క్రిస్టియన్ వార్తలు === */
-.cover-news-btn{display:block;margin:0 16px;background:#7A0C1D;color:#fff !important;padding:15px;border-radius:12px;text-decoration:none;font-size:19px;text-align:center}
-.cn-box{background:#fff;border:2px solid #7A0C1D;border-radius:16px;padding:12px;margin:12px}
-.cn-box h3{margin:0 0 8px;color:#7A0C1D;font-size:18px;text-align:center}
-.cn-item{display:block;background:#FFF8E1;border:1px solid #C5D3EA;border-radius:12px;padding:10px;margin:8px 0;text-decoration:none;color:#222}
-.cn-item b{color:#7A0C1D;font-size:15px;display:block}
-.cn-item small{color:#666;font-size:12px}
-.cn-btn{display:block;background:#1877F2;color:#fff !important;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-size:17px;margin:8px 0}
-.cn-btn-yt{display:block;background:#C62828;color:#fff !important;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-size:17px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -206,7 +198,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
     <a class="sos" href="#" onclick="openChat();return false">🆘 SOS</a>
     <a class="cover-install" id="coverInstallBtn" href="#" onclick="doCoverInstall();return false">📲 Install App</a>
   </div>
-  <a class="cover-news-btn" href="#" onclick="goChristianNews();return false">✝️ క్రిస్టియన్ వార్తలు 👉</a>
   <div class="cover-scroll" style="background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;margin-top:14px"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
 </div>
 </div>
@@ -290,11 +281,6 @@ input.search{width:calc(100% - 24px);margin:0 12px;padding:12px;border-radius:10
 
 <div id="page-more" class="page">
 <div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p><a href="https://ms2biblemission-bit.github.io/bm-bible/" target="_blank" style="display:block;background:#7A0C1D;color:#fff;border:none;padding:14px 20px;border-radius:10px;font-size:19px;margin:15px auto;cursor:pointer;width:calc(100% - 24px);text-decoration:none">📖 BM Bible Install చేయండి</a></div>
-<div id="christianNewsSec">
-<div class="cn-box"><h3>✝️ క్రైస్తవ వార్తలు - LIVE</h3><div style="font-size:12px;color:#666;text-align:center">కొత్త వార్తలు ఆటోమేటిక్ గా వస్తాయి 🙏</div><div id="cnNewsList" style="text-align:center;padding:8px;color:#666">🙏 వార్తలు లోడ్ అవుతున్నాయి...</div><button onclick="loadChristianNews()" style="width:100%;background:#7A0C1D;color:#fff;border:none;padding:11px;border-radius:20px">🔄 మళ్ళీ లోడ్ చేయండి</button></div>
-<div class="cn-box"><h3>📺 క్రైస్తవ వీడియోలు</h3><div id="cnVideoList" style="text-align:center;padding:8px;color:#666">🙏 వీడియోలు లోడ్ అవుతున్నాయి...</div><a class="cn-btn-yt" href="https://youtube.com/@maasandesham_mahimasannidhi" target="_blank">▶️ మన YouTube ఛానల్ చూడండి</a></div>
-<div class="cn-box"><h3>📘 మన FB వార్తలు</h3><p style="text-align:center;font-size:14px;color:#222">మన Facebook పేజీలో కొత్త వార్తలు, ఫోటోలు, లైవ్ లు చూడండి</p><a class="cn-btn" href="https://www.facebook.com/share/1Hj7LwsXjP/" target="_blank">📘 Facebook పేజీ తెరవండి 👉</a><a class="cn-btn" style="background:#25D366" href="https://whatsapp.com/channel/0029VaCRzULJ3juvCaBRpq46" target="_blank">💚 WhatsApp ఛానల్ లో వార్తలు</a></div>
-</div>
 <div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg'"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>【entity-Google Pay¦canonical_name=Google Pay】 / 【entity-PhonePe¦canonical_name=PhonePe】 / 【entity-Paytm¦canonical_name=Paytm】</small></div></div>
 <div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
 <div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
@@ -550,6 +536,7 @@ function sendVoiceToAdmin(){
 }
 </script>
 <script>
+/* మార్పు 3 - ఆప్ మొత్తం Swipe మాత్రమే */
 (function(){
   var PAGES=['cover','home','media','prayer','more'];
   var sx=0, sy=0, started=false;
@@ -589,35 +576,6 @@ function sendVoiceToAdmin(){
     showPage(PAGES[next]);
   },{passive:true});
 })();
-</script>
-<script>
-/* === కొత్తది మాత్రమే - క్రిస్టియన్ వార్తలు LIVE === */
-function goChristianNews(){ showPage('more'); loadChristianNews(); setTimeout(function(){ var el=document.getElementById('christianNewsSec'); if(el) el.scrollIntoView({behavior:'smooth'}); },400); }
-async function loadChristianNews(){
-  var box=document.getElementById('cnNewsList'); var vbox=document.getElementById('cnVideoList');
-  if(box) box.innerHTML='🙏 వార్తలు లోడ్ అవుతున్నాయి...';
-  try{
-    var feeds=['https://www.christianpost.com/rss.xml','https://www.christianitytoday.com/rss.xml'];
-    var all=[];
-    for(var i=0;i<feeds.length;i++){
-      try{
-        var r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(feeds[i]));
-        var j=await r.json();
-        if(j.items) all=all.concat(j.items.slice(0,5));
-      }catch(e){}
-    }
-    if(box){
-      if(all.length){ box.innerHTML=all.slice(0,8).map(function(it){ return '<a class="cn-item" href="'+it.link+'" target="_blank"><b>✝️ '+it.title+'</b><small>'+(it.pubDate||'')+' • నొక్కి చదవండి 👉</small></a>'; }).join(''); }
-      else{ box.innerHTML='<a class="cn-item" href="https://www.christianpost.com/" target="_blank"><b>✝️ Christian Post - వార్తలు చూడండి</b><small>👉 నొక్కండి</small></a><a class="cn-item" href="https://www.christianitytoday.com/" target="_blank"><b>✝️ Christianity Today - వార్తలు చూడండి</b><small>👉 నొక్కండి</small></a>'; }
-    }
-  }catch(e){ if(box) box.innerHTML='<a class="cn-item" href="https://www.christianpost.com/" target="_blank"><b>✝️ Christian Post వార్తలు</b><small>👉 నొక్కండి</small></a>'; }
-  try{
-    var vr=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=UCQ7r9U9v5m2Q2yX9zZxZxZxQ'));
-    var vj=await vr.json();
-    if(vbox && vj.items && vj.items.length){ vbox.innerHTML=vj.items.slice(0,4).map(function(it){ return '<a class="cn-item" href="'+it.link+'" target="_blank"><b>📺 '+it.title+'</b><small>👉 వీడియో చూడండి</small></a>'; }).join(''); }
-    else if(vbox){ vbox.innerHTML='<a class="cn-item" href="https://youtube.com/@maasandesham_mahimasannidhi" target="_blank"><b>📺 మన YouTube - కొత్త వీడియోలు</b><small>👉 నొక్కండి</small></a>'; }
-  }catch(e){ if(vbox) vbox.innerHTML='<a class="cn-item" href="https://youtube.com/@maasandesham_mahimasannidhi" target="_blank"><b>📺 మన YouTube - కొత్త వీడియోలు</b><small>👉 నొక్కండి</small></a>'; }
-}
 </script>
 </body>
 </html>
