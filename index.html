@@ -577,5 +577,60 @@ function sendVoiceToAdmin(){
   },{passive:true});
 })();
 </script>
+<script>
+/* FIX మాత్రమే - Admin 162 పాటలు Main లోకి రావడానికి - ఏదీ తీయలేదు */
+(function(){
+  var _origFetchFast = fetchFast;
+  window.fetchFast = async function(url, ms){
+    var file = url.split('?')[0];
+    try{
+      var cached = localStorage.getItem('cache_'+file);
+      if(cached){
+        var cArr = JSON.parse(cached);
+        if(Array.isArray(cArr) && cArr.length){
+          try{
+            var r = await fetch(file);
+            if(r.ok){
+              var fArr = await r.json();
+              if(Array.isArray(fArr) && fArr.length >= cArr.length){
+                localStorage.setItem('cache_'+file, JSON.stringify(fArr));
+                return fArr;
+              }
+            }
+          }catch(e){}
+          return cArr;
+        }
+      }
+    }catch(e){}
+    return _origFetchFast(url, ms);
+  };
+  async function bmmsPullAllSongs(){
+    try{
+      var r = await fetch('https://ntfy.sh/bmms-sync-all-2026/json?since=all&poll=1');
+      var txt = await r.text();
+      var seen = JSON.parse(localStorage.getItem('bmms_seen_sync')||'[]');
+      var changed = false;
+      txt.split('\n').filter(Boolean).forEach(function(l){
+        try{
+          var j = JSON.parse(l);
+          if(!j.message || j.message.indexOf('BMMS_SYNC|')!==0) return;
+          var p = j.message.split('|');
+          if(seen.indexOf(p[1])>=0) return;
+          seen.push(p[1]); if(seen.length>200) seen=seen.slice(-200);
+          localStorage.setItem('bmms_seen_sync', JSON.stringify(seen));
+          if(p[2]!=='songs') return;
+          var data = JSON.parse(decodeURIComponent(escape(atob(p[3]))));
+          var obj = {title:data.title, content:data.desc||'', desc:data.desc||'', link:data.link||'', url:data.link||'', folder:data.folder||'', date:data.date||''};
+          var arr = JSON.parse(localStorage.getItem('cache_songs.json')||'[]');
+          if(!arr.some(function(x){ return x.title===obj.title; })){ arr.unshift(obj); localStorage.setItem('cache_songs.json', JSON.stringify(arr)); changed=true; }
+        }catch(e){}
+      });
+      if(changed){ try{ loadTodayUpdates(); }catch(e){} }
+    }catch(e){}
+  }
+  setInterval(bmmsPullAllSongs, 8000);
+  setTimeout(bmmsPullAllSongs, 1500);
+})();
+</script>
 </body>
 </html>
