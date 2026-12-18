@@ -8,15 +8,13 @@
 <style>
 *{box-sizing:border-box;font-weight:900 !important}
 body{font-family:sans-serif;margin:0;background:#FFFFFF;color:#222;padding-bottom:20px}
-.top{position:sticky;top:0;background:#7A0C1D;color:#fff;padding:12px;text-align:center;font-size:20px;z-index:10}
+.top{position:sticky;top:0;background:#7A0C1D;color:#fff;padding:12px;text-align:center;font-size:20px}
 .top a{color:#fff;text-decoration:none;float:left;font-size:20px}
 .wrap{padding:12px}
 .next-box{background:#FFF3E0;border:2px solid #7A0C1D;border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
-.next-box h2{margin:4px 0;color:#7A0C1D;font-size:22px}
+.next-box h2{margin:4px 0;color:#7A0C1D;font-size:24px}
 .next-box .days{font-size:38px;color:#7A0C1D;line-height:1.2}
-.next-box p{margin:4px 0;font-size:14px;color:#222}
 .card{background:#FFFFFF;border:2px solid #C5D3EA;border-radius:16px;padding:14px;margin-bottom:12px}
-.card.done{opacity:.85}
 .card h3{margin:0 0 6px;color:#7A0C1D;font-size:19px}
 .card .date{background:#7A0C1D;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:8px}
 .card p{margin:4px 0;font-size:15px;line-height:1.5;color:#222}
@@ -25,41 +23,39 @@ body{font-family:sans-serif;margin:0;background:#FFFFFF;color:#222;padding-botto
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">←</a> 📅 ఈవెంట్ బాక్స్</div>
+<div class="top"><a href="index.html">←</a> 📅 ఈవెంట్ బాక్స్ - v2 NEW YEAR</div>
 <div class="wrap">
 
-<div class="next-box" id="nextBox">
+<div class="next-box">
 <div style="font-size:15px">⏰ తరువాత ఈవెంట్</div>
 <h2 id="nextName">🎉 న్యూ ఇయర్</h2>
 <div class="days" id="nextDays">--</div>
-<div id="nextDate" style="font-size:15px;color:#222">జనవరి 1</div>
+<div id="nextDate" style="font-size:15px">జనవరి 1</div>
 <p id="nextSub">క్రిస్మస్ తరువాత మన ఈవెంట్ 🙏</p>
 </div>
 
-<div class="card" id="ev-christmas">
+<div class="card">
 <h3>🎄 క్రిస్మస్</h3>
 <div class="date">డిసెంబర్ 25</div>
-<p>🙏 యేసు క్రీస్తు జన్మదిన వేడుక. ప్రత్యేక ఆరాధన, పాటలు, సందేశం.</p>
+<p>🙏 యేసు క్రీస్తు జన్మదిన వేడుక.</p>
 <div class="count" id="count-christmas"></div>
 </div>
 
-<div class="card" id="ev-newyear">
+<div class="card" style="border-color:#7A0C1D;border-width:3px">
 <h3>🎉 న్యూ ఇయర్</h3>
 <div class="date">జనవరి 1</div>
 <p>🙏 కొత్త సంవత్సర ప్రార్థన సభ. కొత్త సంవత్సరంలో దేవుని ఆశీర్వాదం కోసం అందరం కలిసి ప్రార్థిద్దాం.</p>
-<p>⏰ ఉదయం ప్రత్యేక ప్రార్థన సభ</p>
 <div class="count" id="count-newyear"></div>
 </div>
 
-<div class="card" id="ev-maha">
+<div class="card">
 <h3>📅 మహా సభలు</h3>
 <div class="date">జనవరి 24, 25, 26</div>
-<p>🙏 3 రోజుల మహా సభలు. ప్రత్యేక సందేశాలు, ఆరాధన, ప్రార్థన.</p>
+<p>🙏 3 రోజుల మహా సభలు.</p>
 <div class="count" id="count-maha"></div>
 </div>
 
 <a class="btn" href="index.html">🏠 హోమ్ కి వెళ్ళండి</a>
-
 </div>
 <script>
 function setCount(id, date){
@@ -77,15 +73,9 @@ function updateEvents(){
   var christmas = new Date(y, 11, 25);
   var newyear = new Date(y + 1, 0, 1);
   var maha = new Date(y + 1, 0, 24);
-  if(now > new Date(y, 0, 26) && now <= new Date(y, 11, 25)){
-    christmas = new Date(y, 11, 25);
-    newyear = new Date(y + 1, 0, 1);
-    maha = new Date(y + 1, 0, 24);
-  }
   setCount('count-christmas', christmas);
   setCount('count-newyear', newyear);
   setCount('count-maha', maha);
-  /* తరువాత ఈవెంట్ - క్రిస్మస్ తరువాత న్యూ ఇయర్, న్యూ ఇయర్ తరువాత మహా సభలు */
   var nextName = document.getElementById('nextName');
   var nextDays = document.getElementById('nextDays');
   var nextDate = document.getElementById('nextDate');
