@@ -164,7 +164,6 @@ load();
       var del=[]; try{ del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]'); }catch(e){}
       var admin=[]; try{ admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]'); }catch(e){}
       var added=false;
-      // 1. Main index.html Sync నుండి వచ్చిన cache_songs.json లోని పాటలు కూడా కలపడం
       try{
         var cache=[]; try{ cache=JSON.parse(localStorage.getItem('cache_songs.json')||'[]'); }catch(e){}
         cache.forEach(function(s){
@@ -176,7 +175,6 @@ load();
           }
         });
       }catch(e){}
-      // 2. Admin నుండి వచ్చిన అన్ని పాటలు - చివరి 40 కాదు, అన్నీ - seen అయినా మిస్ అయితే మళ్ళీ కలపడం
       try{
         var r=await fetch('https://ntfy.sh/bmms-sync-all-2026/json?since=all&poll=1');
         var txt=await r.text();
@@ -203,6 +201,47 @@ load();
   }
   setTimeout(bmmsRecoverMissingSongs, 2500);
   setInterval(bmmsRecoverMissingSongs, 15000);
+})();
+</script>
+<script>
+/* EDIT చేసిన పాట కూడా Main లో మారే ఫిక్స్ - ఒక్కటే కలిపాను, ఏదీ తీయలేదు */
+(function(){
+  async function bmmsEditSync(){
+    try{
+      var r=await fetch('https://ntfy.sh/bmms-sync-all-2026/json?since=all&poll=1');
+      var txt=await r.text(); var changed=false;
+      var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){}
+      var ms=[]; try{ms=JSON.parse(localStorage.getItem('ms_songs')||'[]');}catch(e){}
+      var del=[]; try{del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]');}catch(e){}
+      txt.split('\n').filter(Boolean).forEach(function(l){
+        try{
+          var j=JSON.parse(l); if(!j.message||j.message.indexOf('BMMS_SYNC|')!==0) return;
+          var p=j.message.split('|'); if(p[2]!=='songs') return;
+          var data=JSON.parse(decodeURIComponent(escape(atob(p[3]))));
+          if(!data||!data.title) return;
+          if(del.indexOf(normTitle(data.title))!==-1) return;
+          if(!data.content && data.lyrics) data.content=data.lyrics;
+          if(!data.content && data.desc) data.content=data.desc;
+          var idx=admin.findIndex(function(x){return normTitle(x.title)===normTitle(data.title);});
+          if(idx===-1){ admin.unshift(data); changed=true; }
+          else if(String(admin[idx].content||'')!==String(data.content||'')){
+            admin[idx]=Object.assign({},admin[idx],data); changed=true;
+          }
+          var midx=ms.findIndex(function(x){return normTitle(x.title)===normTitle(data.title);});
+          if(midx!==-1 && String(ms[midx].content||'')!==String(data.content||'')){
+            ms[midx]=Object.assign({},ms[midx],data); changed=true;
+          }
+        }catch(e){}
+      });
+      if(changed){
+        try{localStorage.setItem('bmms_admin_songs',JSON.stringify(admin));}catch(e){}
+        try{localStorage.setItem('ms_songs',JSON.stringify(ms));}catch(e){}
+        try{load();}catch(e){}
+      }
+    }catch(e){}
+  }
+  setTimeout(bmmsEditSync,2000);
+  setInterval(bmmsEditSync,10000);
 })();
 </script>
 </body>
