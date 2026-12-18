@@ -3,74 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>📅 ఈవెంట్లు - BM మహిమ సన్నిధి</title>
-<link rel="manifest" href="manifest.json">
+<title>📅 ఈవెంట్స్ | BM మహిమ సన్నిధి</title>
 <meta name="theme-color" content="#7A0C1D">
 <style>
-*{box-sizing:border-box;font-weight:900}
-body{font-family:sans-serif;margin:0;background:#FFFFFF;color:#222;padding-bottom:30px}
-.header{background:#7A0C1D;color:#fff;padding:14px 10px;text-align:center;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.header img{width:56px;height:56px;border-radius:50%;border:3px solid #C5D3EA;object-fit:cover}
-.header a{color:#fff;text-decoration:none}
-.box{background:#FFFFFF;border:2px solid #C5D3EA;border-radius:16px;padding:16px;margin:12px;text-align:center}
-.box h3{margin:0 0 8px;color:#7A0C1D;font-size:20px}
-.days{font-size:38px;color:#7A0C1D;line-height:1.2}
-.sub{font-size:14px;color:#222}
-.next{background:#DCEEFF;border:2px solid #0A1A5C}
-.next h3{color:#0A1A5C}
-.back{display:block;margin:12px;background:#7A0C1D;color:#fff;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-size:18px}
+*{box-sizing:border-box;font-weight:900 !important}
+body{font-family:sans-serif;margin:0;background:#FFFFFF;color:#222;padding-bottom:20px}
+.top{position:sticky;top:0;background:#7A0C1D;color:#fff;padding:12px;text-align:center;font-size:20px;z-index:10}
+.top a{color:#fff;text-decoration:none;float:left;font-size:20px}
+.wrap{padding:12px}
+.next-box{background:#FFF3E0;border:2px solid #7A0C1D;border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
+.next-box h2{margin:4px 0;color:#7A0C1D;font-size:22px}
+.next-box .days{font-size:38px;color:#7A0C1D;line-height:1.2}
+.next-box p{margin:4px 0;font-size:14px;color:#222}
+.card{background:#FFFFFF;border:2px solid #C5D3EA;border-radius:16px;padding:14px;margin-bottom:12px}
+.card.done{opacity:.85}
+.card h3{margin:0 0 6px;color:#7A0C1D;font-size:19px}
+.card .date{background:#7A0C1D;color:#fff;display:inline-block;padding:6px 12px;border-radius:20px;font-size:13px;margin-bottom:8px}
+.card p{margin:4px 0;font-size:15px;line-height:1.5;color:#222}
+.card .count{font-size:17px;color:#7A0C1D;margin-top:8px}
+.btn{display:block;background:#0A1A5C;color:#fff;text-align:center;padding:13px;border-radius:12px;text-decoration:none;font-size:17px;margin:12px}
 </style>
 </head>
 <body>
-<div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1"><a href="index.html">← హోమ్</a><h2 style="margin:2px 0">📅 ఈవెంట్లు</h2><div style="font-size:12px">BM మహిమ సన్నిధి</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
+<div class="top"><a href="index.html">←</a> 📅 ఈవెంట్ బాక్స్</div>
+<div class="wrap">
 
-<div class="box">
-  <h3 id="evTitle">🎄 క్రిస్మస్</h3>
-  <div class="days" id="evDays">--</div>
-  <div class="sub" id="evSub">డిసెంబర్ 25</div>
+<div class="next-box" id="nextBox">
+<div style="font-size:15px">⏰ తరువాత ఈవెంట్</div>
+<h2 id="nextName">🎉 న్యూ ఇయర్</h2>
+<div class="days" id="nextDays">--</div>
+<div id="nextDate" style="font-size:15px;color:#222">జనవరి 1</div>
+<p id="nextSub">క్రిస్మస్ తరువాత మన ఈవెంట్ 🙏</p>
 </div>
 
-<div class="box next">
-  <h3>🎉 న్యూ ఇయర్</h3>
-  <div class="days" id="nyDays">--</div>
-  <div class="sub">జనవరి 1</div>
+<div class="card" id="ev-christmas">
+<h3>🎄 క్రిస్మస్</h3>
+<div class="date">డిసెంబర్ 25</div>
+<p>🙏 యేసు క్రీస్తు జన్మదిన వేడుక. ప్రత్యేక ఆరాధన, పాటలు, సందేశం.</p>
+<div class="count" id="count-christmas"></div>
 </div>
 
-<div class="box">
-  <h3>🙏 మహా సభలు</h3>
-  <div class="days" id="sabhaDays">--</div>
-  <div class="sub">జనవరి 24, 25, 26</div>
+<div class="card" id="ev-newyear">
+<h3>🎉 న్యూ ఇయర్</h3>
+<div class="date">జనవరి 1</div>
+<p>🙏 కొత్త సంవత్సర ప్రార్థన సభ. కొత్త సంవత్సరంలో దేవుని ఆశీర్వాదం కోసం అందరం కలిసి ప్రార్థిద్దాం.</p>
+<p>⏰ ఉదయం ప్రత్యేక ప్రార్థన సభ</p>
+<div class="count" id="count-newyear"></div>
 </div>
 
-<a class="back" href="index.html">🏠 హోమ్ కి వెళ్ళండి</a>
+<div class="card" id="ev-maha">
+<h3>📅 మహా సభలు</h3>
+<div class="date">జనవరి 24, 25, 26</div>
+<p>🙏 3 రోజుల మహా సభలు. ప్రత్యేక సందేశాలు, ఆరాధన, ప్రార్థన.</p>
+<div class="count" id="count-maha"></div>
+</div>
 
+<a class="btn" href="index.html">🏠 హోమ్ కి వెళ్ళండి</a>
+
+</div>
 <script>
-function daysTo(m,d){
-  var now=new Date(); now.setHours(0,0,0,0);
-  var y=now.getFullYear();
-  var t=new Date(y,m-1,d);
-  if(t<now) t=new Date(y+1,m-1,d);
-  return Math.ceil((t-now)/(1000*60*60*24));
+function setCount(id, date){
+  var now = new Date(); now.setHours(0,0,0,0);
+  var el = document.getElementById(id);
+  if(!el) return;
+  var diff = Math.ceil((date - now) / 86400000);
+  if(diff > 0) el.textContent = "⏳ ఇంకా " + diff + " రోజులు ఉన్నాయి";
+  else if(diff === 0) el.textContent = "🎉 ఈరోజే ఈవెంట్!";
+  else el.textContent = "✅ ఈ ఈవెంట్ అయిపోయింది";
 }
-function show(){
-  var now=new Date(); now.setHours(0,0,0,0);
-  var christmas=new Date(now.getFullYear(),11,25);
-  var title=document.getElementById('evTitle');
-  var days=document.getElementById('evDays');
-  var sub=document.getElementById('evSub');
-  if(now<=christmas){
-    title.textContent='🎄 క్రిస్మస్ కి మిగిలినవి';
-    days.textContent=daysTo(12,25)+' రోజులు';
-    sub.textContent='డిసెంబర్ 25 వరకు';
-  }else{
-    title.textContent='🎉 న్యూ ఇయర్ కి మిగిలినవి';
-    days.textContent=daysTo(1,1)+' రోజులు';
-    sub.textContent='జనవరి 1 వరకు';
+function updateEvents(){
+  var now = new Date(); now.setHours(0,0,0,0);
+  var y = now.getFullYear();
+  var christmas = new Date(y, 11, 25);
+  var newyear = new Date(y + 1, 0, 1);
+  var maha = new Date(y + 1, 0, 24);
+  if(now > new Date(y, 0, 26) && now <= new Date(y, 11, 25)){
+    christmas = new Date(y, 11, 25);
+    newyear = new Date(y + 1, 0, 1);
+    maha = new Date(y + 1, 0, 24);
   }
-  document.getElementById('nyDays').textContent=daysTo(1,1)+' రోజులు';
-  document.getElementById('sabhaDays').textContent=daysTo(1,24)+' రోజులు';
+  setCount('count-christmas', christmas);
+  setCount('count-newyear', newyear);
+  setCount('count-maha', maha);
+  /* తరువాత ఈవెంట్ - క్రిస్మస్ తరువాత న్యూ ఇయర్, న్యూ ఇయర్ తరువాత మహా సభలు */
+  var nextName = document.getElementById('nextName');
+  var nextDays = document.getElementById('nextDays');
+  var nextDate = document.getElementById('nextDate');
+  var nextSub = document.getElementById('nextSub');
+  var next = null;
+  if(now <= christmas) next = {name:'🎄 క్రిస్మస్', date:christmas, d:'డిసెంబర్ 25', sub:'తరువాత ఈవెంట్ న్యూ ఇయర్ - జనవరి 1 🙏'};
+  else if(now <= newyear) next = {name:'🎉 న్యూ ఇయర్', date:newyear, d:'జనవరి 1', sub:'క్రిస్మస్ తరువాత మన ఈవెంట్ 🙏'};
+  else if(now <= maha) next = {name:'📅 మహా సభలు', date:maha, d:'జనవరి 24, 25, 26', sub:'న్యూ ఇయర్ తరువాత మహా సభలు 🙏'};
+  else next = {name:'🎄 క్రిస్మస్', date:new Date(y+1,11,25), d:'డిసెంబర్ 25', sub:'తరువాత ఈవెంట్ న్యూ ఇయర్ - జనవరి 1 🙏'};
+  var diff = Math.ceil((next.date - now) / 86400000);
+  if(nextName) nextName.textContent = next.name;
+  if(nextDays) nextDays.textContent = diff === 0 ? 'ఈరోజే! 🎉' : diff + ' రోజులు';
+  if(nextDate) nextDate.textContent = next.d;
+  if(nextSub) nextSub.textContent = next.sub;
 }
-show();
+updateEvents();
 </script>
 </body>
 </html>
