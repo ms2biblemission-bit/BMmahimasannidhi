@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📅 ఈవెంట్లు - BM మహిమ సన్నిధి</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7A0C1D">
+<style>
+*{box-sizing:border-box;font-weight:900}
+body{font-family:sans-serif;margin:0;background:#FFFFFF;color:#222;padding-bottom:30px}
+.header{background:#7A0C1D;color:#fff;padding:14px 10px;text-align:center;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.header img{width:56px;height:56px;border-radius:50%;border:3px solid #C5D3EA;object-fit:cover}
+.header a{color:#fff;text-decoration:none}
+.box{background:#FFFFFF;border:2px solid #C5D3EA;border-radius:16px;padding:16px;margin:12px;text-align:center}
+.box h3{margin:0 0 8px;color:#7A0C1D;font-size:20px}
+.days{font-size:38px;color:#7A0C1D;line-height:1.2}
+.sub{font-size:14px;color:#222}
+.next{background:#DCEEFF;border:2px solid #0A1A5C}
+.next h3{color:#0A1A5C}
+.back{display:block;margin:12px;background:#7A0C1D;color:#fff;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-size:18px}
+</style>
+</head>
+<body>
+<div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1"><a href="index.html">← హోమ్</a><h2 style="margin:2px 0">📅 ఈవెంట్లు</h2><div style="font-size:12px">BM మహిమ సన్నిధి</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
+
+<div class="box">
+  <h3 id="evTitle">🎄 క్రిస్మస్</h3>
+  <div class="days" id="evDays">--</div>
+  <div class="sub" id="evSub">డిసెంబర్ 25</div>
+</div>
+
+<div class="box next">
+  <h3>🎉 న్యూ ఇయర్</h3>
+  <div class="days" id="nyDays">--</div>
+  <div class="sub">జనవరి 1</div>
+</div>
+
+<div class="box">
+  <h3>🙏 మహా సభలు</h3>
+  <div class="days" id="sabhaDays">--</div>
+  <div class="sub">జనవరి 24, 25, 26</div>
+</div>
+
+<a class="back" href="index.html">🏠 హోమ్ కి వెళ్ళండి</a>
+
+<script>
+function daysTo(m,d){
+  var now=new Date(); now.setHours(0,0,0,0);
+  var y=now.getFullYear();
+  var t=new Date(y,m-1,d);
+  if(t<now) t=new Date(y+1,m-1,d);
+  return Math.ceil((t-now)/(1000*60*60*24));
+}
+function show(){
+  var now=new Date(); now.setHours(0,0,0,0);
+  var christmas=new Date(now.getFullYear(),11,25);
+  var title=document.getElementById('evTitle');
+  var days=document.getElementById('evDays');
+  var sub=document.getElementById('evSub');
+  if(now<=christmas){
+    title.textContent='🎄 క్రిస్మస్ కి మిగిలినవి';
+    days.textContent=daysTo(12,25)+' రోజులు';
+    sub.textContent='డిసెంబర్ 25 వరకు';
+  }else{
+    title.textContent='🎉 న్యూ ఇయర్ కి మిగిలినవి';
+    days.textContent=daysTo(1,1)+' రోజులు';
+    sub.textContent='జనవరి 1 వరకు';
+  }
+  document.getElementById('nyDays').textContent=daysTo(1,1)+' రోజులు';
+  document.getElementById('sabhaDays').textContent=daysTo(1,24)+' రోజులు';
+}
+show();
+</script>
+</body>
+</html>
