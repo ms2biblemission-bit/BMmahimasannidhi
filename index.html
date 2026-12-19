@@ -135,8 +135,9 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 .voice-box .send{background:#25D366;color:#fff;width:100%}
 .event-box{background:#FFFFFF;border:2px solid #C5D3EA;border-radius:16px;padding:14px;margin:12px}
 .event-box h3{margin:0 0 10px;color:#7A0C1D;font-size:18px;text-align:center}
-.event-box .event-count{background:#fff;color:#7A0C1D;border-radius:14px;padding:12px;text-align:center;border:2px solid #C5D3EA}
-.event-box .event-next{background:#fff;border:2px solid #C5D3EA;border-radius:14px;padding:11px;margin-top:10px;text-align:center;cursor:pointer;color:#7A0C1D}
+.event-line{display:block;width:100%;background:#fff;border:2px solid #C5D3EA;border-radius:14px;padding:12px;margin-top:10px;text-align:center;cursor:pointer;color:#7A0C1D;font-size:16px}
+.event-line small{display:block;font-size:13px;color:#222;margin-top:3px}
+.event-more{text-align:center;font-size:12px;color:#222;margin-top:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -165,7 +166,6 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 </div></div>
 <div class="best-header" id="bestHeader"><div class="logo">✝️</div><div><h1>BM మహిమ సన్నిధి</h1><p>తెలుగు క్రిస్టియన్ యాప్</p></div><div class="icons"><span onclick="showPage('home')">🔔</span><span onclick="showPage('home')">🔍</span><span onclick="openChat()">👤</span></div></div>
 <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><div class="bible-mission">📖 బైబిల్ మిషన్</div><h1 style="margin:4px 0;font-size:24px;line-height:1.2;color:#7A0C1D">మహిమ సన్నిధి</h1><div style="font-size:12px;color:#222">సన్నిధి వర్తమానములు</div><div style="margin-top:4px;font-size:12px;color:#222">John Dalli | మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
-
 <div id="page-cover" class="page active">
 <div class="coverPage">
 <h1>BM Mahima Sannidhi</h1>
@@ -178,7 +178,6 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 <div class="cover-scroll" style="background:#0A1A5C;color:#fff;overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:bold;margin-top:14px"><span id="dailyNew">లోడ్ అవుతోంది...</span></div>
 </div>
 </div>
-
 <div id="page-home" class="page">
 <div id="todayUpdatesBox" class="today-box"><h3>📣 లాస్ట్ అప్డేట్</h3><div id="todayUpdatesList" style="font-size:14px;color:#222;text-align:center;padding:8px">🙏 లాస్ట్ అప్డేట్ వస్తోంది...</div></div>
 <div class="kids-btn" onclick="location.href='kids.html'"><div style="font-size:32px">👶</div><div style="color:#fff;font-size:22px">👶 పిల్లల ప్రపంచం</div><div style="color:#E8EEF7;font-size:13px;margin-top:4px">కలరింగ్ + బైబిల్ హీరోలు 👆 నొక్కండి</div></div>
@@ -206,11 +205,10 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 </div>
 <div class="event-box">
 <h3>📅 ఈవెంట్ బాక్స్</h3>
-<div class="event-count" id="countBox"><div id="countTitle" style="font-size:17px;color:#7A0C1D">🎄 క్రిస్మస్ కి మిగిలినవి</div><div id="countDays" style="font-size:36px;line-height:1.2;color:#7A0C1D">--</div><div id="countSub" style="font-size:13px;color:#222">డిసెంబర్ 25 వరకు</div></div>
-<div class="event-next" onclick="location.href='events.html'"><div id="nextEventTxt" style="color:#7A0C1D">📅 తరువాత ఈవెంట్</div><div style="font-size:12px;color:#222;margin-top:4px">అన్ని ఈవెంట్స్ చూడండి 👆</div></div>
+<div id="eventLines"></div>
+<div class="event-more" onclick="location.href='events.html'">అన్ని ఈవెంట్స్ లోపల చూడండి 👆</div>
 </div>
 </div>
-
 <div id="page-media" class="page">
 <div class="door3">
 <div class="doorCard c1" onclick="openDoorCard(this,'quiz.html')"><div class="doorTop"><div class="dl">🚪</div><div class="dr">🚪</div><div class="dc">🏆</div></div><div class="doorTxt"><b>🏆 క్విజ్</b><small>బైబిల్ క్విజ్ 👆</small></div></div>
@@ -236,7 +234,6 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 </div><div class="sev-footer">✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦<small>మరనాత ✝️</small></div></div>
 <div class="ms-footer"><div style="font-size:28px">✝️</div><b>✦ 🙏 బైబిల్ మిషన్ మహిమ సన్నిధి 🙏 ✦</b><p>సన్నిధి వర్తమానములు<br>John Dalli | మరనాత ✝️</p></div>
 </div>
-
 <div id="page-prayer" class="page">
 <div style="background:#075E54;color:#fff;padding:16px;text-align:center;border-radius:0 0 20px 20px"><div style="font-size:32px">🙏💬</div><b style="font-size:20px">ప్రార్థన - మెసేజ్</b></div>
 <div style="background:#E8EEF7;border:2px solid #C5D3EA;border-radius:14px;padding:12px;margin:12px;text-align:center"><div style="font-size:15px">📅 <b>షెడ్యూల్</b></div><div id="prayerSchedShow" style="font-size:14px;color:#7a3b00;margin-top:4px">ఇంకా షెడ్యూల్ పెట్టలేదు</div></div>
@@ -248,18 +245,15 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 <div id="prayerMsgs"></div>
 <div style="display:flex;gap:6px;padding:10px" id="prayerInputRow"><input id="prayerInput" placeholder="🙏 ఎవరి కోసం ప్రార్థన..." style="flex:1;padding:12px;border-radius:25px;border:1px solid #ccc"><button onclick="prayerSend()" style="background:#25D366;color:#fff;border:0;padding:12px 18px;border-radius:25px">➤ పంపు</button></div>
 </div>
-
 <div id="page-more" class="page">
 <div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p><a href="https://ms2biblemission-bit.github.io/bm-bible/" target="_blank" style="display:block;background:#7A0C1D;color:#fff;border:none;padding:14px 20px;border-radius:10px;font-size:19px;margin:15px auto;cursor:pointer;width:calc(100% - 24px);text-decoration:none">📖 BM Bible Install చేయండి</a></div>
-<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small> 【entity-Google Pay¦canonical_name=Google Pay】 / 【entity-PhonePe¦canonical_name=PhonePe】 / 【entity-Paytm¦canonical_name=Paytm】</small></div></div>
+<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>Google Pay / PhonePe / Paytm</small></div></div>
 <div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
 <div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
 </div>
-
 <div class="modal" id="postModal"><div class="modalBox"><div style="text-align:right"><button onclick="closePost()" style="border:none;background:#eee;padding:8px 14px;border-radius:20px">✖️ మూసేయండి</button></div><div id="postModalContent"></div></div></div>
 <div class="modal" id="sponImgModal" style="align-items:center"><div style="background:#000;width:100%;max-width:600px;padding:10px;text-align:center"><img id="sponFullImg" src="" style="width:100%;height:auto;max-height:85vh;object-fit:contain;border-radius:12px"><br><button onclick="document.getElementById('sponImgModal').style.display='none'" style="background:#fff;color:#000;border:none;padding:10px 20px;border-radius:20px;margin-top:8px">✖️ మూసేయండి</button></div></div>
 <div class="modal" id="chatModal"><div class="modalBox"><h3 style="margin:0;color:#0B3D2E">💬 అడ్మిన్ చాట్</h3><div id="blockedBanner" style="display:none;background:#FFEBEE;border:2px solid #E53935;padding:10px;border-radius:10px;color:#C62828;text-align:center;margin-bottom:10px">🚫 మీరు బ్లాక్ అయ్యారు</div><label>👤 మీ పేరు</label><input id="chatName" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="మీ పేరు"><label>🏡 మీ ఊరు</label><input id="chatVillage" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: పలుకుర్తి"><label>📞 ఫోన్ నంబర్</label><input id="chatPhone" type="tel" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc;margin:6px 0" placeholder="ఉదా: 98765 43210"><div id="chatMsgs"></div><textarea id="chatText" rows="3" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc" placeholder="ఇక్కడ ప్రార్థన రాయండి..."></textarea><button onclick="sendUserChat()" style="width:100%;padding:13px;background:#0B3D2E;color:white;border:none;border-radius:25px;font-size:16px;margin-top:8px">📩 పంపండి</button><button onclick="closeChat()" style="width:100%;padding:10px;background:#999;color:white;border:none;border-radius:25px;margin-top:8px">✖️ మూసేయండి</button></div></div>
-
 <script>
 var coverDeferred=null;
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();coverDeferred=e;});
@@ -276,36 +270,84 @@ var tb=document.getElementById('topbar');if(tb)tb.style.background=col;
 var bh=document.getElementById('bestHeader');if(bh)bh.style.background=col;
 }
 function shareAnyPage(){window.open('https://wa.me/?text='+encodeURIComponent('🙏 BM మహిమ సన్నిధి https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html'),'_blank');}
-function openChat(){document.getElementById('chatModal').style.display='flex';}
+function escHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+/* ===== SOS Firebase ===== */
+var SOS_FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/sosChat';
+function myUserCode(){
+var c=localStorage.getItem('ms_user_code');
+if(!c){c='U'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('ms_user_code',c);}
+return c;
+}
+function fbHash(s){var h=0;s=String(s);for(var i=0;i<s.length;i++){h=((h<<5)-h+s.charCodeAt(i))|0;}return 'k'+Math.abs(h)+'_'+s.length;}
+async function sosIsBlocked(){
+try{
+var r=await fetch(SOS_FB+'/state/blocked/'+myUserCode()+'.json');
+if(r.ok){var v=await r.json();return v===true;}
+}catch(e){}
+return false;
+}
+async function loadSosMsgs(){
+var box=document.getElementById('chatMsgs');if(!box)return;
+var code=myUserCode();var mine=[];
+try{
+var r=await fetch(SOS_FB+'/messages.json?v='+Date.now());
+if(r.ok){var data=await r.json();if(data){Object.values(data).forEach(function(m){if(m&&String(m.userCode)===String(code))mine.push(m);});}}
+}catch(e){}
+mine.sort(function(a,b){return (a.ts||0)-(b.ts||0);});
+box.innerHTML=mine.map(function(m){
+if(m.from==='admin')return '<div style="background:#cfe8ff;border-left:4px solid #2196F3;padding:10px;border-radius:12px;margin:8px 0"><b>💙 అడ్మిన్: '+escHtml(m.msg)+'</b><br><small>'+escHtml(m.time)+'</small></div>';
+return '<div style="background:#DCF8C6;padding:10px;border-radius:12px;margin:8px 0"><b>🙏 మీరు: '+escHtml(m.msg)+'</b><br><small>'+escHtml(m.time)+'</small></div>';
+}).join('');
+box.scrollTop=box.scrollHeight;
+}
+async function openChat(){
+document.getElementById('chatModal').style.display='flex';
+var n=localStorage.getItem('ms_chat_name'),v=localStorage.getItem('ms_chat_village'),p=localStorage.getItem('ms_chat_phone');
+if(n)document.getElementById('chatName').value=n;
+if(v)document.getElementById('chatVillage').value=v;
+if(p)document.getElementById('chatPhone').value=p;
+document.getElementById('blockedBanner').style.display=(await sosIsBlocked())?'block':'none';
+loadSosMsgs();
+}
 function closeChat(){document.getElementById('chatModal').style.display='none';}
 function closePost(){document.getElementById('postModal').style.display='none';}
 function askNotif(){if('Notification' in window){Notification.requestPermission();}}
 async function sendUserChat(){
-var name=document.getElementById('chatName').value.trim()||'భక్తుడు';
-var village=document.getElementById('chatVillage').value.trim();
-var phone=document.getElementById('chatPhone').value.trim();
+if(await sosIsBlocked()){document.getElementById('blockedBanner').style.display='block';alert('🚫 మీరు బ్లాక్ అయ్యారు');return;}
+var name=(document.getElementById('chatName').value.trim()||'భక్తుడు').replace(/\|/g,' ');
+var village=document.getElementById('chatVillage').value.trim().replace(/\|/g,' ');
+var phone=document.getElementById('chatPhone').value.trim().replace(/\|/g,' ');
 var msg=document.getElementById('chatText').value.trim();if(!msg)return;
-try{await fetch('https://ntfy.sh/ms2-mahima-sannidhi-chat-2026',{method:'POST',body:'USER_MSG|'+name+'|'+village+'|'+phone+'|'+msg});}catch(e){}
-document.getElementById('chatText').value='';alert('✅ పంపించారు!');
+localStorage.setItem('ms_chat_name',name);localStorage.setItem('ms_chat_village',village);localStorage.setItem('ms_chat_phone',phone);
+var code=myUserCode();
+var time=new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true});
+var m={userCode:code,userName:name,village:village,phone:phone,msg:msg,time:time,from:'user',ts:Date.now()};
+var id=fbHash(code+'|'+time+'|'+msg+'|user');
+try{await fetch(SOS_FB+'/messages/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});}catch(e){}
+try{await fetch('https://ntfy.sh/ms2-mahima-sannidhi-chat-2026',{method:'POST',body:'USER_MSG_'+code+'|'+name+'|'+village+'|'+phone+'|'+msg.replace(/\|/g,' ')+'|'+time});}catch(e){}
+document.getElementById('chatText').value='';
+await loadSosMsgs();
+alert('✅ పంపించారు! అడ్మిన్ కి వెళ్ళింది!');
 }
 var installBtn=document.getElementById('installBtn');
 if(installBtn){installBtn.onclick=function(){doCoverInstall();};}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+/* ===== ఈవెంట్ బాక్స్: 2 మాత్రమే, లైన్ గా ===== */
 function updateCountdown(){
 var now=new Date();now.setHours(0,0,0,0);
 var y=now.getFullYear();
-var events=[
-{date:new Date(y,11,25),title:'🎄 క్రిస్మస్ కి మిగిలినవి',sub:'డిసెంబర్ 25 వరకు',next:'📅 తరువాత ఈవెంట్ - జనవరి 1 - న్యూ ఇయర్ 🎉'},
-{date:new Date(y+1,0,1),title:'🎉 న్యూ ఇయర్ కి మిగిలినవి',sub:'జనవరి 1 వరకు',next:'📅 తరువాత ఈవెంట్ - జన 24, 25, 26 - మహా సభలు 🙏'},
-{date:new Date(y+1,0,24),title:'🙏 మహా సభలకు మిగిలినవి',sub:'జనవరి 24, 25, 26 వరకు',next:'📅 మహా సభలు - జన 24, 25, 26 🙏'}
+var all=[
+{date:new Date(y,11,25),title:'🎄 క్రిస్మస్',sub:'డిసెంబర్ 25'},
+{date:new Date(y+1,0,1),title:'🎉 న్యూ ఇయర్',sub:'జనవరి 1'},
+{date:new Date(y+1,0,24),title:'🙏 మహా సభలు',sub:'జనవరి 24, 25, 26'},
+{date:new Date(y+1,11,25),title:'🎄 క్రిస్మస్',sub:'డిసెంబర్ 25'}
 ];
-var ev=events[events.length-1];
-for(var i=0;i<events.length;i++){if(now<=events[i].date){ev=events[i];break;}}
+var upcoming=all.filter(function(ev){return now<=ev.date;}).slice(0,2);
+document.getElementById('eventLines').innerHTML=upcoming.map(function(ev){
 var diff=Math.ceil((ev.date-now)/86400000);if(diff<0)diff=0;
-document.getElementById('countTitle').textContent=ev.title;
-document.getElementById('countDays').textContent=diff+' రోజులు';
-document.getElementById('countSub').textContent=ev.sub;
-document.getElementById('nextEventTxt').textContent=ev.next;
+var when=diff===0?'🎉 ఈరోజే!':'ఇంకా '+diff+' రోజులు';
+return '<div class="event-line" onclick="location.href=\'events.html\'">'+ev.title+'<small>'+ev.sub+' • '+when+'</small></div>';
+}).join('');
 }
 updateCountdown();
 var _t=new Date();var _mons=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -349,7 +391,7 @@ window.open('https://wa.me/919885579798?text='+encodeURIComponent('🎤 వా�
 async function prayerSend(){
 var msg=document.getElementById('prayerInput').value.trim();if(!msg)return;
 try{await fetch('https://ntfy.sh/ms2-mahima-sannidhi-chat-2026',{method:'POST',body:'PRAYER|'+msg});}catch(e){}
-document.getElementById('prayerMsgs').innerHTML+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 12px">🙏 '+msg+'</div>';
+document.getElementById('prayerMsgs').innerHTML+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 12px">🙏 '+escHtml(msg)+'</div>';
 document.getElementById('prayerInput').value='';
 }
 function prayerAdminSend(s){alert(s);}
@@ -361,7 +403,17 @@ localStorage.setItem('bm_prayer_sched',v);
 }
 var _sched=localStorage.getItem('bm_prayer_sched');
 if(_sched)document.getElementById('prayerSchedShow').textContent=_sched;
-
+/* ప్రార్థన గ్రూప్ OPEN/CLOSE Firebase నుండి */
+(async function(){
+try{
+var r=await fetch('https://mahima-sannidhi-default-rtdb.firebaseio.com/prayerChat/state/open.json?v='+Date.now());
+if(r.ok){var open=await r.json();
+var el=document.getElementById('prayerGroupStatus');
+if(el)el.textContent=open?'🟢 LIVE - పాస్టర్ గారు ఆన్ లో ఉన్నారు!':'🔴 CLOSE - పాస్టర్ OPEN చేసే వరకు ఆగండి 🙏';
+var cb=document.getElementById('prayerClosedBox');if(cb)cb.style.display=open?'none':'block';
+}
+}catch(e){}
+})();
 /* Firebase నుండి పాటలు, బుక్స్ అందరికీ తెచ్చుకోవడం */
 (function(){
 var FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/sync/';
