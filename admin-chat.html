@@ -36,8 +36,6 @@ const db = firebase.firestore();
 </head>
 <body>
 <h2>💬 Admin Chat</h2>
-
-<!-- 🔑 LOGIN - App లోనే! -->
 <div class="box" id="loginBox" style="border:2px solid #8B0000">
 <b>🔑 Login - మీ పేరు కొట్టండి</b>
 <input id="loginName" placeholder="పేరు - ఉదా: Puah">
@@ -46,8 +44,6 @@ const db = firebase.firestore();
 <p id="loginMsg" style="font-size:13px"></p>
 <button onclick="memberLogout()" style="background:#999;margin-top:6px">🚪 Logout</button>
 </div>
-
-<!-- 👥 MEMBERS - Super కి మాత్రమే! -->
 <div class="box" id="membersBox" style="display:none;background:#E8F5E9;border:2px solid #2E7D32">
 <h3>👥 మనుషుల్ని యాడ్ చెయ్యి - App లోనే!</h3>
 <input id="mName" placeholder="కొత్త పేరు - ఉదా: Ravi">
@@ -66,7 +62,6 @@ const db = firebase.firestore();
 <button onclick="addMember()" style="background:#2E7D32">💾 సేవ్ - Firebase లో</button>
 <div id="membersList"></div>
 </div>
-
 <div id="mainChatWrap" style="display:none">
 <div class="box" id="status">లోడ్ అవుతోంది...</div>
 <div class="box">
@@ -85,9 +80,14 @@ const db = firebase.firestore();
 </div>
 </div>
 <div id="noPermBox" class="box" style="display:none;background:#FFEBEE"><b>🚫 మీకు చాట్ పర్మిషన్ లేదు అండీ!</b><br>Super Admin ని అడగండి - వాళ్ళు 💬 చాట్ టిక్ పెడితే వస్తుంది.</div>
-
 <script>
 const TOPIC='ms2-mahima-sannidhi-chat-2026';
+/* ===== Firebase SOS: మెసేజ్ లు మాయమవ్వకుండా ===== */
+const FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/sosChat';
+function fbHash(s){ let h=0; s=String(s); for(let i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; } return 'k'+Math.abs(h)+'_'+s.length; }
+async function fbPut(path,val){ try{ await fetch(FB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(val)}); }catch(e){} }
+async function fbPatch(path,obj){ try{ await fetch(FB+path+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}); }catch(e){} }
+async function fbSaveMsg(m){ let id=fbHash(m.userCode+'|'+m.time+'|'+m.msg+'|'+m.from); m.fbId=id; await fbPut('/messages/'+id,m); return m; }
 let allMsgs=[];
 let selectedReply=null;
 async function addMember(){
@@ -152,10 +152,26 @@ function saveHidden(a){ localStorage.setItem('ms_admin_hidden',JSON.stringify(a)
 function msgId(m){ return (m.userCode+'|'+m.time+'|'+m.msg).slice(0,200); }
 async function loadAll(){
   document.getElementById('status').innerText='లోడ్ అవుతోంది...';
+  let byKey={};
+  /* 1) Firebase లో దాచినవి ముందు */
+  try{
+    let rf=await fetch(FB+'.json?v='+Date.now());
+    if(rf.ok){
+      let data=await rf.json();
+      if(data){
+        if(data.messages){ Object.values(data.messages).forEach(m=>{ if(m&&m.msg) byKey[fbHash(m.userCode+'|'+m.time+'|'+m.msg+'|'+m.from)]=m; }); }
+        if(data.state){
+          if(data.state.blocked){ saveBlocked(Object.keys(data.state.blocked).filter(k=>data.state.blocked[k])); }
+          if(data.state.deleted){ saveDeleted(Object.keys(data.state.deleted).filter(k=>data.state.deleted[k]).map(k=>{ try{return decodeURIComponent(k);}catch(e){return k;} })); }
+        }
+      }
+    }
+  }catch(e){}
+  /* 2) పాతదాని నుంచి కొత్తవి తెచ్చి Firebase లో దాచు */
   try{
     let r=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1');
     let txt=await r.text();
-    allMsgs=[];
+    let fresh=[];
     txt.split('\n').filter(Boolean).forEach(l=>{
       try{
         let j=JSON.parse(l);
@@ -167,26 +183,28 @@ async function loadAll(){
           else if(parts.length>=4){ msg=parts.slice(2,parts.length-1).join('|'); time=parts[parts.length-1]; }
           else { msg=parts[2]||''; time=''; }
           if(!time) time=t;
-          allMsgs.push({userCode:code,userName:name,village:village,phone:phone,msg:msg,time:time,from:'user'});
+          fresh.push({userCode:code,userName:name,village:village,phone:phone,msg:msg,time:time,from:'user',ts:j.time*1000});
         }
         if(j.message && j.message.startsWith('ADMIN_REPLY_')){
           let rest=j.message.replace('ADMIN_REPLY_','');
           let idx=rest.indexOf(':');
-          if(idx>-1){
-            let code=rest.slice(0,idx); let msg=rest.slice(idx+1);
-            allMsgs.push({userCode:code,userName:'మీరు',msg:msg,time:t,from:'admin'});
-          }
+          if(idx>-1){ fresh.push({userCode:rest.slice(0,idx),userName:'మీరు',msg:rest.slice(idx+1),time:t,from:'admin',ts:j.time*1000}); }
         }
       }catch(e){}
     });
+    for(let m of fresh){
+      let k=fbHash(m.userCode+'|'+m.time+'|'+m.msg+'|'+m.from);
+      if(!byKey[k]){ byKey[k]=m; fbSaveMsg(m); }
+    }
   }catch(e){}
   try{
     let r2=await fetch('chat.json?v='+Date.now());
     if(r2.ok){
       let old=await r2.json();
-      old.forEach(m=>{ if(m.from==='user') allMsgs.push({userCode:m.userCode,userName:m.userName,msg:m.msg,time:m.time,from:'user',village:m.village,phone:m.phone}); });
+      old.forEach(m=>{ if(m.from==='user'){ let mm={userCode:m.userCode,userName:m.userName,msg:m.msg,time:m.time,from:'user',village:m.village,phone:m.phone}; byKey[fbHash(mm.userCode+'|'+mm.time+'|'+mm.msg+'|user')]=mm; } });
     }
   }catch(e){}
+  allMsgs=Object.values(byKey).sort((a,b)=>(a.ts||0)-(b.ts||0));
   let del=getDeleted(); let blk=getBlocked(); let hid=getHidden();
   allMsgs=allMsgs.filter(m=> !(m.from==='user' && del.includes(msgId(m))));
   allMsgs=allMsgs.filter(m=> !hid.includes(String(m.userCode)));
@@ -202,18 +220,20 @@ async function loadAll(){
   sel.innerHTML='<option value="">-- ఎంచుకోండి --</option>'+Object.keys(users).map(code=>{
     let isB=blk.includes(code)?' 🚫 BLOCKED':'';
     let cnt=allMsgs.filter(x=>String(x.userCode)===String(code)&&x.from==='user').length;
-    return `<option value="${code}">${users[code].last} - ${users[code].name} ${users[code].village?'| 🏡 '+users[code].village:''} ${users[code].phone?'| 📞 '+users[code].phone:''} (${cnt} మెసేజ్ లు) - ${code}${isB}</option>`;
+    return '<option value="'+code+'">'+users[code].last+' - '+users[code].name+(users[code].village?' | 🏡 '+users[code].village:'')+(users[code].phone?' | 📞 '+users[code].phone:'')+' ('+cnt+' మెసేజ్ లు) - '+code+isB+'</option>';
   }).join('');
   if(cur && users[cur]) sel.value=cur;
-  document.getElementById('status').innerText='✅ కనెక్ట్ అయ్యింది! మొత్తం మెసేజ్ లు: '+allMsgs.length;
+  document.getElementById('status').innerText='✅ Firebase కనెక్ట్ అయ్యింది! మొత్తం మెసేజ్ లు: '+allMsgs.length;
   if(cur && users[cur]) showUser();
 }
 function renderBlockedBox(){
   let blk=getBlocked();
   let b=document.getElementById('blockedBox');
   if(!blk.length){ b.innerHTML=''; return; }
-  b.innerHTML='<b>🚫 బ్లాక్ చేసినవారు: '+blk.length+'</b>'+blk.map(c=>`<div style="display:flex;gap:6px;margin-top:6px"><span style="flex:1">🚫 ${c}</span><button onclick="unblockUser('${c}')" style="width:auto;padding:6px 12px;background:#4CAF50;font-size:12px">✅ Unblock</button></div>`).join('');
+  b.innerHTML='<b>🚫 బ్లాక్ చేసినవారు: '+blk.length+'</b>'+blk.map((c,i)=>'<div style="display:flex;gap:6px;margin-top:6px"><span style="flex:1">🚫 '+c+'</span><button onclick="unblockByIndex('+i+')" style="width:auto;padding:6px 12px;background:#4CAF50;font-size:12px">✅ Unblock</button></div>').join('');
 }
+function unblockByIndex(i){ let c=getBlocked()[i]; if(c) unblockUser(c); }
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function showUser(){
   let code=document.getElementById('userSelect').value;
   if(!code){ document.getElementById('chatBox').innerHTML='ఒకరిని ఎంచుకోండి'; return; }
@@ -225,9 +245,9 @@ function showUser(){
   if(!mine.length){ document.getElementById('chatBox').innerHTML=head+'ఏమీ లేదు'; return; }
   document.getElementById('chatBox').innerHTML=head+mine.map((m,idx)=>{
     if(m.from==='admin'){
-      return `<div class="msg" style="background:#cfe8ff;border-left:4px solid #2196F3"><b>💙 మీరు: ${m.msg}</b><br><small class="small">📅 ${m.time}</small></div>`;
+      return '<div class="msg" style="background:#cfe8ff;border-left:4px solid #2196F3"><b>💙 మీరు: '+escHtml(m.msg)+'</b><br><small class="small">📅 '+escHtml(m.time)+'</small></div>';
     }
-    return `<div class="msg" style="background:#fff3cd;border-left:4px solid #FFC107"><b>💛 భక్తుడు: ${m.msg}</b><br><small class="small">📅 ${m.time} ${m.village?(' | 🏡 '+m.village):''} ${m.phone?(' | 📞 '+m.phone):''}</small><br><button class="msgBtn" style="background:#2196F3" onclick="selectReply(${idx})">↩️ దీనికి రిప్లై</button><button class="msgBtn" style="background:#E53935" onclick="deleteOneMsg(${idx})">🗑️ ఈ మెసేజ్ డిలీట్</button></div>`;
+    return '<div class="msg" style="background:#fff3cd;border-left:4px solid #FFC107"><b>💛 భక్తుడు: '+escHtml(m.msg)+'</b><br><small class="small">📅 '+escHtml(m.time)+(m.village?(' | 🏡 '+escHtml(m.village)):'')+(m.phone?(' | 📞 '+escHtml(m.phone)):'')+'</small><br><button class="msgBtn" style="background:#2196F3" onclick="selectReply('+idx+')">↩️ దీనికి రిప్లై</button><button class="msgBtn" style="background:#E53935" onclick="deleteOneMsg('+idx+')">🗑️ ఈ మెసేజ్ డిలీట్</button></div>';
   }).join('');
 }
 function selectReply(idx){
@@ -247,19 +267,22 @@ async function sendReply(){
   if(blk.includes(code)){ if(!confirm('ఈ వ్యక్తి బ్లాక్ లో ఉన్నారు - అయినా రిప్లై పంపాలా? ముందు Unblock చేయండి!')) return; }
   let full=txt;
   if(selectedReply) full='[Reply to: '+selectedReply.msg.slice(0,80)+'] '+txt;
-  await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'ADMIN_REPLY_'+code+':'+full});
+  let t=new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true});
+  let m={userCode:code,userName:'మీరు',msg:full,time:t,from:'admin',ts:Date.now()};
+  await fbSaveMsg(m);
+  try{ await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'ADMIN_REPLY_'+code+':'+full}); }catch(e){}
   document.getElementById('replyText').value='';
   clearReplyTo();
-  let t=new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true});
-  allMsgs.push({userCode:code,userName:'మీరు',msg:full,time:t,from:'admin'});
+  allMsgs.push(m);
   showUser();
-  alert('✅ రిప్లై పంపించారు!');
+  alert('✅ రిప్లై పంపించారు! Firebase లో దాచాను!');
 }
 async function deleteOneMsg(idx){
   let m=window._curMine[idx]; if(!m||m.from!=='user') return;
   if(!confirm('ఈ ఒక్క మెసేజ్ డిలీట్ చేయాలా?\n\n"'+m.msg.slice(0,60)+'"')) return;
   let id=msgId(m);
   let del=getDeleted(); if(!del.includes(id)) del.push(id); saveDeleted(del);
+  let o={}; o['deleted/'+encodeURIComponent(id).replace(/\./g,'%2E')]=true; await fbPatch('/state',o);
   try{ await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'ADMIN_DELETE_'+m.userCode+':'+id}); }catch(e){}
   allMsgs=allMsgs.filter(x=>!(x.from==='user'&&msgId(x)===id));
   alert('✅ ఈ మెసేజ్ డిలీట్ చేసారు!');
@@ -270,12 +293,14 @@ async function blockUser(){
   if(!code) return;
   if(!confirm('🚫 ఈ భక్తుడిని టోటల్ గా బ్లాక్ చేయాలా?\nఇంక వీళ్ళ మెసేజ్ లు మీకు రావు!')) return;
   let blk=getBlocked(); if(!blk.includes(code)) blk.push(code); saveBlocked(blk);
+  let o={}; o['blocked/'+code]=true; await fbPatch('/state',o);
   try{ await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'ADMIN_BLOCK_'+code+':blocked'}); }catch(e){}
   alert('🚫 బ్లాక్ చేసారు!');
   loadAll();
 }
 async function unblockUser(code){
   let blk=getBlocked().filter(c=>c!==code); saveBlocked(blk);
+  let o={}; o['blocked/'+code]=false; await fbPatch('/state',o);
   try{ await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'ADMIN_UNBLOCK_'+code+':unblocked'}); }catch(e){}
   alert('✅ Unblock చేసారు! ఇప్పుడు వాళ్ళు మళ్ళీ మెసేజ్ పంపొచ్చు!');
   loadAll();
