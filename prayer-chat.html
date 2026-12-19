@@ -70,6 +70,43 @@ body{margin:0;font-family:sans-serif;background:#ECE5DD;padding-bottom:140px}
 </div>
 <script>
 const TOPIC='ms2-prayer-chat-2026';
+/* ===== Firebase: బ్లాక్ / క్లియర్ / OPEN-CLOSE అందరికీ ఆన్‌లైన్‌లో ===== */
+const FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/prayerChat';
+function fbKey(n){ return encodeURIComponent(String(n||'')).replace(/\./g,'%2E'); }
+async function fbPatch(path,obj){ try{ await fetch(FB+path+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}); }catch(e){} }
+async function fbPut(path,val){ try{ await fetch(FB+path+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(val)}); }catch(e){} }
+function getClearAt(){ return parseInt(localStorage.getItem('ms_prayer_clear_at')||'0'); }
+function getDeletedIds(){ try{return JSON.parse(localStorage.getItem('ms_prayer_deleted_ids')||'[]');}catch(e){return [];} }
+async function pollFB(){
+  try{
+    let r=await fetch(FB+'/state.json?v='+Date.now()); if(!r.ok) return;
+    let st=await r.json(); if(!st) return;
+    if(typeof st.open!=='undefined'){
+      let v=st.open?'1':'0';
+      if(localStorage.getItem('ms_prayer_open')!==v){ localStorage.setItem('ms_prayer_open',v); if(v==='0'){ setHands([]); setSpeaker(''); } updateGroupUI(); }
+    }
+    if(st.clearAt && st.clearAt>getClearAt()){
+      localStorage.setItem('ms_prayer_clear_at',String(st.clearAt));
+      localStorage.setItem('ms_prayer_local',JSON.stringify([]));
+      renderMsgs();
+    }
+    if(st.blocked){
+      let names=Object.keys(st.blocked).filter(k=>st.blocked[k]).map(k=>{ try{return decodeURIComponent(k);}catch(e){return k;} });
+      if(JSON.stringify(names.sort())!==JSON.stringify(getBlocked().slice().sort())){ setBlocked(names); renderMsgs(); }
+    } else if(st.blocked===null && getBlocked().length && st.blockedTouched){
+      setBlocked([]); renderMsgs();
+    }
+    if(st.deleted){
+      let ids=Object.keys(st.deleted).filter(k=>st.deleted[k]);
+      localStorage.setItem('ms_prayer_deleted_ids',JSON.stringify(ids));
+      let a=loadLocal(); let na=a.filter(x=>!ids.includes(x.id));
+      if(na.length!==a.length){ localStorage.setItem('ms_prayer_local',JSON.stringify(na)); renderMsgs(); }
+    }
+    if(typeof st.speaker!=='undefined' && getSpeaker()!==(st.speaker||'')){
+      setSpeaker(st.speaker||''); updateSpeakerUI();
+    }
+  }catch(e){}
+}
 let IS_ADMIN = localStorage.getItem('ms_prayer_admin')==='1';
 function getSeen(){ try{ return new Set(JSON.parse(localStorage.getItem('ms_prayer_seen')||'[]')); }catch(e){ return new Set(); } }
 function saveSeen(s){ try{ localStorage.setItem('ms_prayer_seen', JSON.stringify(Array.from(s).slice(-300))); }catch(e){} }
@@ -85,9 +122,10 @@ function isBlockedName(n){ return getBlocked().includes(n); }
 function getSpeaker(){ return localStorage.getItem('ms_prayer_speaker')||''; }
 function setSpeaker(n){ localStorage.setItem('ms_prayer_speaker',n||''); }
 function canRecord(){ if(IS_ADMIN) return true; if(!canSpeak()) return false; let s=getSpeaker(); if(!s) return false; return s===myName(); }
-function renderBlockedList(){ let el=document.getElementById('blockedList'); if(!el) return; let b=getBlocked(); if(!IS_ADMIN){ el.innerHTML=''; return; } if(!b.length){ el.innerHTML='<small style="color:#666">🚫 Block చేసిన వారు ఎవరూ లేరు</small>'; return; } el.innerHTML='<b>🚫 Block చేసిన వారు:</b><br>'+b.map(n=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee"><span>'+n+'</span><button type="button" onclick="unblockUser(\''+n.replace(/'/g,"\\'")+'\')" style="background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px">✅ Unblock</button></div>').join(''); }
-async function blockUser(name){ if(!IS_ADMIN) return; if(!confirm('🚫 '+name+' గారిని Block చేయాలా?')) return; let b=getBlocked(); if(!b.includes(name)){ b.push(name); setBlocked(b); } try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_BLOCK|'+name+'|'+Date.now()});}catch(e){} renderMsgs(); toast('🚫 '+name+' Block!'); }
-async function unblockUser(name){ if(!IS_ADMIN) return; setBlocked(getBlocked().filter(x=>x!==name)); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_UNBLOCK|'+name+'|'+Date.now()});}catch(e){} renderMsgs(); toast('✅ '+name+' Unblock!'); }
+function renderBlockedList(){ let el=document.getElementById('blockedList'); if(!el) return; let b=getBlocked(); if(!IS_ADMIN){ el.innerHTML=''; return; } if(!b.length){ el.innerHTML='<small style="color:#666">🚫 Block చేసిన వారు ఎవరూ లేరు</small>'; return; } el.innerHTML='<b>🚫 Block చేసిన వారు:</b><br>'+b.map((n,i)=>'<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #eee"><span>'+n+'</span><button type="button" onclick="unblockByIndex('+i+')" style="background:#25D366;color:#fff;border:none;padding:8px 14px;border-radius:20px;width:auto">✅ Unblock</button></div>').join(''); }
+function unblockByIndex(i){ let n=getBlocked()[i]; if(n) unblockUser(n); }
+async function blockUser(name){ if(!IS_ADMIN) return; if(!confirm('🚫 '+name+' గారిని Block చేయాలా?')) return; let b=getBlocked(); if(!b.includes(name)){ b.push(name); setBlocked(b); } let o={blockedTouched:true}; o['blocked/'+fbKey(name)]=true; await fbPatch('/state',o); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_BLOCK|'+name+'|'+Date.now()});}catch(e){} renderMsgs(); toast('🚫 '+name+' Block! అందరికీ పని చేస్తుంది!'); }
+async function unblockUser(name){ if(!IS_ADMIN) return; setBlocked(getBlocked().filter(x=>x!==name)); let o={blockedTouched:true}; o['blocked/'+fbKey(name)]=false; await fbPatch('/state',o); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_UNBLOCK|'+name+'|'+Date.now()});}catch(e){} renderMsgs(); toast('✅ '+name+' Unblock!'); }
 function unlockPastor(){
   if(IS_ADMIN){ toast('👑 మీరు ఆల్రెడీ పాస్టర్!'); return; }
   let code = prompt('👑 పాస్టర్ కోడ్ చెప్పండి:');
@@ -135,38 +173,53 @@ function renderHandQueue(){
 }
 function saveAdminAction(state){ localStorage.setItem('ms_prayer_last_action', Math.floor(Date.now()/1000).toString()); localStorage.setItem('ms_prayer_last_action_state', state); }
 async function openGroup(){
+  if(!IS_ADMIN) return;
   localStorage.setItem('ms_prayer_open','1'); saveAdminAction('1');
+  await fbPatch('/state',{open:true});
   updateGroupUI();
   toast('✅ 🟢 OPEN అయ్యింది! అందరికీ LIVE!');
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_OPEN|OPEN|'+Date.now()});}catch(e){}
 }
 async function closeGroup(){
+  if(!IS_ADMIN) return;
   localStorage.setItem('ms_prayer_open','0'); saveAdminAction('0');
   setHands([]); setSpeaker('');
+  await fbPatch('/state',{open:false,speaker:''});
   updateGroupUI();
-  toast('🔴 CLOSE అయ్యింది! అందరికీ CLOSE! ఒక్కసారే - మళ్ళీ నొక్కొద్దు!');
+  toast('🔴 CLOSE అయ్యింది! అందరికీ CLOSE!');
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_CLOSE|CLOSE|'+Date.now()});}catch(e){}
 }
-async function stopSpeaker(){ setHands([]); setSpeaker(''); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_STOP||'+Date.now()});}catch(e){} updateSpeakerUI(); }
-async function clearChatAdmin(){ if(!confirm('🧹 చాట్ అంతా క్లియర్ చేయాలా?')) return; localStorage.setItem('ms_prayer_local',JSON.stringify([])); localStorage.setItem('ms_prayer_seen',JSON.stringify([])); seenIds=new Set(); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_CLEAR||'+Date.now()});}catch(e){} renderMsgs(); toast('🧹 క్లియర్!'); }
+async function stopSpeaker(){ if(!IS_ADMIN) return; setHands([]); setSpeaker(''); await fbPatch('/state',{speaker:''}); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_STOP||'+Date.now()});}catch(e){} updateSpeakerUI(); }
+async function clearChatAdmin(){
+  if(!IS_ADMIN) return;
+  if(!confirm('🧹 చాట్ అంతా క్లియర్ చేయాలా? అందరి మొబైల్‌లో పోతుంది!')) return;
+  let now=Date.now();
+  localStorage.setItem('ms_prayer_clear_at',String(now));
+  localStorage.setItem('ms_prayer_local',JSON.stringify([]));
+  await fbPatch('/state',{clearAt:now});
+  try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_CLEAR||'+now});}catch(e){}
+  renderMsgs(); toast('🧹 క్లియర్! అందరికీ పోయింది!');
+}
 async function raiseHand(){
   let me=myName(); if(isBlockedName(me)){ toast('🚫 మీరు Block అయ్యారు!'); return; } if(!canSpeak()){ toast('🔴 CLOSE లో ఉంది!'); return; }
   let h=getHands(); if(!h.includes(me)){ h.push(me); setHands(h); }
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_HAND|'+me+'|'+Date.now()});}catch(e){}
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER|'+me+'||✋ హ్యాండ్ రైస్ చేశారు|HAND_'+Date.now()+'_'+Math.random().toString(36).slice(2,5)+'|0'});}catch(e){}
-  toast('✋ హ్యాండ్ రైస్ చేశారు! పాస్టర్ OK కోసం ఆగండి! ఎన్నిసార్లైనా చేయొచ్చు!');
+  toast('✋ హ్యాండ్ రైస్ చేశారు! పాస్టర్ OK కోసం ఆగండి!');
 }
 async function approveHandByIndex(i){
   let hands=getHands(); let name=hands[i]; if(!name) return;
   setHands(hands.filter((_,j)=>j!==i)); setSpeaker(name);
+  await fbPatch('/state',{speaker:name});
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_APPROVE|'+name+'|'+Date.now()});}catch(e){}
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER|పాస్టర్||✅ '+name+' గారికి ఓకే - మాట్లాడండి!|APPROVE_'+Date.now()+'_'+Math.random().toString(36).slice(2,5)+'|1'});}catch(e){}
-  updateSpeakerUI(); renderMsgs(); toast('✅ '+name+' కి ఓకే ఇచ్చారు! ఇప్పుడు వాళ్ళు మాత్రమే రికార్డ్ చేయగలరు!');
+  updateSpeakerUI(); renderMsgs(); toast('✅ '+name+' కి ఓకే ఇచ్చారు!');
 }
 async function approveMsgByIndex(i){
   let a=loadLocal(); let m=a[i]; if(!m) return;
   let name=m.name;
   setHands(getHands().filter(x=>x!==name)); setSpeaker(name);
+  await fbPatch('/state',{speaker:name});
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_APPROVE|'+name+'|'+Date.now()});}catch(e){}
   try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER|పాస్టర్||✅ '+name+' గారికి ఓకే - మాట్లాడండి!|APPROVE_'+Date.now()+'_'+Math.random().toString(36).slice(2,5)+'|1'});}catch(e){}
   updateSpeakerUI(); renderMsgs(); toast('✅ '+name+' కి ఓకే ఇచ్చారు!');
@@ -175,61 +228,64 @@ async function rejectHandByIndex(i){ let hands=getHands(); setHands(hands.filter
 function toggleEmoji(){ let b=document.getElementById('emojiBox'); b.style.display=b.style.display==='block'?'none':'block'; }
 function addEmoji(e){ let t=document.getElementById('txt'); if(t.disabled) return; t.value+=' '+e+' '; t.focus(); }
 function loadLocal(){ try{return JSON.parse(localStorage.getItem('ms_prayer_local')||'[]');}catch(e){return [];} }
+function escHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function renderMsgs(){
-  let a=loadLocal().filter(m=>!isBlockedName(m.name));
-  document.getElementById('msgs').innerHTML=a.map((m,i)=>{
+  let delIds=getDeletedIds();
+  let a=loadLocal().filter(m=>!isBlockedName(m.name)&&!delIds.includes(m.id));
+  document.getElementById('msgs').innerHTML=a.map((m)=>{
+    let realIdx=loadLocal().findIndex(x=>x.id===m.id);
     let isAdmin=m.isAdmin===true; let isHand=m.msg&&m.msg.includes('హ్యాండ్ రైస్');
     let cls='msg '+(isAdmin?'admin':(m.name===myName()?'me':''))+(isHand?' handMsg':'');
-    let label=isAdmin?'👑 '+m.name+' (అడ్మిన్)':'🙏 '+m.name;
+    let label=isAdmin?'👑 '+escHtml(m.name)+' (అడ్మిన్)':'🙏 '+escHtml(m.name);
     let audioHtml=m.audio?'<audio controls src="'+m.audio+'"></audio>':'';
-    let textHtml=m.msg?'<div>'+m.msg+'</div>':'';
-    let delHtml=IS_ADMIN?'<br><button type="button" class="delBtn" onclick="deleteOneMsgByIndex('+i+')">🗑️ డిలీట్</button>':'';
-    let blockHtml=(IS_ADMIN&&!isAdmin)?'<button type="button" class="blockBtn" onclick="blockUserByIndex('+i+')">🚫 Block</button>':'';
-    let okHtml=(IS_ADMIN&&isHand)?'<br><button type="button" class="okBtn" onclick="approveMsgByIndex('+i+')">✅ ఓకే - మాట్లాడనివ్వు</button>':'';
+    let textHtml=m.msg?'<div>'+escHtml(m.msg)+'</div>':'';
+    let delHtml=IS_ADMIN?'<br><button type="button" class="delBtn" onclick="deleteOneMsgByIndex('+realIdx+')">🗑️ డిలీట్</button>':'';
+    let blockHtml=(IS_ADMIN&&!isAdmin)?'<button type="button" class="blockBtn" onclick="blockUserByIndex('+realIdx+')">🚫 Block</button>':'';
+    let okHtml=(IS_ADMIN&&isHand)?'<br><button type="button" class="okBtn" onclick="approveMsgByIndex('+realIdx+')">✅ ఓకే - మాట్లాడనివ్వు</button>':'';
     return '<div class="'+cls+'"><span class="name">'+label+'</span>'+textHtml+audioHtml+delHtml+blockHtml+okHtml+'</div>';
   }).join('');
   window.scrollTo(0,document.body.scrollHeight);
 }
 function blockUserByIndex(i){ let a=loadLocal(); let m=a[i]; if(m) blockUser(m.name); }
-async function deleteOneMsgByIndex(i){ if(!IS_ADMIN) return; if(!confirm('🗑️ డిలీట్ చేయాలా?')) return; let a=loadLocal(); let id=a[i]&&a[i].id; a.splice(i,1); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_DEL|'+id+'|'+Date.now()});}catch(e){} }
-async function sendMsg(){ if(isBlockedName(myName())){ toast('🚫 మీరు Block అయ్యారు!'); return; } if(!canSpeak()){ toast('🔴 CLOSE లో ఉంది!'); return; } let t=document.getElementById('txt'); let msg=t.value.trim(); if(!msg) return; let m={name:myName(),msg:msg,isAdmin:IS_ADMIN,id:'M'+Date.now()+'_'+Math.random().toString(36).slice(2,6)}; let a=loadLocal(); a.push(m); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER|'+m.name+'||'+m.msg+'|'+m.id+'|'+(IS_ADMIN?'1':'0')});}catch(e){} t.value=''; renderMsgs(); toast('✅ పంపించారు! ఎన్నిసార్లైనా పంపొచ్చు!'); }
+async function deleteOneMsgByIndex(i){ if(!IS_ADMIN) return; if(!confirm('🗑️ డిలీట్ చేయాలా? అందరికీ పోతుంది!')) return; let a=loadLocal(); let id=a[i]&&a[i].id; a.splice(i,1); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); if(id){ let o={}; o['deleted/'+id]=true; await fbPatch('/state',o); } try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER_DEL|'+id+'|'+Date.now()});}catch(e){} }
+async function sendMsg(){ if(isBlockedName(myName())){ toast('🚫 మీరు Block అయ్యారు!'); return; } if(!canSpeak()){ toast('🔴 CLOSE లో ఉంది!'); return; } let t=document.getElementById('txt'); let msg=t.value.trim(); if(!msg) return; let m={name:myName(),msg:msg,isAdmin:IS_ADMIN,id:'M'+Date.now()+'_'+Math.random().toString(36).slice(2,6),tm:Date.now()}; let a=loadLocal(); a.push(m); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'PRAYER|'+m.name+'||'+m.msg+'|'+m.id+'|'+(IS_ADMIN?'1':'0')});}catch(e){} t.value=''; renderMsgs(); toast('✅ పంపించారు!'); }
 document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
 let mediaRecorder=null,audioChunks=[],recInterval=null,recLeft=30,recStream=null,isRecording=false;
 async function toggleRecord(){ if(isRecording){ stopRecording(); return; } if(isBlockedName(myName())){ toast('🚫 మీరు Block అయ్యారు!'); return; } if(!canSpeak()){ toast('🔴 CLOSE లో ఉంది!'); return; } if(!canRecord()){ toast('✋ ముందు Hand Raise చేయండి - పాస్టర్ OK చేస్తేనే రికార్డ్!'); return; } try{ recStream=await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){ toast('⚠️ మైక్ కి Allow నొక్కండి!'); return; } audioChunks=[]; recLeft=30; isRecording=true; document.getElementById('recBox').style.display='block'; document.getElementById('recTimer').innerText='30'; document.getElementById('voiceBtn').style.background='#E53935'; document.getElementById('voiceBtn').textContent='🔴'; try{ mediaRecorder=new MediaRecorder(recStream,{audioBitsPerSecond:16000}); }catch(e){ mediaRecorder=new MediaRecorder(recStream); } mediaRecorder.ondataavailable=e=>{ if(e.data.size>0) audioChunks.push(e.data); }; mediaRecorder.onstop=()=>{ sendVoice(); }; mediaRecorder.start(); recInterval=setInterval(()=>{ recLeft--; document.getElementById('recTimer').innerText=recLeft; if(recLeft<=0) stopRecording(); },1000); }
 function stopRecording(){ if(!isRecording) return; clearInterval(recInterval); isRecording=false; document.getElementById('recBox').style.display='none'; document.getElementById('voiceBtn').style.background='#075E54'; document.getElementById('voiceBtn').textContent='🎙️'; if(mediaRecorder&&mediaRecorder.state!=='inactive') mediaRecorder.stop(); if(recStream) recStream.getTracks().forEach(t=>t.stop()); }
-async function sendVoice(){ if(!audioChunks.length) return; let blob=new Blob(audioChunks,{type:'audio/webm'}); let reader=new FileReader(); reader.onload=async ()=>{ let dataUrl=reader.result; let m={name:myName(),msg:'🎙️ వాయిస్ ప్రార్థన',audio:dataUrl,isAdmin:IS_ADMIN,id:'V'+Date.now()+'_'+Math.random().toString(36).slice(2,6)}; let a=loadLocal(); a.push(m); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); toast('✅ 🎙️ వాయిస్ పంపించారు! ఎన్నిసార్లైనా చేయొచ్చు!'); let base64=dataUrl.split(',')[1]||''; let CHUNK=8000; let total=Math.ceil(base64.length/CHUNK); for(let i=0;i<total;i++){ let part=base64.slice(i*CHUNK,(i+1)*CHUNK); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'VOICE_CHUNK|'+m.id+'|'+i+'|'+total+'|'+m.name+'|'+(IS_ADMIN?'1':'0')+'|'+part});}catch(e){} await new Promise(r=>setTimeout(r,200)); } }; reader.readAsDataURL(blob); }
+async function sendVoice(){ if(!audioChunks.length) return; let blob=new Blob(audioChunks,{type:'audio/webm'}); let reader=new FileReader(); reader.onload=async ()=>{ let dataUrl=reader.result; let m={name:myName(),msg:'🎙️ వాయిస్ ప్రార్థన',audio:dataUrl,isAdmin:IS_ADMIN,id:'V'+Date.now()+'_'+Math.random().toString(36).slice(2,6),tm:Date.now()}; let a=loadLocal(); a.push(m); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); toast('✅ 🎙️ వాయిస్ పంపించారు!'); let base64=dataUrl.split(',')[1]||''; let CHUNK=8000; let total=Math.ceil(base64.length/CHUNK); for(let i=0;i<total;i++){ let part=base64.slice(i*CHUNK,(i+1)*CHUNK); try{await fetch('https://ntfy.sh/'+TOPIC,{method:'POST',body:'VOICE_CHUNK|'+m.id+'|'+i+'|'+total+'|'+m.name+'|'+(IS_ADMIN?'1':'0')+'|'+part});}catch(e){} await new Promise(r=>setTimeout(r,200)); } }; reader.readAsDataURL(blob); }
 let voiceParts={};
 async function poll(){
+  await pollFB();
   try{
     let r=await fetch('https://ntfy.sh/'+TOPIC+'/json?since=all&poll=1');
     let txt=await r.text(); let a=loadLocal(); let ch=false;
+    let clearAt=getClearAt(); let delIds=getDeletedIds();
     let allLines=txt.split('\n').filter(Boolean);
-    let localActionTime=parseInt(localStorage.getItem('ms_prayer_last_action')||'0');
-    let lastState=null; let lastStateTime=-1; let lastSpeaker=null; let lastSpeakerTime=-1; let lastStopTime=-1;
+    let lastStopTime=-1;
+    for(let l of allLines){ try{ let j=JSON.parse(l); if(!j.message) continue; let tm=j.time||0; if(j.message.startsWith('PRAYER_STOP|')||j.message.startsWith('PRAYER_CLOSE|')){ if(tm>lastStopTime) lastStopTime=tm; } }catch(e){} }
     let allHands=[];
-    for(let l of allLines){ try{ let j=JSON.parse(l); if(!j.message) continue; let tm=j.time||0; if(tm<=localActionTime) continue; if((j.message.startsWith('PRAYER_OPEN|')||j.message.startsWith('PRAYER_LIVE|')) && tm>=lastStateTime){ lastState='1'; lastStateTime=tm; } if(j.message.startsWith('PRAYER_CLOSE|') && tm>=lastStateTime){ lastState='0'; lastStateTime=tm; } if(j.message.startsWith('PRAYER_APPROVE|') && tm>=lastSpeakerTime){ lastSpeaker=j.message.split('|')[1]; lastSpeakerTime=tm; } if((j.message.startsWith('PRAYER_STOP|')||j.message.startsWith('PRAYER_CLOSE|')) && tm>=lastSpeakerTime){ lastSpeaker=''; lastSpeakerTime=tm; } if(j.message.startsWith('PRAYER_STOP|')||j.message.startsWith('PRAYER_CLOSE|')){ if(tm>lastStopTime) lastStopTime=tm; } }catch(e){} }
-    if(lastState!==null){ if(localStorage.getItem('ms_prayer_open')!==lastState){ localStorage.setItem('ms_prayer_open',lastState); if(lastState==='0'){ setHands([]); setSpeaker(''); } } updateGroupUI(); }
-    if(lastSpeaker!==null && getSpeaker()!==lastSpeaker){ setSpeaker(lastSpeaker); if(lastSpeaker){ setHands(getHands().filter(x=>x!==lastSpeaker)); } updateSpeakerUI(); }
-    for(let l of allLines){ try{ let j=JSON.parse(l); if(!j.message) continue; let tm=j.time||0; if(j.message.startsWith('PRAYER_HAND|')){ let n=j.message.split('|')[1]; if(n && tm>lastStopTime && n!==getSpeaker() && !allHands.includes(n)) allHands.push(n); } if(j.message.startsWith('PRAYER|')){ let p=j.message.split('|'); let mm={name:p[1],msg:p[3],id:p[4]||('P'+j.time),isAdmin:p[5]==='1',tm:tm}; if(mm.msg && mm.msg!=='undefined' && mm.msg!==''){ if(mm.msg.includes('హ్యాండ్ రైస్') && tm>lastStopTime && mm.name!==getSpeaker() && !allHands.includes(mm.name)) allHands.push(mm.name); } } }catch(e){} }
+    for(let l of allLines){ try{ let j=JSON.parse(l); if(!j.message) continue; let tm=j.time||0; if(tm*1000<=clearAt) continue; if(j.message.startsWith('PRAYER_HAND|')){ let n=j.message.split('|')[1]; if(n && tm>lastStopTime && n!==getSpeaker() && !allHands.includes(n)) allHands.push(n); } if(j.message.startsWith('PRAYER|')){ let p=j.message.split('|'); if(p[3] && p[3].includes('హ్యాండ్ రైస్') && tm>lastStopTime && p[1]!==getSpeaker() && !allHands.includes(p[1])) allHands.push(p[1]); } }catch(e){} }
     if(allHands.length){ let cur=getHands(); let merged=cur.slice(); allHands.forEach(n=>{ if(!merged.includes(n)) merged.push(n); }); if(merged.length!==cur.length){ setHands(merged); if(IS_ADMIN) renderHandQueue(); } }
     let lines=allLines.slice(-80);
     for(let l of lines){
       try{
         let j=JSON.parse(l); if(!j.message) continue;
+        let tmMs=(j.time||0)*1000;
+        if(tmMs<=clearAt) continue;
         let key=j.id+'|'+j.message; if(seenIds.has(key)) continue; seenIds.add(key); saveSeen(seenIds);
         if(j.message.startsWith('PRAYER_OPEN|')||j.message.startsWith('PRAYER_LIVE|')||j.message.startsWith('PRAYER_CLOSE|')){ continue; }
-        if(j.message.startsWith('PRAYER_CLEAR|')){ localStorage.setItem('ms_prayer_local',JSON.stringify([])); renderMsgs(); continue; }
-        if(j.message.startsWith('PRAYER_DEL|')){ let delId=j.message.split('|')[1]; let na=loadLocal().filter(x=>x.id!==delId); localStorage.setItem('ms_prayer_local',JSON.stringify(na)); renderMsgs(); continue; }
-        if(j.message.startsWith('PRAYER_BLOCK|')){ let n=j.message.split('|')[1]; let b=getBlocked(); if(n&&!b.includes(n)){ b.push(n); setBlocked(b); } renderMsgs(); continue; }
-        if(j.message.startsWith('PRAYER_UNBLOCK|')){ let n=j.message.split('|')[1]; setBlocked(getBlocked().filter(x=>x!==n)); renderMsgs(); continue; }
-        if(j.message.startsWith('PRAYER_APPROVE|')){ let n=j.message.split('|')[1]; if(n){ setSpeaker(n); if(!IS_ADMIN){ setHands(getHands().filter(x=>x!==n)); } } updateSpeakerUI(); continue; }
+        if(j.message.startsWith('PRAYER_CLEAR|')){ continue; }
+        if(j.message.startsWith('PRAYER_DEL|')){ let delId=j.message.split('|')[1]; let na=loadLocal().filter(x=>x.id!==delId); localStorage.setItem('ms_prayer_local',JSON.stringify(na)); a=na; renderMsgs(); continue; }
+        if(j.message.startsWith('PRAYER_BLOCK|')||j.message.startsWith('PRAYER_UNBLOCK|')){ continue; }
+        if(j.message.startsWith('PRAYER_APPROVE|')){ continue; }
         if(j.message.startsWith('PRAYER_HAND|')){ let n=j.message.split('|')[1]; let h=getHands(); if(n&&!h.includes(n)){ h.push(n); setHands(h); } updateSpeakerUI(); if(IS_ADMIN) toast('✋ '+n+' హ్యాండ్ రైస్!'); continue; }
-        if(j.message.startsWith('PRAYER_STOP|')){ setHands([]); setSpeaker(''); updateSpeakerUI(); continue; }
-        if(j.message.startsWith('VOICE_CHUNK|')){ let p=j.message.split('|'); let vid=p[1], idx=parseInt(p[2]), total=parseInt(p[3]), vname=p[4], vadmin=p[5]==='1'; let part=p.slice(6).join('|'); if(isBlockedName(vname)) continue; if(!voiceParts[vid]) voiceParts[vid]={parts:[],total:total,name:vname,isAdmin:vadmin}; voiceParts[vid].parts[idx]=part; let got=voiceParts[vid].parts.filter(Boolean).length; if(got>=total){ let full=voiceParts[vid].parts.join(''); let dataUrl='data:audio/webm;base64,'+full; if(!a.some(x=>x.id===vid)){ a.push({name:vname,msg:'🎙️ వాయిస్ ప్రార్థన',audio:dataUrl,isAdmin:vadmin,id:vid}); ch=true; } delete voiceParts[vid]; } continue; }
-        if(j.message.startsWith('PRAYER|')){ let p=j.message.split('|'); let m={name:p[1],msg:p[3],id:p[4]||('P'+j.time),isAdmin:p[5]==='1'}; if(!m.msg||m.msg==='undefined'||m.msg==='') continue; if(isBlockedName(m.name)) continue; if(m.msg.includes('హ్యాండ్ రైస్')){ let h=getHands(); if(m.name&&!h.includes(m.name)){ h.push(m.name); setHands(h); updateSpeakerUI(); } } if(!a.some(x=>x.id===m.id)){ a.push(m); ch=true; } }
+        if(j.message.startsWith('PRAYER_STOP|')){ continue; }
+        if(j.message.startsWith('VOICE_CHUNK|')){ let p=j.message.split('|'); let vid=p[1], idx=parseInt(p[2]), total=parseInt(p[3]), vname=p[4], vadmin=p[5]==='1'; let part=p.slice(6).join('|'); if(isBlockedName(vname)||delIds.includes(vid)) continue; if(!voiceParts[vid]) voiceParts[vid]={parts:[],total:total,name:vname,isAdmin:vadmin}; voiceParts[vid].parts[idx]=part; let got=voiceParts[vid].parts.filter(Boolean).length; if(got>=total){ let full=voiceParts[vid].parts.join(''); let dataUrl='data:audio/webm;base64,'+full; if(!a.some(x=>x.id===vid)){ a.push({name:vname,msg:'🎙️ వాయిస్ ప్రార్థన',audio:dataUrl,isAdmin:vadmin,id:vid,tm:tmMs}); ch=true; } delete voiceParts[vid]; } continue; }
+        if(j.message.startsWith('PRAYER|')){ let p=j.message.split('|'); let m={name:p[1],msg:p[3],id:p[4]||('P'+j.time),isAdmin:p[5]==='1',tm:tmMs}; if(!m.msg||m.msg==='undefined'||m.msg==='') continue; if(isBlockedName(m.name)||delIds.includes(m.id)) continue; if(m.msg.includes('హ్యాండ్ రైస్')){ let h=getHands(); if(m.name&&!h.includes(m.name)){ h.push(m.name); setHands(h); updateSpeakerUI(); } } if(!a.some(x=>x.id===m.id)){ a.push(m); ch=true; } }
       }catch(e){}
     }
-    if(ch){ localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); }
+    if(ch){ a.sort((x,y)=>(x.tm||0)-(y.tm||0)); localStorage.setItem('ms_prayer_local',JSON.stringify(a)); renderMsgs(); }
   }catch(e){}
 }
 applyAdminUI(); updateGroupUI(); renderMsgs(); poll(); setInterval(poll,2000);
