@@ -247,7 +247,7 @@ body{padding-bottom:20px;padding-top:112px !important;background:#FFFFFF !import
 </div>
 <div id="page-more" class="page">
 <div style="text-align:center"><button class="install-btn" id="installBtn">📲 యాప్ గా ఇన్స్టాల్ చేసుకోండి</button><p id="installHint" style="font-size:13px;color:#666;padding:0 15px">యాప్ బటన్ నొక్కితే ఫోన్ లో యాప్ లాగా వస్తుంది</p><a href="https://ms2biblemission-bit.github.io/bm-bible/" target="_blank" style="display:block;background:#7A0C1D;color:#fff;border:none;padding:14px 20px;border-radius:10px;font-size:19px;margin:15px auto;cursor:pointer;width:calc(100% - 24px);text-decoration:none">📖 BM Bible Install చేయండి</a></div>
-<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>Google Pay / PhonePe / Paytm</small></div></div>
+<div class="section qr-box"><h3>🙏 మా సేవ అభివృద్ధికై</h3><img src="IMG-20260824-WA0007.jpg" style="width:100%;height:auto;padding:0;border-radius:12px;border:2px solid #C5D3EA;margin-bottom:12px" alt="Mahima Sannidhi Banner"><img src="IMG-20261106-WA0037.jpg" style="width:220px;max-width:100%;height:auto" alt="Ms2 Bible Mission - QR"><p>Ms2 Bible Mission</p><div class="upi-box"><b>UPI ID:</b><br>BHARATPE2K0L0O8B5G13643@unitype<br><small>【entity-Google Pay¦canonical_name=Google Pay】 / 【entity-PhonePe¦canonical_name=PhonePe】 / 【entity-Paytm¦canonical_name=Paytm】</small></div></div>
 <div class="notif-mini">🔔 నోటిఫికేషన్ కావాలా?<button onclick="askNotif()">🔔 ఆన్ చేయండి</button><div id="notifStatus" style="font-size:11px;color:#065F46;margin-top:4px"></div></div>
 <div class="site-link">🌐 <b>మన సైట్ లింక్</b><br><a href="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html">https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html</a><br><button onclick="shareAnyPage()">📤 షేర్ చేయండి</button></div>
 </div>
@@ -317,17 +317,20 @@ if(await sosIsBlocked()){document.getElementById('blockedBanner').style.display=
 var name=(document.getElementById('chatName').value.trim()||'భక్తుడు').replace(/\|/g,' ');
 var village=document.getElementById('chatVillage').value.trim().replace(/\|/g,' ');
 var phone=document.getElementById('chatPhone').value.trim().replace(/\|/g,' ');
-var msg=document.getElementById('chatText').value.trim();if(!msg)return;
+var msg=document.getElementById('chatText').value.trim();if(!msg){alert('మెసేజ్ రాయండి అండీ');return;}
 localStorage.setItem('ms_chat_name',name);localStorage.setItem('ms_chat_village',village);localStorage.setItem('ms_chat_phone',phone);
 var code=myUserCode();
 var time=new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true});
 var m={userCode:code,userName:name,village:village,phone:phone,msg:msg,time:time,from:'user',ts:Date.now()};
-var id=fbHash(code+'|'+time+'|'+msg+'|user');
-try{await fetch(SOS_FB+'/messages/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});}catch(e){}
+var id='m'+Date.now()+'_'+Math.random().toString(36).slice(2,8);
+try{
+var r=await fetch(SOS_FB+'/messages/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});
+if(!r.ok){alert('❌ Firebase ఆపేసింది అండీ - ఈ ఫోటో పంపండి');return;}
+}catch(e){alert('❌ ఇంటర్నెట్ లేదు అండీ - ఇంటర్నెట్ ఆన్ చేసి మళ్ళీ పంపండి');return;}
 try{await fetch('https://ntfy.sh/ms2-mahima-sannidhi-chat-2026',{method:'POST',body:'USER_MSG_'+code+'|'+name+'|'+village+'|'+phone+'|'+msg.replace(/\|/g,' ')+'|'+time});}catch(e){}
 document.getElementById('chatText').value='';
 await loadSosMsgs();
-alert('✅ పంపించారు! అడ్మిన్ కి వెళ్ళింది!');
+alert('✅ పంపించారు! Admin SOS లో చూడండి!');
 }
 var installBtn=document.getElementById('installBtn');
 if(installBtn){installBtn.onclick=function(){doCoverInstall();};}
