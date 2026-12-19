@@ -58,14 +58,12 @@ let deferredPrompt=null; window.addEventListener('beforeinstallprompt',(e)=>{ e.
 function installAppUniversal(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then((r)=>{ if(r.outcome==='accepted'){ alert("🙏 యాప్ ఇన్‌స్టాల్ అయింది"); } deferredPrompt=null; }); } else { alert("📲 Android: ⋮ > Add to Home Screen\niPhone: Share > Add to Home Screen"); } }
 let allSongs=[]; let curFolder=""; let curList=[]; let curSongIndex=0;
 let colors=["#FF9800","#2E7D32","#2196F3","#9C27B0","#E91E63","#009688","#FF5722","#673AB7"];
-// ===== డబల్ క్లియర్ + డిలీట్ - ఇదొక్కటే కొత్తది =====
 function normTitle(t){ let s=String(t||'').toLowerCase().trim().replace(/\s+/g,' '); s=s.replace(/^(this is|this is the day)+/,'this is the day'); return s.replace(/[^a-z0-9\u0c00-\u0c7f]/g,''); }
 function cleanDupes(list){
   let map={}; list.forEach(function(s){
     if(!s||!s.title) return;
     if(!s.content && s.lyrics) s.content=s.lyrics;
     if(!s.content && s.desc) s.content=s.desc;
-    // This isThis is the day లాంటి డబల్ Title ని క్లియర్ చేయడం
     if(s.title && s.title.indexOf('This isThis is')>=0) s.title='This is the day';
     let k=normTitle(s.title);
     if(!map[k]) map[k]=s;
@@ -78,32 +76,26 @@ async function load(){
   let fromLocal=[]; let fromAdmin=[];
   try{ fromLocal=JSON.parse(localStorage.getItem('ms_songs')||'[]'); }catch(e){}
   try{ fromAdmin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]'); }catch(e){}
-  // డబల్ ఉంటే ఒక్కటే ఉంచడం
   allSongs=cleanDupes([...fromAdmin, ...fromLocal, ...fromServer]);
   try{ localStorage.setItem('ms_songs', JSON.stringify(allSongs)); }catch(e){}
   showFolders();
 }
-// డిలీట్ - 3 చోట్ల నుండి పోయేలా
 function deleteSong(i){
   let s=allSongs[i]; if(!s) return;
   if(!confirm('🗑️ "'+(s.title||'పాట')+'" - డిలీట్ చేయాలా?')) return;
   let key=normTitle(s.title);
-  // 1. Deleted List లో పెట్టడం - మళ్ళీ రాకుండా
   let del=[]; try{ del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]'); }catch(e){}
   if(del.indexOf(key)===-1) del.push(key);
   try{ localStorage.setItem('bmms_deleted_songs', JSON.stringify(del)); }catch(e){}
-  // 2. 3 చోట్ల నుండి తీసేయడం
   ['bmms_admin_songs','ms_songs'].forEach(function(k){
     try{ let arr=JSON.parse(localStorage.getItem(k)||'[]'); arr=arr.filter(function(x){ return normTitle(x.title)!==key; }); localStorage.setItem(k, JSON.stringify(arr)); }catch(e){}
   });
   try{ let c=JSON.parse(localStorage.getItem('cache_songs.json')||'[]'); c=c.filter(function(x){ return normTitle(x.title)!==key; }); localStorage.setItem('cache_songs.json', JSON.stringify(c)); }catch(e){}
   allSongs=allSongs.filter(function(x){ return normTitle(x.title)!==key; });
   try{ localStorage.setItem('ms_songs', JSON.stringify(allSongs)); }catch(e){}
-  // 3. వేరే ఫోన్లకు కూడా Delete వెళ్ళేలా
   try{ fetch('https://ntfy.sh/bmms-sync-all-2026',{method:'POST',body:'BMMS_DEL_SONG|'+Date.now()+'|'+encodeURIComponent(s.title||'')}); }catch(e){}
   closeSong(); showFolders(); alert('✅ డిలీట్ అయ్యింది!');
 }
-// Delete మెసేజ్ వస్తే - ఆ పాటని తీసేయడం
 function applyDeletedFilter(){
   try{ let del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]'); if(!del.length) return; allSongs=allSongs.filter(function(x){ return del.indexOf(normTitle(x.title))===-1; }); }catch(e){}
 }
@@ -157,7 +149,6 @@ load();
 })();
 </script>
 <script>
-/* FIX మాత్రమే - 159 -> 162 - మిస్ అయిన 3 పాటలు తిరిగి తెచ్చే ఫిక్స్ - ఏదీ తీయలేదు */
 (function(){
   async function bmmsRecoverMissingSongs(){
     try{
@@ -204,7 +195,6 @@ load();
 })();
 </script>
 <script>
-/* EDIT చేసిన పాట కూడా Main లో మారే ఫిక్స్ - ఒక్కటే కలిపాను, ఏదీ తీయలేదు */
 (function(){
   async function bmmsEditSync(){
     try{
@@ -242,6 +232,38 @@ load();
   }
   setTimeout(bmmsEditSync,2000);
   setInterval(bmmsEditSync,10000);
+})();
+</script>
+<script>
+/* ===== యాడ్ చేసింది ఇదొక్కటే: Firebase నుండి అందరి పాటలు తెచ్చుకోవడం ===== */
+(function(){
+  var FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/';
+  async function pullSongsFB(){
+    try{
+      var remote=[];
+      var urls=[FB+'sync/bmms_songs.json',FB+'songs.json'];
+      for(var i=0;i<urls.length;i++){
+        try{
+          var r=await fetch(urls[i]+'?v='+Date.now());
+          if(!r.ok) continue;
+          var data=await r.json();
+          if(data&&data.length) remote=remote.concat(data);
+        }catch(e){}
+      }
+      if(!remote.length) return;
+      var del=[]; try{del=JSON.parse(localStorage.getItem('bmms_deleted_songs')||'[]');}catch(e){}
+      remote=remote.filter(function(s){return s&&s.title&&del.indexOf(normTitle(s.title))===-1;});
+      remote.forEach(function(s){ if(!s.content&&s.desc) s.content=s.desc; });
+      var admin=[]; try{admin=JSON.parse(localStorage.getItem('bmms_admin_songs')||'[]');}catch(e){}
+      var before=cleanDupes(admin).length;
+      var merged=cleanDupes(remote.concat(admin));
+      try{localStorage.setItem('bmms_admin_songs',JSON.stringify(merged));}catch(e){}
+      try{localStorage.setItem('ms_songs',JSON.stringify(merged));}catch(e){}
+      if(merged.length!==before||merged.length!==allSongs.length){ try{load();}catch(e){} }
+    }catch(e){}
+  }
+  setTimeout(pullSongsFB,1000);
+  setInterval(pullSongsFB,15000);
 })();
 </script>
 </body>
