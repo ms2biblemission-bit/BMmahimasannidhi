@@ -8,31 +8,28 @@
 *{box-sizing:border-box}
 body{font-family:system-ui,sans-serif;margin:0;background:#E8F5E9;padding-bottom:80px}
 .header{background:#0B3D2E;color:#fff;padding:14px 10px;text-align:center;border-radius:0 0 22px 22px}
-.header a{color:#FFE082;text-decoration:none;font-weight:bold;font-size:14px}
+.header a{color:#A5D6A7;text-decoration:none;font-weight:bold;font-size:14px}
 .header h2{margin:4px 0;font-size:23px;line-height:1.3}
 .wrap{padding:10px;max-width:650px;margin:auto}
-.top{background:#FFF8E1;border:2px solid #FFD54F;border-radius:14px;padding:10px;text-align:center;font-weight:bold;color:#0B3D2E}
-/* ⭐ పక్కకి swipe */
+.top{background:#E8F5E9;border:2px solid #2E7D32;border-radius:14px;padding:10px;text-align:center;font-weight:bold;color:#0B3D2E}
 #cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:10px 2px 14px;scroll-behavior:smooth}
 #cal::-webkit-scrollbar{display:none}
 .slide{min-width:100%;max-width:100%;flex-shrink:0;scroll-snap-align:center}
-/* ⭐ 1వ పేజీ - ఈ రోజు పెద్దగా */
 .today-card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px #0002;text-align:center}
 .today-card .big-green{background:#0B3D2E;color:#fff;border-radius:16px;padding:30px 10px}
 .today-card .big-green .num{font-size:90px;font-weight:900;line-height:1}
-.today-card .big-green .mon{font-size:24px;font-weight:bold;color:#FFE082;margin-top:6px}
+.today-card .big-green .mon{font-size:24px;font-weight:bold;color:#A5D6A7;margin-top:6px}
 .today-card .big-green .day{font-size:16px;opacity:.9;margin-top:4px}
-.today-card .verse{font-size:14px;margin-top:12px;background:#FFF8E1;border:1px solid #FFD54F;padding:10px;border-radius:12px;line-height:1.7;color:#333}
-/* ⭐ 2వ పేజీ నుండి - నెల మొత్తం */
+.today-card .verse{font-size:14px;margin-top:12px;background:#E8F5E9;border:1px solid #2E7D32;padding:10px;border-radius:12px;line-height:1.7;color:#333}
 .month{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0002}
 .month h3{margin:2px 0 10px;color:#fff;font-size:22px;text-align:center;background:#FF9800;padding:10px;border-radius:12px}
-.month.current h3{background:#FF9800}
 table{width:100%;border-collapse:collapse;font-size:16px;text-align:center}
 th{color:#0B3D2E;padding:7px 2px;font-size:15px} td{padding:7px 2px}
 .sun{color:#C62828;font-weight:bold}
 .today{background:#FF9800;color:#fff !important;border-radius:50%;font-weight:bold}
-.imp{background:#FFF8E1;border:1px solid #FFD54F;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:1.8}
-.maha{background:gold;color:#3E2723;font-weight:bold;padding:2px 8px;border-radius:20px;display:inline-block}
+.imp{background:#E8F5E9;border:1px solid #2E7D32;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:2}
+.chr{background:#0B3D2E;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
+.maha{background:#1565C0;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
 .nav-row{display:flex;gap:10px;margin:0 10px}
 .nav-row button{flex:1;background:#0B3D2E;color:#fff;border:none;padding:13px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 .nav-row button:active{background:#FF9800}
@@ -49,7 +46,7 @@ th{color:#0B3D2E;padding:7px 2px;font-size:15px} td{padding:7px 2px}
 <div>📅 2026 - 2029</div>
 </div>
 <div class="wrap">
-<div class="top">✝️ 2026 - 2029 | 3 సంవత్సరాలు - ఒకే చోట</div>
+<div class="top">✝️ ఆకుపచ్చ = క్రిస్టియన్ స్పెషల్ డే | 🔵 నీలం = మహా సభలు</div>
 <div class="hint">👈 👉 సైడ్ కి జరపండి - నెక్స్ట్ నెల వస్తుంది</div>
 <div id="cal"></div>
 <div class="nav-row">
@@ -75,49 +72,83 @@ function getEaster(y){
   return new Date(y,month-1,day);
 }
 function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x;}
-function fmt(d){let m=["జన","ఫిబ్ర","మార్చి","ఏప్రి","మే","జూన్","జూలై","ఆగ","సెప్","అక్టో","నవం","డిసెం"];return m[d.getMonth()]+" "+d.getDate();}
+let MON=["జన","ఫిబ్ర","మార్చి","ఏప్రి","మే","జూన్","జూలై","ఆగ","సెప్","అక్టో","నవం","డిసెం"];
 function getHolidays(y,m){
+  let e=[];
+  function add(mm,dd,label,type){ e.push({m:mm,d:dd,label:label,type:type||''}); }
+  function addDate(dt,label,type){ add(dt.getMonth(),dt.getDate(),label,type); }
   let easter=getEaster(y);
-  let lent=addDays(easter,-46), palm=addDays(easter,-7), maundy=addDays(easter,-3), goodFri=addDays(easter,-2), asc=addDays(easter,39), pent=addDays(easter,49);
   let christmas=new Date(y,11,25); let adv=new Date(christmas); while(adv.getDay()!==0) adv.setDate(adv.getDate()-1); adv.setDate(adv.getDate()-21);
-  let all=[];
-  if(m===0){
-    all.push("• జన 1 : నూతన సంవత్సరం","• జన 26 : గణతంత్ర దినోత్సవం");
-    if(y===2027) all.push("<span class='maha'>జన 24, 25, 26 : మహా సభలు</span>");
-    if(y===2028) all.push("<span class='maha'>మహా సభలు : త్వరలో ప్రకటిస్తాము</span>");
-    if(y===2029) all.push("<span class='maha'>మహా సభలు : త్వరలో ప్రకటిస్తాము</span>");
-  }
-  if(m===1 && lent.getMonth()===1) all.push("• "+fmt(lent)+" : లెంట్ డేస్ ప్రారంభం");
-  if(m===2 && lent.getMonth()===2) all.push("• "+fmt(lent)+" : లెంట్ డేస్ ప్రారంభం");
-  if(m===2 && palm.getMonth()===2) all.push("• "+fmt(palm)+" : పామ్ సండే");
-  if(m===3 && palm.getMonth()===3) all.push("• "+fmt(palm)+" : పామ్ సండే");
-  if(m===3){ if(maundy.getMonth()===3) all.push("• "+fmt(maundy)+" : పరిశుద్ధ గురువారం"); if(goodFri.getMonth()===3) all.push("• "+fmt(goodFri)+" : గుడ్ ఫ్రైడే"); if(easter.getMonth()===3) all.push("• "+fmt(easter)+" : ఈస్టర్ - పునరుత్థాన దినం"); all.push("• ఏప్రి 14 : అంబేద్కర్ జయంతి"); }
-  if(m===4){ if(maundy.getMonth()===4) all.push("• "+fmt(maundy)+" : పరిశుద్ధ గురువారం"); if(goodFri.getMonth()===4) all.push("• "+fmt(goodFri)+" : గుడ్ ఫ్రైడే"); if(easter.getMonth()===4) all.push("• "+fmt(easter)+" : ఈస్టర్ - పునరుత్థాన దినం"); all.push("• మే 1 : మే డే"); if(asc.getMonth()===4) all.push("• "+fmt(asc)+" : ఆరోహణ దినం"); if(pent.getMonth()===4) all.push("• "+fmt(pent)+" : పెంతెకొస్తు"); }
-  if(m===5){ if(asc.getMonth()===5) all.push("• "+fmt(asc)+" : ఆరోహణ దినం"); if(pent.getMonth()===5) all.push("• "+fmt(pent)+" : పెంతెకొస్తు"); all.push("• జూన్ 21 : ఫాదర్స్ డే"); }
-  if(m===6) all.push("• జూలై 26 : కార్గిల్ విజయ్ దివస్");
-  if(m===7) all.push("• ఆగ 15 : స్వాతంత్ర్య దినోత్సవం","• ఆగ 15 : మరియ తల్లి ఆరోహణ","• ఆగ 29 : తెలుగు భాషా దినోత్సవం");
-  if(m===8) all.push("• సెప్ 5 : ఉపాధ్యాయ దినోత్సవం");
-  if(m===9) all.push("• అక్టో 2 : గాంధీ జయంతి");
-  if(m===10) all.push("• నవం 1 : సకల పరిశుద్ధుల దినం","• నవం 14 : బాలల దినోత్సవం","• "+fmt(adv)+" : ఆగమన కాలం ప్రారంభం");
-  if(m===11) all.push("• డిసెం 25 : క్రిస్మస్ - యేసు జననం","• డిసెం 31 : సంవత్సరాంత కృతజ్ఞతా ప్రార్థన");
-  return all.join("<br>");
+  // ✝️ క్రిస్టియన్ స్పెషల్ డేస్ - అన్ని సంఘాలు
+  add(0,1,"✝️ నూతన సంవత్సరం - ప్రార్థన","chr");
+  add(0,6,"✝️ ఎపిఫనీ - జ్ఞానులు యేసును దర్శించిన దినం","chr");
+  addDate(addDays(easter,-46),"✝️ లెంట్ డేస్ ప్రారంభం (భస్మ బుధవారం)","chr");
+  addDate(addDays(easter,-7),"✝️ పామ్ సండే","chr");
+  addDate(addDays(easter,-3),"✝️ పరిశుద్ధ గురువారం","chr");
+  addDate(addDays(easter,-2),"✝️ గుడ్ ఫ్రైడే","chr");
+  addDate(addDays(easter,-1),"✝️ పరిశుద్ధ శనివారం","chr");
+  addDate(easter,"✝️ ఈస్టర్ - పునరుత్థాన దినం","chr");
+  addDate(addDays(easter,39),"✝️ ఆరోహణ దినం","chr");
+  addDate(addDays(easter,49),"✝️ పెంతెకొస్తు - పరిశుద్ధాత్మ దినం","chr");
+  addDate(addDays(easter,56),"✝️ త్రిత్వ ఆదివారం","chr");
+  addDate(addDays(easter,60),"✝️ కార్పస్ క్రిస్టి","chr");
+  add(7,15,"✝️ మరియ తల్లి ఆరోహణ","chr");
+  add(9,31,"✝️ సంస్కరణ దినం (కొన్ని సంఘాలు)","chr");
+  add(10,1,"✝️ సకల పరిశుద్ధుల దినం","chr");
+  add(10,2,"✝️ మృతుల దినం","chr");
+  addDate(adv,"✝️ ఆగమన కాలం ప్రారంభం","chr");
+  add(11,8,"✝️ మరియ తల్లి పండుగ","chr");
+  add(11,24,"✝️ క్రిస్మస్ ఈవ్","chr");
+  add(11,25,"✝️ క్రిస్మస్ - యేసు జననం","chr");
+  add(11,31,"✝️ సంవత్సరాంత కృతజ్ఞతా ప్రార్థన","chr");
+  // 🔵 మహా సభలు
+  if(y===2027){ add(0,24,"🔵 మహా సభలు - 1వ రోజు","maha"); add(0,25,"🔵 మహా సభలు - 2వ రోజు","maha"); add(0,26,"🔵 మహా సభలు - 3వ రోజు","maha"); }
+  if(y===2028) add(0,1,"🔵 మహా సభలు : త్వరలో ప్రకటిస్తాము","maha");
+  if(y===2029) add(0,1,"🔵 మహా సభలు : త్వరలో ప్రకటిస్తాము","maha");
+  // సాధారణ సెలవులు - ప్రతి సంవత్సరం
+  add(0,26,"గణతంత్ర దినోత్సవం");
+  add(3,14,"అంబేద్కర్ జయంతి");
+  add(4,1,"మే డే");
+  add(6,26,"కార్గిల్ విజయ్ దివస్");
+  add(7,15,"స్వాతంత్ర్య దినోత్సవం");
+  add(7,29,"తెలుగు భాషా దినోత్సవం");
+  add(8,5,"ఉపాధ్యాయ దినోత్సవం");
+  add(9,2,"గాంధీ జయంతి");
+  add(10,14,"బాలల దినోత్సవం");
+  // సాధారణ పండగలు - సంవత్సరం వారీగా (* = చంద్రుణ్ణి చూసి మారవచ్చు)
+  let fest={
+    2026:[[11,25,"క్రిస్మస్ సెలవు"]],
+    2027:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[2,6,"మహాశివరాత్రి"],[2,10,"రంజాన్ *"],[2,22,"హోలీ"],[3,7,"ఉగాది"],[3,15,"శ్రీరామ నవమి"],[4,17,"బక్రీద్ *"],[5,16,"మొహర్రం *"],[8,4,"వినాయక చవితి"],[9,9,"దసరా - విజయదశమి"],[9,29,"దీపావళి"]],
+    2028:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[1,26,"మహాశివరాత్రి *"],[1,27,"రంజాన్ *"],[2,11,"హోలీ"],[2,27,"ఉగాది *"],[3,3,"శ్రీరామ నవమి"],[4,5,"బక్రీద్ *"],[5,4,"మొహర్రం *"],[7,24,"వినాయక చవితి *"],[8,27,"దసరా - విజయదశమి"],[9,17,"దీపావళి"]],
+    2029:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[1,13,"మహాశివరాత్రి *"],[1,16,"రంజాన్ *"],[2,1,"హోలీ"],[3,15,"ఉగాది *"],[3,22,"శ్రీరామ నవమి *"],[3,24,"బక్రీద్ *"],[4,24,"మొహర్రం *"],[8,12,"వినాయక చవితి *"],[9,16,"దసరా - విజయదశమి"],[10,5,"దీపావళి"]]
+  };
+  (fest[y]||[]).forEach(f=>add(f[0],f[1],f[2]));
+  let list=e.filter(x=>x.m===m).sort((a,b)=>a.d-b.d);
+  if(!list.length) return "• ఈ నెలలో ప్రత్యేక దినాలు లేవు";
+  return list.map(x=>{
+    let t=MON[x.m]+" "+x.d+" : "+x.label;
+    if(x.type) return "<span class='"+x.type+"'>"+t+"</span>";
+    return "• "+t;
+  }).join("<br>")+"<br><small style='color:#666'>* గుర్తు ఉన్నవి చంద్రుణ్ణి చూసి ఒక రోజు మారవచ్చు</small>";
 }
 let today=new Date();
 let telMonths=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
 let telDays=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
 let box=document.getElementById('cal');
 let labels=["ఈ రోజు"];
-// ⭐ 1వ పేజీ - ఈ రోజు మాత్రమే పెద్దగా - రేపు 18, ఎల్లుండి 19 ఆటోమేటిక్
 let todayHTML='<div class="slide"><div class="today-card">';
 todayHTML+='<div style="font-size:15px;color:#666">📅 ఈ రోజు</div>';
 todayHTML+='<div class="big-green"><div class="num">'+today.getDate()+'</div><div class="mon">'+telMonths[today.getMonth()]+' '+today.getFullYear()+'</div><div class="day">'+telDays[today.getDay()]+'</div></div>';
-todayHTML+='<div class="verse">✝️ మరనాత - ప్రభువైన యేసు త్వరగా వచ్చుచున్నాడు 🙏<br>👈 👉 సైడ్ కి జరపండి - నవంబర్ నెల మొత్తం వస్తుంది</div>';
+todayHTML+='<div class="verse">✝️ మరనాత - ప్రభువైన యేసు త్వరగా వచ్చుచున్నాడు 🙏<br>👈 👉 సైడ్ కి జరపండి - ఈ నెల మొత్తం వస్తుంది</div>';
 todayHTML+='</div></div>';
 box.innerHTML=todayHTML;
-// ⭐ 2వ పేజీ నుండి - నెల మొత్తం
 let list=[];
-[10,11].forEach(m=>list.push([2026,m]));
-[2027,2028,2029].forEach(y=>{ for(let m=0;m<12;m++) list.push([y,m]); });
+let startY=today.getFullYear(), startM=today.getMonth();
+if(startY<2026){ startY=2026; startM=0; }
+for(let y=startY;y<=2029;y++){
+  let mFrom=(y===startY?startM:0);
+  for(let m=mFrom;m<12;m++) list.push([y,m]);
+}
 list.forEach(([y,m])=>{ box.innerHTML+=renderMonth(y,m); labels.push(telMonths[m]+" "+y); });
 function renderMonth(y,m){
   let days=new Date(y,m+1,0).getDate();
