@@ -26,17 +26,23 @@ body{font-family:system-ui,sans-serif;margin:0;background:#E8F5E9;padding-bottom
 .month h3{margin:2px 0 10px;color:#fff;font-size:22px;text-align:center;background:#FF9800;padding:10px;border-radius:12px}
 table{width:100%;border-collapse:collapse;font-size:18px;text-align:center}
 th{color:#0B3D2E;padding:7px 2px;font-size:15px;font-weight:900}
-td{padding:4px 1px;font-weight:800;color:#111}
-td span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:900}
+td{padding:4px 1px;font-weight:800;color:#111;cursor:pointer}
+td span{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:900}
 .sun span{background:#FFCDD2;color:#B71C1C}
 .chrday span{background:#0B3D2E;color:#fff}
 .holday span{background:#7B1FA2;color:#fff}
 .mahaday span{background:#1565C0;color:#fff}
 .today span{background:#FF9800;color:#fff;box-shadow:0 0 0 3px #0B3D2E}
+.sel span{box-shadow:0 0 0 3px #FF9800}
+.hasnote span::after{content:"";position:absolute;bottom:1px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#FF9800}
 .imp{background:#E8F5E9;border:1px solid #2E7D32;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:2}
 .chr{background:#0B3D2E;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
 .hol{background:#7B1FA2;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
 .maha{background:#1565C0;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
+.notebox{background:#FFF3E0;border:2px solid #FF9800;border-radius:12px;padding:10px;margin-top:10px}
+.notebox b{color:#0B3D2E;font-size:15px}
+.notebox textarea{width:100%;min-height:64px;margin-top:7px;border:1px solid #FFB74D;border-radius:10px;padding:9px;font-size:16px;font-family:inherit;resize:vertical}
+.notebox small{color:#666}
 .nav-row{display:flex;gap:10px;margin:0 10px}
 .nav-row button{flex:1;background:#0B3D2E;color:#fff;border:none;padding:13px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
 .nav-row button:active{background:#FF9800}
@@ -57,7 +63,8 @@ td span{display:inline-flex;align-items:center;justify-content:center;width:38px
 <span class="dot" style="background:#C62828"></span> ఆదివారం &nbsp;
 <span class="dot" style="background:#0B3D2E"></span> ✝️ క్రిస్టియన్ పండగ<br>
 <span class="dot" style="background:#7B1FA2"></span> నార్మల్ సెలవు &nbsp;
-<span class="dot" style="background:#1565C0"></span> మహా సభలు
+<span class="dot" style="background:#1565C0"></span> మహా సభలు<br>
+📝 తేదీ నొక్కి కింద నోట్ రాసుకోండి
 </div>
 <div class="hint">👈 👉 సైడ్ కి జరపండి - నెక్స్ట్ నెల వస్తుంది</div>
 <div id="cal"></div>
@@ -139,6 +146,24 @@ function getHolidays(y,m){
   return list.map(x=>"<span class='"+x.type+"'>"+MON[x.m]+" "+x.d+" : "+x.label+"</span>").join("<br>")
     +"<br><small style='color:#666'>* గుర్తు ఉన్నవి చంద్రుణ్ణి చూసి ఒక రోజు మారవచ్చు</small>";
 }
+// 📝 నోట్స్ - ఈ మొబైల్‌లోనే సేవ్
+let selDay={};
+function noteKey(y,m,d){ return "bm_cal_note_"+y+"-"+(m+1)+"-"+d; }
+function selectDate(y,m,d,el){
+  selDay[y+"-"+m]=d;
+  let slide=el.closest('.month');
+  slide.querySelectorAll('td.sel').forEach(t=>t.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('noteDate-'+y+'-'+m).textContent="📝 "+telMonths[m]+" "+d+", "+y+" నోట్:";
+  document.getElementById('noteText-'+y+'-'+m).value=localStorage.getItem(noteKey(y,m,d))||"";
+}
+function saveNote(y,m,ta){
+  let d=selDay[y+"-"+m]||1;
+  if(ta.value.trim()) localStorage.setItem(noteKey(y,m,d),ta.value);
+  else localStorage.removeItem(noteKey(y,m,d));
+  let cell=document.getElementById('cell-'+y+'-'+m+'-'+d);
+  if(cell) cell.classList.toggle('hasnote',!!ta.value.trim());
+}
 let today=new Date();
 let telMonths=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
 let telDays=["ఆదివారం","సోమవారం","మంగళవారం","బుధవారం","గురువారం","శుక్రవారం","శనివారం"];
@@ -158,6 +183,15 @@ for(let y=startY;y<=2029;y++){
   for(let m=mFrom;m<12;m++) list.push([y,m]);
 }
 list.forEach(([y,m])=>{ box.innerHTML+=renderMonth(y,m); labels.push(telMonths[m]+" "+y); });
+// మొదట ఈ రోజు / 1వ తేదీ నోట్ చూపించు
+list.forEach(([y,m])=>{
+  let d=(y===today.getFullYear()&&m===today.getMonth())?today.getDate():1;
+  selDay[y+"-"+m]=d;
+  let cell=document.getElementById('cell-'+y+'-'+m+'-'+d);
+  if(cell) cell.classList.add('sel');
+  let ta=document.getElementById('noteText-'+y+'-'+m);
+  if(ta) ta.value=localStorage.getItem(noteKey(y,m,d))||"";
+});
 function renderMonth(y,m){
   let days=new Date(y,m+1,0).getDate();
   let start=new Date(y,m,1).getDay();
@@ -166,6 +200,7 @@ function renderMonth(y,m){
   holidayList(y,m).forEach(x=>{
     if(!types[x.d] || rank[x.type]>rank[types[x.d]]) types[x.d]=x.type;
   });
+  let firstDay=(y===today.getFullYear()&&m===today.getMonth())?today.getDate():1;
   let h='<div class="slide"><div class="month"><h3>'+telMonths[m]+' '+y+'</h3><table><tr><th>ఆది</th><th>సోమ</th><th>మంగళ</th><th>బుధ</th><th>గురు</th><th>శుక్ర</th><th>శని</th></tr><tr>';
   for(let k=0;k<start;k++) h+='<td></td>';
   for(let day=1;day<=days;day++){
@@ -177,10 +212,15 @@ function renderMonth(y,m){
     else if(types[day]==='hol') cls='holday';
     else if(dow===0) cls='sun';
     if(isToday) cls+=' today';
-    h+='<td class="'+cls+'"><span>'+day+'</span></td>';
+    if(localStorage.getItem(noteKey(y,m,day))) cls+=' hasnote';
+    h+='<td id="cell-'+y+'-'+m+'-'+day+'" class="'+cls+'" onclick="selectDate('+y+','+m+','+day+',this)"><span>'+day+'</span></td>';
     if(dow==6 && day!=days) h+='</tr><tr>';
   }
-  h+='</tr></table><div class="imp"><b>📌 ముఖ్యమైన దినాలు :</b><br>'+getHolidays(y,m)+'</div></div></div>';
+  h+='</tr></table>';
+  h+='<div class="notebox"><b id="noteDate-'+y+'-'+m+'">📝 '+telMonths[m]+' '+firstDay+', '+y+' నోట్:</b>';
+  h+='<textarea id="noteText-'+y+'-'+m+'" placeholder="ఇక్కడ రాసుకోండి... ఉదా: ప్రార్థన, పుట్టినరోజు, మీటింగ్" oninput="saveNote('+y+','+m+',this)"></textarea>';
+  h+='<small>రాసింది ఆటోమేటిక్‌గా ఈ మొబైల్‌లోనే సేవ్ అవుతుంది ✅</small></div>';
+  h+='<div class="imp"><b>📌 ముఖ్యమైన దినాలు :</b><br>'+getHolidays(y,m)+'</div></div></div>';
   return h;
 }
 let calEl=document.getElementById('cal');
