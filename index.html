@@ -691,5 +691,37 @@ window.prayerSend=async function(){
 };
 })();
 </script>
+<script>
+/* లాస్ట్ అప్డేట్: posts నుండి */
+(function(){
+async function loadLast(){
+  var box=document.getElementById('todayUpdatesList');
+  if(!box) return;
+  try{
+    var r=await fetch('https://mahima-sannidhi-default-rtdb.firebaseio.com/posts.json?t='+Date.now());
+    var d=await r.json();
+    if(!d) return;
+    var list=Object.keys(d).map(function(k){return d[k];}).filter(function(p){
+      return p && (p.title||p.msg||p.message||p.desc);
+    }).filter(function(p){
+      var t=p.date?new Date(p.date).getTime():(p.ts||0);
+      return !t || t<=Date.now()+60000;
+    });
+    if(!list.length) return;
+    list.sort(function(a,b){
+      var ta=a.date?new Date(a.date).getTime():(a.ts||0);
+      var tb=b.date?new Date(b.date).getTime():(b.ts||0);
+      return tb-ta;
+    });
+    var p=list[0];
+    var title=String(p.title||'').replace(/</g,'&lt;');
+    var msg=String(p.msg||p.message||p.desc||p.text||'').replace(/</g,'&lt;');
+    box.innerHTML='<b style="font-size:18px">'+title+'</b><br><span style="font-size:17px">'+msg+' 🙏</span>';
+  }catch(e){}
+}
+loadLast();
+setInterval(loadLast,15000);
+})();
+</script>
 </body>
 </html>
