@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>💰 Sponsors - BM మహిమ సన్నిధి</title><meta name="theme-color" content="#0B3D2E">
-<style>body{font-family:sans-serif;background:#E8F5E9;margin:0;padding:10px;padding-bottom:80px} .box{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)} .btn{background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px 2px} .btn-call{background:#0B3D2E;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px 2px} .back{background:#0B3D2E;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block} .ad-card{background:#fff;border:2px solid #FFD54F;border-radius:16px;overflow:hidden;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)} .ad-card img{width:100%;display:block} .ad-body{padding:14px;text-align:center} .price-note{font-size:12px;color:#666;line-height:1.6} </style></head><body>
+<style>body{font-family:sans-serif;background:#E8F5E9;margin:0;padding:10px;padding-bottom:80px} .box{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)} .btn{background:#25D366;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px 2px} .btn-call{background:#0B3D2E;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block;margin:4px 2px} .back{background:#0B3D2E;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;display:inline-block} .ad-card{background:#fff;border:2px solid #4CAF50;border-radius:16px;overflow:hidden;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.1)} .ad-card img{width:100%;display:block} .ad-body{padding:14px;text-align:center} .price-note{font-size:12px;color:#666;line-height:1.6} </style></head><body>
 <div style="text-align:center"><b style="font-size:20px;color:#0B3D2E">🙏 BM మహిమ సన్నిధి</b><br><small>Online App - All India 🌐</small><h2>💰 మన స్పాన్సర్స్</h2><p>బైబిల్ + ప్రార్థన + వీడియోస్ చూసే వాళ్ళందరికీ - మీ వ్యాపారం కనిపిస్తుంది!</p></div>
 <div id="adsList" style="text-align:center;color:#666">🙏 యాడ్స్ లోడ్ అవుతున్నాయి...</div>
 
@@ -15,20 +15,37 @@
 <script>
 async function loadAds(){
   let box=document.getElementById('adsList');
-  try{
-    let r=await fetch('sponsors.json?v='+Date.now());
-    let ads=await r.json();
-    if(!ads.length){ box.innerHTML='📭 ఇంకా యాడ్స్ లేవు!'; return; }
-    box.innerHTML=ads.map(a=>{
-      let photo = a.photo ? `<img src="${a.photo}">` : `<div style="font-size:50px;padding:10px">${a.emoji||'🙏'}</div>`;
-      let wa = a.whatsapp ? `<a class="btn" href="https://wa.me/${a.whatsapp}?text=${encodeURIComponent('🙏 '+a.name+' - Details Kavali')}" target="_blank">💚 WhatsApp</a>` : '';
-      let call = a.phone ? `<a class="btn-call" href="tel:${a.phone}">📞 Call: ${a.phone}</a>` : '';
-      let mainLink = a.link ? `<br><a href="${a.link}" target="_blank" style="color:#0B3D2E;font-weight:bold;font-size:13px">👉 ${a.button||'చూడండి'}</a>` : '';
-      let photos2 = '';
-      if(a.photos && a.photos.length){ photos2 = a.photos.map(p=>`<img src="${p}" style="margin-top:6px">`).join(''); }
-      return `<div class="ad-card">${photo}${photos2}<div class="ad-body"><b style="font-size:17px;color:#0B3D2E">${a.name}</b><br><small style="white-space:pre-line;color:#555;line-height:1.6">${a.text||''}</small><br><div style="margin-top:8px">${wa} ${call} ${mainLink}</div></div></div>`;
-    }).join('');
-  }catch(e){ box.innerHTML='⚠️ sponsors.json లేదు! GitHub లో అప్లోడ్ చేయండి!'; }
+  let online=[], local=[];
+  try{ let r=await fetch('https://mahima-sannidhi-default-rtdb.firebaseio.com/sync/bmms_sponsors.json?v='+Date.now()); if(r.ok){ let j=await r.json(); if(Array.isArray(j)) online=j; } }catch(e){}
+  try{ let r2=await fetch('sponsors.json?v='+Date.now()); if(r2.ok){ let j2=await r2.json(); if(Array.isArray(j2)) local=j2; } }catch(e){}
+  let seen={}, ads=[];
+  online.concat(local).forEach(a=>{
+    if(!a||!(a.name||a.title)) return;
+    let name=a.name||a.title||"";
+    let k=name+"|"+(a.link||a.whatsapp||a.phone||"");
+    if(seen[k]) return; seen[k]=1;
+    ads.push({
+      name:name,
+      text:a.text||a.desc||a.msg||a.content||"",
+      photo:a.photo||a.img||a.image||"",
+      photos:a.photos||[],
+      emoji:a.emoji||"🙏",
+      whatsapp:a.whatsapp||"",
+      phone:a.phone||"",
+      link:a.link||a.url||"",
+      button:a.button||"చూడండి"
+    });
+  });
+  if(!ads.length){ box.innerHTML='📭 ఇంకా యాడ్స్ లేవు!'; return; }
+  box.innerHTML=ads.map(a=>{
+    let photo = a.photo ? `<img src="${a.photo}">` : `<div style="font-size:50px;padding:10px">${a.emoji}</div>`;
+    let wa = a.whatsapp ? `<a class="btn" href="https://wa.me/${a.whatsapp}?text=${encodeURIComponent('🙏 '+a.name+' - Details Kavali')}" target="_blank">💚 WhatsApp</a>` : '';
+    let call = a.phone ? `<a class="btn-call" href="tel:${a.phone}">📞 Call: ${a.phone}</a>` : '';
+    let mainLink = a.link ? `<br><a href="${a.link}" target="_blank" style="color:#0B3D2E;font-weight:bold;font-size:13px">👉 ${a.button}</a>` : '';
+    let photos2 = '';
+    if(a.photos && a.photos.length){ photos2 = a.photos.map(p=>`<img src="${p}" style="margin-top:6px">`).join(''); }
+    return `<div class="ad-card">${photo}${photos2}<div class="ad-body"><b style="font-size:17px;color:#0B3D2E">${a.name}</b><br><small style="white-space:pre-line;color:#555;line-height:1.6">${a.text}</small><br><div style="margin-top:8px">${wa} ${call} ${mainLink}</div></div></div>`;
+  }).join('');
 }
 loadAds();
 </script>
