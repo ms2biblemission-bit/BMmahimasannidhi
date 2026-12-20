@@ -9,7 +9,6 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#E8F5E9;margin:0;padding:0;padding-bottom:130px}
-/* ✅ వాయిస్ సొంత కలర్ - పింక్ 25% గ్లాస్ మాత్రమే */
 .header{background:linear-gradient(90deg, rgba(230,0,120,0.25), rgba(255,100,180,0.25) 50%, rgba(150,0,100,0.25));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#222;padding:14px 10px;text-align:center;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,0.8);box-shadow:0 2px 8px rgba(0,0,0,0.08)}
 .header img{width:58px;height:58px;border-radius:50%;border:3px solid white;object-fit:cover;background:white;flex-shrink:0}
 .box{background:white;margin:12px;padding:15px;border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,0.1);text-align:center}
@@ -31,7 +30,7 @@ audio{width:100%;margin-top:10px}
 <body>
 <div class="header"><img src="jesus.jpg" alt="యేసు"><div style="flex:1;text-align:center"><a href="index.html" style="color:#8B0050;text-decoration:none;font-weight:bold">⬅ హోమ్</a><div style="font-size:13px;opacity:.9;letter-spacing:1px;color:#8B0050;font-weight:bold">📖 బైబిల్ మిషన్</div><h2 style="margin:2px 0;font-size:24px;color:#222">మహిమ సన్నిధి</h2><div style="font-size:15px;font-weight:bold;margin-top:2px">🎤 వాయిస్ సందేశాలు</div><div style="font-size:12px;opacity:.9">మరనాత ✝️</div></div><img src="devadasu.jpg" alt="దేవదాసు"></div>
 
-<div style="background:#FFF8E1;border:2px solid #FFD54F;border-radius:16px;padding:12px;margin:12px;text-align:center">
+<div style="background:#FCE4EC;border:2px solid #F48FB1;border-radius:16px;padding:12px;margin:12px;text-align:center">
   <div style="font-weight:bold;color:#0B3D2E;font-size:17px">🙏 BM మహిమ సన్నిధి - వాయిస్</div>
   <div style="font-size:12px;color:#666;margin:3px 0 10px">వాయిస్ సందేశాలు వినండి - ఫ్రెండ్స్ కి షేర్ చేయండి</div>
   <div style="display:flex;gap:8px">
@@ -54,7 +53,6 @@ audio{width:100%;margin-top:10px}
 </nav>
 
 <script>
-// ✅ బ్యాక్ ఫిక్స్ - 1 బ్యాక్ = హోమ్, 2 బ్యాక్ = క్లోజ్
 document.querySelectorAll('a[href]').forEach(a=>{
   let h = a.getAttribute('href');
   if(!h) return;
@@ -98,21 +96,29 @@ function linkHTML(l){
 }
 async function loadVoices(){
   let box=document.getElementById('voiceList');
-  let list=[];
-  try{ let r=await fetch('voice.json?v='+Date.now()); if(r.ok) list=await r.json(); }catch(e){}
-  if(!list.length){
-    try{ let r2=await fetch('voices.json?v='+Date.now()); if(r2.ok) list=await r2.json(); }catch(e){}
+  let online=[], local=[];
+  try{ let r=await fetch('https://mahima-sannidhi-default-rtdb.firebaseio.com/sync/bmms_voice.json?v='+Date.now()); if(r.ok){ let j=await r.json(); if(Array.isArray(j)) online=j; } }catch(e){}
+  try{ let r=await fetch('voice.json?v='+Date.now()); if(r.ok){ let j=await r.json(); if(Array.isArray(j)) local=j; } }catch(e){}
+  if(!local.length){
+    try{ let r2=await fetch('voices.json?v='+Date.now()); if(r2.ok){ let j2=await r2.json(); if(Array.isArray(j2)) local=j2; } }catch(e){}
   }
-  if(!list || !list.length){
+  let seen={}, list=[];
+  online.concat(local).forEach(v=>{
+    if(!v||!(v.title||v.link||v.file)) return;
+    let k=(v.link||v.file||"")+"|"+(v.title||"");
+    if(seen[k]) return; seen[k]=1;
+    list.push({title:v.title||"",msg:v.msg||v.desc||v.content||"",img:v.img||v.image||v.photo||"",link:v.link||v.url||"",file:v.file||v.audio||"",date:v.date||""});
+  });
+  if(!list.length){
     box.innerHTML='<div class="box"><h3>🎤 త్వరలో వాయిస్ సందేశాలు వస్తాయి!</h3><p style="color:gray">దయచేసి కొద్దిసేపు వేచి ఉండండి 🙏</p></div>';
     return;
   }
   box.innerHTML=list.map((v,i)=>{
     let title=fixT(v.title||'');
-    let msg=fixT(v.msg||v.content||'');
-    let img=v.img||v.image||v.photo||"";
-    let link=v.link||v.url||v.file||"";
-    let audioFile=v.file||v.audio||"";
+    let msg=fixT(v.msg||'');
+    let img=v.img||"";
+    let link=v.link||v.file||"";
+    let audioFile=v.file||"";
     let audioSrc = audioFile || (link.match(/\.mp3|\.m4a|\.wav|drive\.google/i) ? link : "");
     let isYT = link.match(/(?:youtube\.com|youtu\.be|shorts\/)/);
     return `
