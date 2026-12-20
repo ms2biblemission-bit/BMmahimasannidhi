@@ -464,5 +464,149 @@ showPage(PAGES[next]);
 },{passive:true});
 })();
 </script>
+<script>
+/* ===== షెడ్యూల్ + లాస్ట్ అప్డేట్ Firebase నుండి ===== */
+(function(){
+var FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/';
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+/* 1) ప్రార్థన షెడ్యూల్ */
+async function loadSched(){
+  var paths=['prayerChat/state/schedule','prayerChat/schedule','prayerSchedule','sync/prayer_sched'];
+  for(var i=0;i<paths.length;i++){
+    try{
+      var r=await fetch(FB+paths[i]+'.json?v='+Date.now());
+      if(!r.ok)continue;
+      var t=await r.json();
+      if(t&&String(t).trim()){
+        var el=document.getElementById('prayerSchedShow');
+        if(el)el.textContent=String(t);
+        localStorage.setItem('bm_prayer_sched',String(t));
+        return;
+      }
+    }catch(e){}
+  }
+}
+
+/* 2) టైమ్ అయిన మెసేజ్ షెడ్యూల్ ని పోస్ట్ గా మార్చు */
+async function checkDue(){
+  try{
+    var r=await fetch(FB+'schedules.json?v='+Date.now());
+    var data=r.ok?await r.json():null;
+    if(!data)return;
+    var now=Date.now();
+    for(var id in data){
+      var s=data[id];
+      if(new Date(s.time).getTime()<=now){
+        var chk=await fetch(FB+'schedules/'+id+'.json?v='+Date.now());
+        if(!(await chk.json()))continue;
+        await fetch(FB+'schedules/'+id+'.json',{method:'DELETE'});
+        await fetch(FB+'posts.json',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({title:s.title,content:s.message,date:new Date().toLocaleDateString('en-GB'),time:Date.now()})});
+      }
+    }
+  }catch(e){}
+}
+
+/* 3) లాస్ట్ అప్డేట్ పెట్టెలో మెసేజ్ లు చూపించు */
+async function loadUpdates(){
+  var el=document.getElementById('todayUpdatesList');
+  if(!el)return;
+  try{
+    var r=await fetch(FB+'posts.json?v='+Date.now());
+    var data=r.ok?await r.json():null;
+    if(!data)return;
+    var arr=Array.isArray(data)?data:[STRIPPED]
+    arr=arr.filter(function(p){return p&&(p.title||p.content);});
+    if(!arr.length)return;
+    arr.sort(function(a,b){return (b.time||0)-(a.time||0);});
+    el.style.textAlign='left';
+    el.innerHTML=arr.slice(0,10).map(function(p){
+      return '<div style="background:#F4F7FC;border:1px solid #C5D3EA;border-radius:12px;padding:10px;margin-top:8px">'
+        +'<b style="color:#7A0C1D">'+esc(p.title)+'</b>'
+        +(p.date?'<br><small>'+esc(p.date)+'</small>':'')
+        +'<br>'+esc(p.content||p.desc||'')+'</div>';
+    }).join('');
+  }catch(e){}
+}
+
+async function runAll(){await checkDue();loadSched();loadUpdates();}
+runAll();
+setInterval(runAll,30000);
+})();
+</script>
+<script>
+/* ===== పుట్టినరోజు + వాయిస్ + ప్రార్థన OPEN/CLOSE అందరికీ ===== */
+(function(){
+var FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/';
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* 1) పుట్టినరోజులు అందరి నుండి */
+var bdaySeen=new Set();
+async function loadBdays(){
+  try{
+    var r=await fetch('https://ntfy.sh/ms2-bday-sync-2026/json?since=all&poll=1');
+    var txt=await r.text();
+    var list=[];try{list=JSON.parse(localStorage.getItem('bm_bdays')||'[]');}catch(e){}
+    var changed=false;
+    txt.split('\n').filter(Boolean).slice(-50).forEach(function(l){
+      try{
+        var j=JSON.parse(l);if(!j.message)return;
+        var k=j.id+'|'+j.message;if(bdaySeen.has(k))return;bdaySeen.add(k);
+        if(j.message.indexOf('BDAY_ADD_')===0){
+          var p=j.message.replace('BDAY_ADD_','').split('|');
+          var nm=decodeURIComponent(p[1]||''),ty=decodeURIComponent(p[2]||''),dt=p[3]||'';
+          if(nm&&dt&&!list.some(function(b){return b.name===nm&&b.date===dt;})){
+            list.push({name:nm,type:ty,date:dt});changed=true;
+          }
+        }
+        if(j.message.indexOf('BDAY_DEL_')===0){/* పేరు తెలియదు, అలాగే ఉంచుతాం */}
+      }catch(e){}
+    });
+    if(changed){
+      localStorage.setItem('bm_bdays',JSON.stringify(list));
+      if(window.showBdays)showBdays();
+    }
+  }catch(e){}
+}
+
+/* 2) వాయిస్ పాటలు అడ్మిన్ నుండి */
+async function loadVoice(){
+  var el=document.getElementById('voiceList');
+  if(!el)return;
+  try{
+    var r=await fetch(FB+'sync/bmms_voice.json?v='+Date.now());
+    var arr=r.ok?await r.json():null;
+    if(!arr||!arr.length)return;
+    el.innerHTML='<div style="margin-top:10px;text-align:left"><b style="color:#4A148C">🎤 వాయిస్ గ్యాలరీ</b>'
+      +arr.slice(0,10).map(function(x){
+        var link=x.link||x.url||x.audio||'';
+        return '<div style="background:#fff;border:1px solid #CE93D8;border-radius:12px;padding:10px;margin-top:8px">'
+          +'<b>'+esc(x.name?x.name+' - ':'')+esc(x.title)+'</b>'
+          +(x.desc?'<br><small>'+esc(x.desc)+'</small>':'')
+          +(link?'<br><a href="'+esc(link)+'" target="_blank" style="display:inline-block;background:#7B1FA2;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;margin-top:6px">▶️ వినండి</a>':'')
+          +'</div>';
+      }).join('')+'</div>';
+  }catch(e){}
+}
+
+/* 3) ప్రార్థన OPEN / CLOSE మళ్ళీ మళ్ళీ చూడు */
+async function loadPrayerState(){
+  try{
+    var r=await fetch(FB+'prayerChat/state/open.json?v='+Date.now());
+    if(!r.ok)return;
+    var open=await r.json();
+    var el=document.getElementById('prayerGroupStatus');
+    if(el)el.textContent=open?'🟢 LIVE - పాస్టర్ గారు ఆన్ లో ఉన్నారు!':'🔴 CLOSE - పాస్టర్ OPEN చేసే వరకు ఆగండి 🙏';
+    var cb=document.getElementById('prayerClosedBox');
+    if(cb)cb.style.display=open?'none':'block';
+  }catch(e){}
+}
+
+function runAll(){loadBdays();loadVoice();loadPrayerState();}
+runAll();
+setInterval(runAll,30000);
+})();
+</script>
 </body>
 </html>
