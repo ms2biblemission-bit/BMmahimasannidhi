@@ -608,5 +608,88 @@ runAll();
 setInterval(runAll,30000);
 })();
 </script>
+<script>
+/* ===== లాస్ట్ అప్డేట్ + ప్రార్థన పంపడం సరిచేత ===== */
+(function(){
+var FB='https://mahima-sannidhi-default-rtdb.firebaseio.com/';
+
+function esc(s){return String(s||'').replace(/</g,'&lt;');}
+
+function findBox(){
+  var all=document.querySelectorAll('div,section');
+  for(var i=0;i<all.length;i++){
+    if(all[i].children.length===0 && all[i].textContent.indexOf('లాస్ట్ అప్డేట్ వస్తోంది')>-1){
+      return all[i];
+    }
+  }
+  return null;
+}
+
+function collect(data,list){
+  if(!data) return;
+  if(Array.isArray(data)){ data.forEach(function(x){collect(x,list);}); return; }
+  if(typeof data==='object'){
+    if(data.title||data.message||data.text||data.body){
+      list.push({
+        title:data.title||'',
+        msg:data.message||data.text||data.body||'',
+        ts:data.ts||data.sentAt||data.time||data.date||0
+      });
+    }
+    Object.keys(data).forEach(function(k){collect(data[k],list);});
+  }
+}
+
+async function loadUpdate(){
+  var box=findBox();
+  if(!box) return;
+  var paths=['announcements','lastUpdate','updates','scheduledMessages','scheduleMessages','messageSchedule','schedule','messages'];
+  var list=[];
+  for(var i=0;i<paths.length;i++){
+    try{
+      var r=await fetch(FB+paths[i]+'.json?t='+Date.now());
+      var d=await r.json();
+      collect(d,list);
+    }catch(e){}
+  }
+  list=list.filter(function(x){return x.msg||x.title;});
+  if(!list.length) return;
+  list.sort(function(a,b){return new Date(b.ts)-new Date(a.ts);});
+  var top=list[0];
+  box.innerHTML='<b>'+esc(top.title)+'</b><br>'+esc(top.msg)+' 🙏';
+  box.style.textAlign='center';
+  box.style.fontSize='18px';
+  box.style.lineHeight='1.7';
+  box.style.padding='10px';
+}
+loadUpdate();
+setInterval(loadUpdate,15000);
+
+window.prayerSend=async function(){
+  var inp=document.getElementById('prayerInput');
+  if(!inp) return;
+  var msg=inp.value.trim();
+  if(!msg){alert('ప్రార్థన రాయండి అండీ');return;}
+  var name=localStorage.getItem('ms_chat_name')||'భక్తుడు';
+  var code=(window.myUserCode?myUserCode():'U'+Date.now());
+  var id='p'+Date.now()+'_'+Math.random().toString(36).slice(2,7);
+  var time=new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true});
+  try{
+    await fetch(FB+'prayerChat/messages/'+id+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id:id,code:code,name:name,text:msg,time:time,ts:Date.now(),showAll:false})});
+  }catch(e){}
+  try{
+    await fetch('https://ntfy.sh/ms2-prayer-chat-2026',{method:'POST',
+      body:'PRAYER_MSG_'+id+'|'+code+'|'+name.replace(/\|/g,' ')+'|0|'+msg.replace(/\|/g,' ')});
+  }catch(e){}
+  var area=document.getElementById('prayerMsgs');
+  if(area){
+    area.innerHTML+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 12px">🙏 '+esc(msg)+'<br><small>'+time+'</small></div>';
+  }
+  inp.value='';
+  alert('✅ ప్రార్థన పంపించారు! పాస్టర్ గారికి చేరుతుంది 🙏');
+};
+})();
+</script>
 </body>
 </html>
