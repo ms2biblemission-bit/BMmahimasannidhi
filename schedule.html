@@ -33,13 +33,20 @@ function saveSched(a){ localStorage.setItem('schedules', JSON.stringify(a)) }
 function getPosts(){ try{return JSON.parse(localStorage.getItem('posts')||'[]')}catch(e){return []} }
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
-// Firebase నుండి షెడ్యూల్స్ తెచ్చి, ఈ మొబైల్‌లో ఉన్నవాటితో కలుపు
+// Firebase తో సరిచూసుకో: కొత్తవి తెచ్చుకో, రద్దు అయినవి ఈ మొబైల్ నుండీ తీసేయి
 async function syncFromFirebase(){
   try{
     let r=await fetch(FB+'/schedules.json');
     let data=await r.json();
-    if(!data) return;
     let list=getSched();
+    if(!data){
+      // Firebase లో ఏమీ లేవు = అన్నీ రద్దు/పంపబడ్డాయి, fid ఉన్నవి తీసేయి
+      list=list.filter(x=>!x.fid);
+      saveSched(list);
+      return;
+    }
+    // Firebase లో లేని fid వాటిని తీసేయి (వేరే మొబైల్ లో రద్దు అయినవి)
+    list=list.filter(x=>!x.fid || data[x.fid]);
     Object.keys(data).forEach(id=>{
       let s=data[id];
       if(!list.some(x=>x.fid===id)) list.push({fid:id,title:s.title,message:s.message,time:s.time});
@@ -51,6 +58,7 @@ async function syncFromFirebase(){
 let sending=false;
 async function checkAndSendLate(){
   if(sending) return;
+  sending=true;
   await syncFromFirebase();
   let list=getSched();
   let now=new Date().getTime();
@@ -60,15 +68,19 @@ async function checkAndSendLate(){
   for(let s of list){
     let t=new Date(s.time).getTime();
     if(t<=now){
-      sending=true;
-      // ముందు Firebase షెడ్యూల్ తీసేయి - రెండు మొబైళ్లలో ఒకే మెసేజ్ రెండుసార్లు వెళ్ళకుండా
-      if(s.fid){ try{ await fetch(FB+'/schedules/'+s.fid+'.json',{method:'DELETE'}); }catch(e){} }
-      // అందరికీ - Firebase పోస్టుల్లోకి
+      // పంపే ముందు Firebase లో ఇంకా ఉందా చూడు - వేరే మొబైల్ పంపేసి ఉంటే మళ్ళీ పంపకు
+      if(s.fid){
+        try{
+          let chk=await fetch(FB+'/schedules/'+s.fid+'.json');
+          let still=await chk.json();
+          if(!still) continue;
+          await fetch(FB+'/schedules/'+s.fid+'.json',{method:'DELETE'});
+        }catch(e){}
+      }
       try{
         await fetch(FB+'/posts.json',{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({title:s.title,content:s.message,date:new Date().toLocaleDateString('en-GB'),time:Date.now()})});
       }catch(e){}
-      // ఈ మొబైల్‌లో కూడా - పాతది అలాగే
       posts.unshift({title:s.title,content:s.message,date:new Date().toLocaleDateString('en-GB')});
       sent++;
     } else {
@@ -80,6 +92,8 @@ async function checkAndSendLate(){
     saveSched(remaining);
     localStorage.setItem('lateSent',JSON.stringify({at:new Date().toISOString(),count:sent}));
     alert('✅ మరనాత! టైమ్ దాటిన '+sent+' మెసేజ్ లు - ఇప్పుడే అందరికీ పంపబడ్డాయి!');
+  } else {
+    saveSched(remaining.length?remaining:list.filter(s=>new Date(s.time).getTime()>now));
   }
   sending=false;
   render();
@@ -90,7 +104,6 @@ async function addSchedule(){
   let tm=document.getElementById('sTime').value;
   if(!t||!m||!tm){ alert('దయచేసి - అన్నీ నింపండి!'); return; }
   let item={title:t,message:m,time:tm};
-  // Firebase లోకి - అందరికీ
   try{
     let r=await fetch(FB+'/schedules.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});
     let d=await r.json();
@@ -103,6 +116,7 @@ async function addSchedule(){
   checkAndSendLate();
 }
 async function delSched(i){
+  if(!confirm('ఈ షెడ్యూల్ రద్దు చేయమంటారా? అందరి మొబైళ్లలోనూ పోతుంది.')) return;
   let l=getSched();
   let s=l[i];
   if(s && s.fid){ try{ await fetch(FB+'/schedules/'+s.fid+'.json',{method:'DELETE'}); }catch(e){} }
@@ -112,8 +126,9 @@ function render(){
   let l=getSched();
   let b=document.getElementById('pending');
   if(l.length==0){ b.innerHTML='📭 పెండింగ్ ఏమీ లేవు!'; return; }
-  b.innerHTML=l.map((s,i)=>`<div class="item"><b>${esc(s.title)}</b><div class="small">${esc(s.time)}</div><div>${esc(s.message.substring(0,120))}</div><button class="del" onclick="delSched(${i})">🗑️ రద్దు చేయి</button></div>`).join('');
+  b.innerHTML=l.map((s,i)=>`<div class="item"><b>${esc(s.title)}</b><div class="small">🕒 ${esc(String(s.time).replace('T',' '))}</div><div>${esc(String(s.message||'').substring(0,120))}</div><button class="del" onclick="delSched(${i})">🗑️ రద్దు చేయి</button></div>`).join('');
 }
+render();
 checkAndSendLate();
 setInterval(checkAndSendLate,30000);
 </script>
