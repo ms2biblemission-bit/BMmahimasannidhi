@@ -7,16 +7,11 @@
 h3{color:#0B3D2E;margin:16px 0 8px}
 .scroll{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;scroll-snap-type:x mandatory}.scroll::-webkit-scrollbar{display:none}.hcard{min-width:155px;width:155px;background:white;border-radius:20px;padding:12px;box-shadow:0 2px 10px #0001;cursor:pointer;scroll-snap-align:start}.hcard .cover{height:110px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:44px;color:white}.hcard b{display:block;margin-top:8px;font-size:15px;color:#0B3D2E;line-height:1.3}.hcard small{color:#888}
 .book{background:white;border-radius:20px;padding:15px;margin:10px 0;box-shadow:0 2px 10px #0001;cursor:pointer;display:flex;gap:12px;align-items:center} .book .cover{width:58px;height:76px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;flex-shrink:0} .book h3{margin:0;color:#0F2F6B;font-weight:700;font-size:20px} .book p{color:#3B2314;font-size:14px;margin:4px 0;font-weight:500}
-.continue{background:#D9EAD3;border:2px solid #2E7D32;padding:16px;border-radius:20px;margin:14px 0;cursor:pointer} .continue b{font-size:19px;color:#0B3D2E} .bar{height:8px;background:#C8E6C9;border-radius:10px;margin-top:10px;overflow:hidden} .bar i{display:block;height:100%;background:#2E7D32}
 .chap{background:#FFF8E1;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;border-left:4px solid #FF9800} .chap b{color:#0F2F6B;font-weight:700;font-size:18px}
 .page{background:#FFFEF8;border:1px solid #FFE0B2;border-radius:20px;padding:20px;margin:12px 0;box-shadow:0 2px 8px #0001;line-height:1.9;text-align:center;color:#3B2314;font-weight:500;font-size:var(--book-font,17px)} .page h3{color:#0F2F6B;font-weight:700;font-size:22px;line-height:1.4} .page img{width:100%;border-radius:12px;margin:10px 0}
 .uline{display:block;padding:5px 8px;border-radius:6px;cursor:pointer} .uline.underlined{background:#FFF3A6 !important;text-decoration:underline !important;text-decoration-color:#E6B800 !important;text-decoration-thickness:2px !important}
 .hint-line{font-size:12px;color:#888;margin:8px 0} .btn{background:#0B3D2E;color:white;border:none;padding:14px 18px;border-radius:25px;font-weight:bold;width:100%;margin:6px 0;cursor:pointer} .btn2{background:#2E7D32;color:white;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;cursor:pointer;margin:4px} .btnOrange{background:#FF9800}
 .book-actions{display:flex;gap:8px;margin-top:12px} .book-actions button{flex:1;border:none;padding:11px 5px;border-radius:12px;font-weight:700;font-size:14px;cursor:pointer} .btn-save{background:#DCE8FF;color:#0F2F6B;border:1px solid #0F2F6B} .btn-save.saved{background:#0F2F6B;color:white}
-.saved-box{background:#E3F2FD;border:2px solid #2196F3;border-radius:20px;padding:16px;margin:16px 0} .saved-box h3{margin:0 0 6px;color:#0F2F6B} .saved-item{display:flex;gap:10px;align-items:center;background:white;padding:14px 12px;border-radius:12px;margin:0 0 12px;cursor:pointer;border:1px solid #BBDEFB;min-height:68px}
-.history-box{background:#D9EAD3;border:2px solid #2E7D32;border-radius:20px;padding:16px;margin:16px 0} .history-item{background:white;padding:14px 12px;border-radius:12px;margin:0 0 12px;cursor:pointer;min-height:68px}
-.hl-box{background:#FFFDE7;border:2px solid #E6B800;border-radius:20px;padding:16px;margin:16px 0} .hl-item{background:white;padding:14px 12px;border-radius:12px;margin:0 0 12px;cursor:pointer;border-left:4px solid #E6B800;min-height:68px}
-.show-more-btn{width:100%;border:none;background:#fff;padding:12px;border-radius:12px;font-weight:bold;color:#0B3D2E;cursor:pointer;border:1px solid #ccc;font-size:15px;margin-top:2px}
 .site-link{background:#0B3D2E;color:#fff;border-radius:20px;padding:16px;margin:16px 0;text-align:center} .site-link a{color:#FFE082;font-weight:bold;word-break:break-all} .site-link button{background:#fff;color:#0B3D2E;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;margin-top:10px;cursor:pointer}
 .topbar{position:sticky;top:0;z-index:90;background:#0B3D2E;color:white;display:flex;align-items:center;justify-content:space-between;padding:10px 12px} .topbar button{background:transparent;border:none;color:white;font-size:22px;cursor:pointer}
 .drawer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300} .drawer.open{display:block} .drawerBox{background:white;width:82%;max-width:320px;height:100%;overflow-y:auto;padding:0} .drawerTop{height:150px;background:#ddd;background-size:cover;background-position:center;display:flex;align-items:flex-end} .drawerTop span{background:rgba(0,0,0,.45);color:white;padding:8px;width:100%;font-weight:bold}
@@ -28,7 +23,7 @@ h3{color:#0B3D2E;margin:16px 0 8px}
 .bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(255,255,255,0.85);display:flex;justify-content:space-around;align-items:center;padding:8px 2px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(0,0,0,.12);border-top:1px solid rgba(255,255,255,0.9)}
 .bottom-nav a,.bottom-nav button{flex:1;background:transparent;border:none;color:#0B3D2E;text-decoration:none;text-align:center;font-size:12px;font-weight:bold;padding:6px 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bottom-nav .b-icon{font-size:22px;line-height:1} .bottom-nav .active{background:rgba(11,61,46,0.12);border-radius:12px;color:#0B3D2E}
-#continueBox, .history-box, .show-more-btn{ display:none !important; }
+#continueBox{ display:none !important; }
 </style></head>
 <body>
 <div class="topbar"><button onclick="openDrawer()">☰</button><b>📚 బుక్స్ - మహిమ సన్నిధి</b><button onclick="openTextSettings()">🔠</button></div>
@@ -62,72 +57,47 @@ h3{color:#0B3D2E;margin:16px 0 8px}
 </nav>
 <script>
 const FB_BOOKS='https://mahima-sannidhi-default-rtdb.firebaseio.com/books.json';
-let msLevel = 'list';
-let msHandlingPop = false;
+let msHandlingPop=false;
 function goBack3(){
-  let drawer = document.getElementById('drawer');
+  let drawer=document.getElementById('drawer');
   if(drawer && drawer.classList.contains('open')){ closeDrawer(); return; }
-  let textModal = document.getElementById('textModal');
+  let textModal=document.getElementById('textModal');
   if(textModal && textModal.style.display==='flex'){ closeTextSettings(); return; }
-  let modal = document.getElementById('bookModal');
+  let modal=document.getElementById('bookModal');
   if(modal && modal.style.display==='flex'){ closeBookPage(); return; }
-  let detail = document.getElementById('detail');
+  let detail=document.getElementById('detail');
   if(detail && detail.innerHTML.trim()!==''){ renderBooks(); window.scrollTo(0,0); return; }
-  msHandlingPop = true;
-  location.href='index.html';
+  msHandlingPop=true; location.href='index.html';
 }
 try{ history.replaceState({ms:0},''); history.pushState({ms:1},''); }catch(e){}
-window.addEventListener('popstate', function(){
-  if(msHandlingPop) return;
-  goBack3();
-  if(location.pathname.indexOf('books.html')>=0 && !msHandlingPop){
-    try{ history.pushState({ms:1},''); }catch(e){}
-  }
-});
+window.addEventListener('popstate',function(){ if(msHandlingPop) return; goBack3(); if(location.pathname.indexOf('books.html')>=0 && !msHandlingPop){ try{history.pushState({ms:1},'');}catch(e){} } });
 function shareAnyPage(){ let p=window.location.href; let a="https://ms2biblemission-bit.github.io/BMmahimasannidhi/index.html"; window.open("https://wa.me/?text="+encodeURIComponent("🙏 BM మహిమ సన్నిధి - బుక్స్ 📚\n"+p+"\n\n📲 మన సైట్: "+a+"\n\nమరనాత ✝️"),"_blank"); }
 function openDrawer(){ document.getElementById('drawer').classList.add('open'); } function closeDrawer(){ document.getElementById('drawer').classList.remove('open'); }
 function openTextSettings(){ closeDrawer(); document.getElementById('textModal').style.display='flex'; document.getElementById('fontSizeLabel').textContent=getFontSize(); }
 function closeTextSettings(){ document.getElementById('textModal').style.display='none'; }
 function getFontSize(){ return parseInt(localStorage.getItem('ms_book_font')||'17'); }
-function applyFont(){ document.documentElement.style.setProperty('--book-font', getFontSize()+'px'); let l=document.getElementById('fontSizeLabel'); if(l) l.textContent=getFontSize(); }
-function changeFont(d){ let s=Math.max(14, Math.min(28, getFontSize()+d)); localStorage.setItem('ms_book_font', s); applyFont(); }
+function applyFont(){ document.documentElement.style.setProperty('--book-font',getFontSize()+'px'); let l=document.getElementById('fontSizeLabel'); if(l) l.textContent=getFontSize(); }
+function changeFont(d){ let s=Math.max(14,Math.min(28,getFontSize()+d)); localStorage.setItem('ms_book_font',s); applyFont(); }
 applyFont();
 function getBookKey(b){ return String(b.id!=null?b.id:b.title); }
 function getSavedIds(){ try{ return JSON.parse(localStorage.getItem('ms_saved_book_ids')||'[]').map(String); }catch(e){ return []; } }
 function isSavedBook(b){ return getSavedIds().includes(getBookKey(b)); }
-function toggleSaveBookById(bookId, btn){
+function toggleSaveBookById(bookId,btn){
   let ids=getSavedIds(); let key=String(bookId); let i=ids.indexOf(key);
   if(i>=0) ids.splice(i,1); else ids.push(key);
-  localStorage.setItem('ms_saved_book_ids', JSON.stringify(ids));
+  localStorage.setItem('ms_saved_book_ids',JSON.stringify(ids));
   document.querySelectorAll('[data-save-id="'+key+'"]').forEach(b=>{ let s=ids.includes(key); b.textContent=s?'✅ Saved / సేవ్ అయ్యింది':'🔖 Save / సేవ్'; b.classList.toggle('saved',s); });
 }
 function hideTopBoxes(){ let e=document.getElementById('continueBox'); if(e) e.style.display='none'; }
-function showTopBoxes(){ let e=document.getElementById('continueBox'); if(e) e.style.display='none'; }
-let expandState = { history:false };
-function toggleExpand(key){ expandState[key]=!expandState[key]; renderContinueBox(); }
-function showMoreBtn(key, total, shown){
-  if(total<=2) return '';
-  if(!expandState[key]) return '<button class="show-more-btn" onclick="toggleExpand(\''+key+'\')">⬇️ ఇంకా చూడండి - మరో '+(total-2)+' ఉన్నాయి</button>';
-  return '<button class="show-more-btn" onclick="toggleExpand(\''+key+'\')">⬆️ తగ్గించండి - 2 మాత్రమే చూపించు</button>';
-}
 function getHistory(){ try{ return JSON.parse(localStorage.getItem('ms_history_books')||'[]'); }catch(e){ return []; } }
-function addHistory(bookId, pageIdx){
-  let h=getHistory(); h=h.filter(x=>String(x.bookId)!==String(bookId)); h.unshift({bookId:String(bookId), page:pageIdx, time:new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true})}); h=h.slice(0,20); localStorage.setItem('ms_history_books', JSON.stringify(h)); renderContinueBox();
+function addHistory(bookId,pageIdx){
+  let h=getHistory(); h=h.filter(x=>String(x.bookId)!==String(bookId));
+  h.unshift({bookId:String(bookId),page:pageIdx,time:new Date().toLocaleString('te-IN',{day:'numeric',month:'short',hour:'numeric',minute:'numeric',hour12:true})});
+  h=h.slice(0,20); localStorage.setItem('ms_history_books',JSON.stringify(h));
 }
-function getLastPageForBook(bookId){ let h=getHistory().find(x=>String(x.bookId)===String(bookId)); return h ? h.page : 0; }
-function renderContinueBox(){
-  let box=document.getElementById('continueBox'); if(!box) return;
-  box.innerHTML=''; box.style.display='none'; return;
-}
-function openSavedBook(ci){
-  hideTopBoxes(); openBookByIndex(ci);
-  let b=BOOKS[ci]; if(!b) return; let lastPage=getLastPageForBook(getBookKey(b));
-  setTimeout(()=>{ openPage(lastPage); }, 200);
-}
-function openHighlightBook(ci, pageIdx){
-  hideTopBoxes(); openBookByIndex(ci);
-  setTimeout(()=>{ openPage(pageIdx); }, 200);
-}
+function getLastPageForBook(bookId){ let h=getHistory().find(x=>String(x.bookId)===String(bookId)); return h?h.page:0; }
+function openSavedBook(ci){ hideTopBoxes(); openBookByIndex(ci); let b=BOOKS[ci]; if(!b) return; let lastPage=getLastPageForBook(getBookKey(b)); setTimeout(()=>{ openPage(lastPage); },200); }
+function openHighlightBook(ci,pageIdx){ hideTopBoxes(); openBookByIndex(ci); setTimeout(()=>{ openPage(pageIdx); },200); }
 function showHistory(){
   closeDrawer(); let h=getHistory(); let d=document.getElementById('detail'); document.getElementById('box').innerHTML=''; hideTopBoxes();
   if(!h.length){ d.innerHTML='<button class="btn" onclick="renderBooks()">⬅ వెనక్కి</button><p style="text-align:center">🕒 ఇంకా History లేదు!</p>'; return; }
@@ -147,24 +117,24 @@ function showNotes(){
   d.innerHTML='<button class="btn" onclick="renderBooks()">⬅ వెనక్కి</button><h3>📝 Notes</h3><textarea id="notesBox" rows="8" style="width:100%;padding:12px;border-radius:12px;border:1px solid #ccc">'+notes.replace(/</g,'&lt;')+'</textarea><button class="btn" onclick="localStorage.setItem(\'ms_book_notes\',document.getElementById(\'notesBox\').value);alert(\'✅ Notes సేవ్ అయ్యాయి!\')">💾 Notes సేవ్ చేయండి</button>';
   window.scrollTo(0,0);
 }
-function underlineKey(bookId, pageIdx){ return 'ms_underline_'+bookId+'_'+pageIdx; }
-function getUnderlinedLines(bookId, pageIdx){ try{ return JSON.parse(localStorage.getItem(underlineKey(bookId, pageIdx))||'[]').map(Number); }catch(e){ return []; } }
-function toggleLineUnderline(bookId, pageIdx, lineIdx, el){
+function underlineKey(bookId,pageIdx){ return 'ms_underline_'+bookId+'_'+pageIdx; }
+function getUnderlinedLines(bookId,pageIdx){ try{ return JSON.parse(localStorage.getItem(underlineKey(bookId,pageIdx))||'[]').map(Number); }catch(e){ return []; } }
+function toggleLineUnderline(bookId,pageIdx,lineIdx,el){
   if(!el) return; el.classList.toggle('underlined');
-  let list=getUnderlinedLines(bookId, pageIdx); let idx=list.indexOf(Number(lineIdx));
+  let list=getUnderlinedLines(bookId,pageIdx); let idx=list.indexOf(Number(lineIdx));
   if(el.classList.contains('underlined')){ if(idx===-1) list.push(Number(lineIdx)); } else { if(idx!==-1) list.splice(idx,1); }
-  localStorage.setItem(underlineKey(bookId, pageIdx), JSON.stringify(list));
+  localStorage.setItem(underlineKey(bookId,pageIdx),JSON.stringify(list));
 }
 function getAllHighlights(){
   let out=[];
   for(let k=0;k<localStorage.length;k++){
     let key=localStorage.key(k); if(!key || !key.startsWith('ms_underline_')) continue;
     let rest=key.replace('ms_underline_',''); let lastUnd=rest.lastIndexOf('_'); let bookId=rest.slice(0,lastUnd); let pageIdx=parseInt(rest.slice(lastUnd+1));
-    let lines=getUnderlinedLines(bookId, pageIdx); if(!lines.length) continue;
+    let lines=getUnderlinedLines(bookId,pageIdx); if(!lines.length) continue;
     let b=BOOKS.find(x=>String(getBookKey(x))===String(bookId)); if(!b) continue;
     let ch=getChapters(b)[pageIdx]; if(!ch) continue;
     let allLines=String(ch.c||'').split('\n');
-    lines.forEach(li=>{ if(allLines[li]) out.push({bookId, book:b, page:pageIdx, line:li, text:allLines[li], chapTitle:ch.t}); });
+    lines.forEach(li=>{ if(allLines[li]) out.push({bookId,book:b,page:pageIdx,line:li,text:allLines[li],chapTitle:ch.t}); });
   }
   return out;
 }
@@ -177,7 +147,7 @@ function showHighlights(){
 }
 let BOOKS=[];
 let DEFAULT_BOOKS=[
-{id:1,title:"📖 బుక్ 1 - ఆదికాండం వివరణ",desc:"సృష్టి నుండి - దేవుని ప్రణాళిక",chapters:[{t:"అధ్యాయం 1 - సృష్టి",c:"ఆది 1:1 - ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను.\n\nవివరణ: దేవుడే అన్నిటికి మొదలు."}]},
+{id:1,title:"📖 బుక్ 1 - ఆదికాండం వివరణ",desc:"సృష్టి నుండి - దేవుని ప్రణాళిక",chapters:[{t:"అధ్యాయం 1 - సృష్టి",c:"ఆది 1:1 - ఆదియందు దేవుడు భూమ్యాకాశములను సృజించెను."}]},
 {id:2,title:"📖 బుక్ 2 - నిర్గమకాండం వివరణ",desc:"ఐగుప్తు నుండి విడుదల",chapters:[{t:"అధ్యాయం 1 - విడుదల",c:"నిర్గమ 14:14 - యెహోవా మీ పక్షాన యుద్ధం చేస్తాడు."}]},
 {id:3,title:"📖 బుక్ 3 - కీర్తనలు వివరణ",desc:"దావీదు ప్రార్థన",chapters:[{t:"అధ్యాయం 1 - కీర్తన 23",c:"కీర్తన 23:1 - యెహోవా నా కాపరి."}]},
 {id:4,title:"📖 బుక్ 4 - సువార్త వివరణ",desc:"యేసు జీవితం",chapters:[{t:"అధ్యాయం 1 - యోహాను 3:16",c:"యోహాను 3:16 - దేవుడు లోకాన్ని ఎంతో ప్రేమించాడు."}]},
@@ -187,68 +157,67 @@ let DEFAULT_BOOKS=[
 let currentBook=null; let currentIdx=0; let lastRead={idx:0,page:0};
 try{let lr=localStorage.getItem('ms_last_read_books');if(lr){let j=JSON.parse(lr); if(j.idx!=null) lastRead=j;}}catch(e){}
 function getBookNum(s){ s=(s||'').toString(); let m=s.match(/(\d+)/); if(m) return parseInt(m[1]); return 9999; }
-function teluguCompare(a,b){ let na=getBookNum(a), nb=getBookNum(b); if(na!==nb) return na-nb; if(a<b) return -1; if(a>b) return 1; return 0; }
+function teluguCompare(a,b){ let na=getBookNum(a),nb=getBookNum(b); if(na!==nb) return na-nb; if(a<b) return -1; if(a>b) return 1; return 0; }
 function normBookList(j){
   if(!j) return [];
-  let a = Array.isArray(j) ? j : (Array.isArray(j.books) ? j.books : Object.values(j));
+  let a=Array.isArray(j)?j:(Array.isArray(j.books)?j.books:Object.values(j));
   return a.filter(b=>b && typeof b==='object' && (b.title||b.pages||b.chapters));
 }
-function mergeBooks(base, extra){
-  let out = base.slice();
-  extra.forEach(nb=>{
-    let i = out.findIndex(b=> (nb.id!=null && String(b.id)===String(nb.id)) || ((b.title||'').trim() && (b.title||'').trim()===(nb.title||'').trim()) );
-    if(i>=0){
-      let oldT = String(out[i].updatedAt||out[i].date||'');
-      let newT = String(nb.updatedAt||nb.date||'');
-      if(newT >= oldT) out[i] = Object.assign({}, out[i], nb);
-    } else out.push(nb);
-  });
-  return out;
-}
-async function loadAll(){
-  BOOKS = JSON.parse(JSON.stringify(DEFAULT_BOOKS));
-  try{ let s = localStorage.getItem('ms_books'); if(s){ let j = JSON.parse(s); if(j && j.length) BOOKS = j; } }catch(e){}
-  BOOKS = BOOKS.map((b,i)=>{ if(b.id==null) b.id=1000+i; return b; });
-  renderBooks();
-  try{
-    let r = await fetch('books.json?v='+Date.now()).catch(()=>null);
-    if(r && r.ok){ let j = await r.json(); let list = normBookList(j); if(list.length) BOOKS = mergeBooks(BOOKS, list); }
-  }catch(e){}
-  try{
-    let r = await fetch(FB_BOOKS+'?v='+Date.now()).catch(()=>null);
-    if(r && r.ok){ let j = await r.json(); let list = normBookList(j); if(list.length) BOOKS = mergeBooks(BOOKS, list); }
-  }catch(e){}
-  try{
-    let r1 = await fetch('posts.json?v='+Date.now()).catch(()=>null);
-    let posts = [];
-    if(r1 && r1.ok){ let j = await r1.json(); posts = Array.isArray(j)?j:(j.posts||[]); }
-    let b6 = BOOKS.find(b=>(b.title||'').includes('రోజువారీ')) || BOOKS.find(b=>b.id==6);
-    if(b6 && posts.length){
-      b6.chapters = posts.map(p=>({t:(p.title||'మెసేజ్')+' - '+(p.date||''), c:(p.content||p.msg||p.message||''), img:p.image||p.img||'', audio:p.audio||''}));
-    }
-  }catch(e){}
-  BOOKS = BOOKS.map((b,i)=>{
+function prepareBooks(){
+  BOOKS=BOOKS.map((b,i)=>{
     if(b.id==null) b.id=1000+i;
     if(!b.chapters || !b.chapters.length){
-      if(Array.isArray(b.pages) && b.pages.length) b.chapters = b.pages.map(p=>({t:p.title||p.t||'', c:p.content||p.c||p.msg||'', img:p.img||p.image||'', audio:p.audio||''}));
+      if(Array.isArray(b.pages) && b.pages.length) b.chapters=b.pages.map(p=>({t:p.title||p.t||'',c:p.content||p.c||p.msg||'',img:p.img||p.image||'',audio:p.audio||''}));
     }
     if(!b.chapters) b.chapters=[];
-    b.chapters = b.chapters.map(ch=>({t:ch.t||ch.title||'', c:ch.c||ch.content||ch.msg||'', img:ch.img||ch.image||'', audio:ch.audio||''}));
+    b.chapters=b.chapters.map(ch=>({t:ch.t||ch.title||'',c:ch.c||ch.content||ch.msg||'',img:ch.img||ch.image||'',audio:ch.audio||''}));
     return b;
   });
-  try{ localStorage.setItem('ms_books', JSON.stringify(BOOKS)); }catch(e){}
+}
+async function loadAll(){
+  try{ localStorage.removeItem('ms_books'); }catch(e){}
+  BOOKS=[];
+  try{ let s=localStorage.getItem('ms_books_v2'); if(s){ let j=JSON.parse(s); if(j && j.length) BOOKS=j; } }catch(e){}
+  if(BOOKS.length){ prepareBooks(); renderBooks(); }
+  let got=false;
+  try{
+    let r=await fetch('books.json?v='+Date.now()).catch(()=>null);
+    if(r && r.ok){ let j=await r.json(); let list=normBookList(j); if(list.length){ BOOKS=list; got=true; } }
+  }catch(e){}
+  try{
+    let r=await fetch(FB_BOOKS+'?v='+Date.now()).catch(()=>null);
+    if(r && r.ok){
+      let j=await r.json(); let list=normBookList(j);
+      list.forEach(nb=>{
+        let exists=BOOKS.some(b=>(b.title||'').trim() && (b.title||'').trim()===(nb.title||'').trim());
+        if(!exists && (nb.title||'').trim()) BOOKS.push(nb);
+      });
+      if(list.length) got=true;
+    }
+  }catch(e){}
+  try{
+    let r1=await fetch('posts.json?v='+Date.now()).catch(()=>null);
+    let posts=[];
+    if(r1 && r1.ok){ let j=await r1.json(); posts=Array.isArray(j)?j:(j.posts||[]); }
+    let b6=BOOKS.find(b=>(b.title||'').includes('రోజువారీ'));
+    if(b6 && posts.length){
+      b6.chapters=posts.map(p=>({t:(p.title||'మెసేజ్')+' - '+(p.date||''),c:(p.content||p.msg||p.message||''),img:p.image||p.img||'',audio:p.audio||''}));
+    }
+  }catch(e){}
+  if(!BOOKS.length) BOOKS=JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+  prepareBooks();
+  if(got){ try{ localStorage.setItem('ms_books_v2',JSON.stringify(BOOKS)); }catch(e){} }
   renderBooks();
 }
-function getChapters(b){return b.chapters||b.pages||[];}
+function getChapters(b){ return b.chapters||b.pages||[]; }
 function saveBtnHTML(b){ let s=isSavedBook(b); return '<button class="btn-save '+(s?'saved':'')+'" data-save-id="'+getBookKey(b)+'" onclick="event.stopPropagation();toggleSaveBookById(\''+getBookKey(b)+'\',this)">'+(s?'✅ Saved / సేవ్ అయ్యింది':'🔖 Save / సేవ్')+'</button>'; }
 function renderBooks(){
-  showTopBoxes();
-  msLevel='list';
+  hideTopBoxes();
   let q=(document.getElementById('search').value||'').toLowerCase();
-  let box=document.getElementById('box');document.getElementById('detail').innerHTML='';
+  let box=document.getElementById('box'); document.getElementById('detail').innerHTML='';
   let list=BOOKS.filter(b=>((b.title||'')+(b.desc||'')+getChapters(b).map(c=>c.t||'').join(' ')).toLowerCase().includes(q));
-  list.sort((a,b)=>teluguCompare(a.title||'', b.title||''));
-  if(!list.length){box.innerHTML='<p style="text-align:center">📭 బుక్ దొరకలేదు!</p>';return;}
+  list.sort((a,b)=>teluguCompare(a.title||'',b.title||''));
+  if(!list.length){ box.innerHTML='<p style="text-align:center">📭 బుక్ దొరకలేదు!</p>'; return; }
   let colors=['#FF9800','#2E7D32','#1976D2','#8E24AA','#E91E63','#009688'];
   let h='<div style="display:flex;justify-content:space-between;align-items:center"><h3>📚 పుస్తకాలు</h3><span style="color:#2E7D32;font-weight:bold">🔤 1 2 3 → A-Z → అ-ఱ</span></div><div class="scroll">';
   list.forEach((b)=>{let ci=BOOKS.indexOf(b);h+=`<div class="hcard" onclick="openBookByIndex(${ci})"><div class="cover" style="background:${colors[ci%6]}">📖</div><b>${b.title}</b><small>📄 ${getChapters(b).length} పేజీలు</small><br><small style="color:#2E7D32;font-weight:bold">▶ చదవడం కొనసాగించు</small></div>`;});
@@ -257,9 +226,7 @@ function renderBooks(){
   box.innerHTML=h;
 }
 function openBookByIndex(idx){
-  hideTopBoxes();
-  currentIdx=idx; currentBook=BOOKS[idx]; if(!currentBook) return;
-  msLevel='chapters';
+  hideTopBoxes(); currentIdx=idx; currentBook=BOOKS[idx]; if(!currentBook) return;
   document.getElementById('box').innerHTML='';
   let d=document.getElementById('detail');
   d.innerHTML=`<button class="btn" onclick="renderBooks()">⬅ అన్ని బుక్స్ కి వెళ్ళు</button><h3 style="text-align:center;color:#0F2F6B;font-weight:700;font-size:22px">✝️ ${currentBook.title}</h3><p style="text-align:center;color:#3B2314;font-weight:500">${currentBook.desc||''}</p><div class="book-actions">${saveBtnHTML(currentBook)}</div>`+(getChapters(currentBook)).map((ch,i)=>`<div class="chap" onclick="openPage(${i})"><b>${ch.t}</b><div style="font-size:13px;color:#666">పేజీ ${i+1} - చదవండి ➡️</div></div>`).join('')+((getChapters(currentBook)).length==0?'<p style="text-align:center">📭 ఇంకా పేజీలు లేవు!</p>':'');
@@ -268,9 +235,8 @@ function openBookByIndex(idx){
 function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function openPage(i){
   let ch=getChapters(currentBook)[i]; if(!ch) return;
-  msLevel='page';
   lastRead={idx:currentIdx,page:i}; localStorage.setItem('ms_last_read_books',JSON.stringify(lastRead));
-  addHistory(getBookKey(currentBook), i);
+  addHistory(getBookKey(currentBook),i);
   let total=getChapters(currentBook).length; let bookId=getBookKey(currentBook); let underlined=getUnderlinedLines(bookId,i);
   let lines=String(ch.c||'').split('\n');
   let linesHTML=lines.map((ln,li)=>{ if(!ln.trim()) return '<div style="height:8px"></div>'; let cls=underlined.includes(li)?'uline underlined':'uline'; return '<span class="'+cls+'" data-line="'+li+'" onclick="toggleLineUnderline(\''+bookId+'\','+i+','+li+',this)">'+escapeHtml(ln)+'</span>'; }).join('');
@@ -278,12 +244,12 @@ function openPage(i){
   document.getElementById('bookModal').style.display='flex';
   let sc=document.getElementById('bookScroll'); if(sc) sc.scrollTop=0;
 }
-function closeBookPage(){ document.getElementById('bookModal').style.display='none'; msLevel='chapters'; }
+function closeBookPage(){ document.getElementById('bookModal').style.display='none'; }
 document.getElementById('bookModal').addEventListener('click',e=>{ if(e.target.id==='bookModal') closeBookPage(); });
-let bookTouchX=0, bookTouchY=0; let bookScrollEl=document.getElementById('bookScroll');
+let bookTouchX=0,bookTouchY=0; let bookScrollEl=document.getElementById('bookScroll');
 if(bookScrollEl){
-  bookScrollEl.addEventListener('touchstart', function(e){ bookTouchX=e.touches[0].clientX; bookTouchY=e.touches[0].clientY; }, {passive:true});
-  bookScrollEl.addEventListener('touchend', function(e){ let endX=e.changedTouches[0].clientX; let endY=e.changedTouches[0].clientY; let diffX=endX-bookTouchX; let diffY=endY-bookTouchY; if(Math.abs(diffX)<60) return; if(Math.abs(diffY)>Math.abs(diffX)) return; let cur=lastRead.page; if(diffX<0) openPage(Math.min(getChapters(currentBook).length-1, cur+1)); else openPage(Math.max(0, cur-1)); }, {passive:true});
+  bookScrollEl.addEventListener('touchstart',function(e){ bookTouchX=e.touches[0].clientX; bookTouchY=e.touches[0].clientY; },{passive:true});
+  bookScrollEl.addEventListener('touchend',function(e){ let endX=e.changedTouches[0].clientX; let endY=e.changedTouches[0].clientY; let diffX=endX-bookTouchX; let diffY=endY-bookTouchY; if(Math.abs(diffX)<60) return; if(Math.abs(diffY)>Math.abs(diffX)) return; let cur=lastRead.page; if(diffX<0) openPage(Math.min(getChapters(currentBook).length-1,cur+1)); else openPage(Math.max(0,cur-1)); },{passive:true});
 }
 loadAll();
 </script></body></html>
