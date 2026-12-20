@@ -30,7 +30,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
     <button onclick="toggleLockUI()" id="lockBtn" style="flex:1;background:#673AB7;color:white;border:none;padding:11px;border-radius:12px;font-weight:bold;cursor:pointer">🔒 లాక్ పెట్టండి</button>
     <button onclick="installAppUniversal()" style="flex:1;background:#0B3D2E;color:white;border:none;padding:11px;border-radius:12px;font-weight:bold;cursor:pointer">📲 యాప్ డౌన్లోడ్</button>
   </div>
-  <div style="font-size:11px;color:#888;margin-top:6px">🔒 లాక్ పెడితే పిన్ లేకుండా ఎవరూ చూడలేరు</div>
+  <div style="font-size:11px;color:#888;margin-top:6px">🔒 కావాలంటేనే లాక్ పెట్టుకోండి - లాక్ పెడితే పిన్ లేకుండా ఎవరూ చూడలేరు</div>
 </div>
 
 <div id="lockScreen" style="display:none">
@@ -53,6 +53,7 @@ input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;
     <input id="newPin" class="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
     <input id="confirmPin" class="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="మళ్ళీ అదే పిన్ ••••" style="margin-top:8px">
     <button class="btn" onclick="savePin()">✅ లాక్ పెట్టండి</button>
+    <button onclick="cancelPin()" style="background:none;border:none;padding:11px;color:#999;font-size:14px">వద్దు, లాక్ లేకుండానే వాడతాను</button>
   </div>
 </div>
 
@@ -88,6 +89,7 @@ function installAppUniversal(){
   if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then((r)=>{ if(r.outcome==='accepted'){ alert("🙏 దేవునికి స్తోత్రం! యాప్ ఇన్‌స్టాల్ అయింది"); } deferredPrompt=null; }); }
   else { alert("📲 యాప్ డౌన్లోడ్ చేయడానికి:\n\nAndroid: పైన ⋮ > Add to Home Screen > Install\n\niPhone: Share > Add to Home Screen"); }
 }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function getPin(){ return localStorage.getItem('ms_prayer_pin') || ''; }
 function updateLockBtn(){
   let btn = document.getElementById('lockBtn');
@@ -96,16 +98,20 @@ function updateLockBtn(){
 }
 function checkLockOnLoad(){
   updateLockBtn();
+  document.getElementById('setPinBox').style.display = 'none';
   if(!getPin()){
-    document.getElementById('mainContent').style.display = 'none';
+    // పిన్ లేకపోతే డైరీ నేరుగా ఓపెన్ - బలవంతం లేదు
     document.getElementById('lockScreen').style.display = 'none';
-    document.getElementById('setPinBox').style.display = 'block';
+    document.getElementById('mainContent').style.display = 'block';
     return;
   }
   document.getElementById('mainContent').style.display = 'none';
-  document.getElementById('setPinBox').style.display = 'none';
   document.getElementById('lockScreen').style.display = 'block';
   setTimeout(()=>{ let i=document.getElementById('unlockPin'); if(i) i.focus(); }, 300);
+}
+function cancelPin(){
+  document.getElementById('setPinBox').style.display='none';
+  if(!getPin()) document.getElementById('mainContent').style.display='block';
 }
 function unlockDiary(){
   let entered = document.getElementById('unlockPin').value.trim();
@@ -188,7 +194,7 @@ function del(i){ if(confirm('తీసేయమంటారా?')){ prayers.spli
 function render(){
   let box=document.getElementById('list');
   if(!prayers.length){ box.innerHTML='<p style="color:gray;">ఇంకా ప్రార్థనలు లేవు - పైన రాయండి!</p>'; return; }
-  box.innerHTML = prayers.map((p,i)=>`<div class="card ${p.done?'done':''}"><b>${p.done?'✅ ':'🙏 '} ${p.t}</b><div style="white-space:pre-line;margin:6px 0;">${p.d}</div><div class="small">📅 ${p.date}</div><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="toggle(${i})" style="flex:1;padding:9px;border:none;border-radius:8px;background:${p.done?'#4CAF50':'#673AB7'};color:white;font-weight:bold;">${p.done?'✅ జవాబు వచ్చింది - స్తోత్రం':'✓ జవాబు వచ్చింది అని నొక్కండి'}</button><button onclick="del(${i})" style="padding:9px 12px;border:none;border-radius:8px;background:#eee;">🗑️</button></div></div>`).join('');
+  box.innerHTML = prayers.map((p,i)=>`<div class="card ${p.done?'done':''}"><b>${p.done?'✅ ':'🙏 '} ${esc(p.t)}</b><div style="white-space:pre-line;margin:6px 0;">${esc(p.d)}</div><div class="small">📅 ${esc(p.date)}</div><div style="display:flex;gap:8px;margin-top:8px;"><button onclick="toggle(${i})" style="flex:1;padding:9px;border:none;border-radius:8px;background:${p.done?'#4CAF50':'#673AB7'};color:white;font-weight:bold;">${p.done?'✅ జవాబు వచ్చింది - స్తోత్రం':'✓ జవాబు వచ్చింది అని నొక్కండి'}</button><button onclick="del(${i})" style="padding:9px 12px;border:none;border-radius:8px;background:#eee;">🗑️</button></div></div>`).join('');
 }
 render();
 checkLockOnLoad();
