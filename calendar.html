@@ -11,7 +11,8 @@ body{font-family:system-ui,sans-serif;margin:0;background:#E8F5E9;padding-bottom
 .header a{color:#A5D6A7;text-decoration:none;font-weight:bold;font-size:14px}
 .header h2{margin:4px 0;font-size:23px;line-height:1.3}
 .wrap{padding:10px;max-width:650px;margin:auto}
-.top{background:#E8F5E9;border:2px solid #2E7D32;border-radius:14px;padding:10px;text-align:center;font-weight:bold;color:#0B3D2E}
+.top{background:#E8F5E9;border:2px solid #2E7D32;border-radius:14px;padding:10px;text-align:center;font-weight:bold;color:#0B3D2E;line-height:1.9}
+.dot{display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-2px}
 #cal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:10px 2px 14px;scroll-behavior:smooth}
 #cal::-webkit-scrollbar{display:none}
 .slide{min-width:100%;max-width:100%;flex-shrink:0;scroll-snap-align:center}
@@ -23,12 +24,18 @@ body{font-family:system-ui,sans-serif;margin:0;background:#E8F5E9;padding-bottom
 .today-card .verse{font-size:14px;margin-top:12px;background:#E8F5E9;border:1px solid #2E7D32;padding:10px;border-radius:12px;line-height:1.7;color:#333}
 .month{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px #0002}
 .month h3{margin:2px 0 10px;color:#fff;font-size:22px;text-align:center;background:#FF9800;padding:10px;border-radius:12px}
-table{width:100%;border-collapse:collapse;font-size:16px;text-align:center}
-th{color:#0B3D2E;padding:7px 2px;font-size:15px} td{padding:7px 2px}
-.sun{color:#C62828;font-weight:bold}
-.today{background:#FF9800;color:#fff !important;border-radius:50%;font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:18px;text-align:center}
+th{color:#0B3D2E;padding:7px 2px;font-size:15px;font-weight:900}
+td{padding:4px 1px;font-weight:800;color:#111}
+td span{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:900}
+.sun span{background:#FFCDD2;color:#B71C1C}
+.chrday span{background:#0B3D2E;color:#fff}
+.holday span{background:#7B1FA2;color:#fff}
+.mahaday span{background:#1565C0;color:#fff}
+.today span{background:#FF9800;color:#fff;box-shadow:0 0 0 3px #0B3D2E}
 .imp{background:#E8F5E9;border:1px solid #2E7D32;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;line-height:2}
 .chr{background:#0B3D2E;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
+.hol{background:#7B1FA2;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
 .maha{background:#1565C0;color:#fff;font-weight:bold;padding:2px 9px;border-radius:20px;display:inline-block}
 .nav-row{display:flex;gap:10px;margin:0 10px}
 .nav-row button{flex:1;background:#0B3D2E;color:#fff;border:none;padding:13px;border-radius:14px;font-size:17px;font-weight:bold;cursor:pointer}
@@ -46,7 +53,12 @@ th{color:#0B3D2E;padding:7px 2px;font-size:15px} td{padding:7px 2px}
 <div>📅 2026 - 2029</div>
 </div>
 <div class="wrap">
-<div class="top">✝️ ఆకుపచ్చ = క్రిస్టియన్ స్పెషల్ డే | 🔵 నీలం = మహా సభలు</div>
+<div class="top">
+<span class="dot" style="background:#C62828"></span> ఆదివారం &nbsp;
+<span class="dot" style="background:#0B3D2E"></span> ✝️ క్రిస్టియన్ పండగ<br>
+<span class="dot" style="background:#7B1FA2"></span> నార్మల్ సెలవు &nbsp;
+<span class="dot" style="background:#1565C0"></span> మహా సభలు
+</div>
 <div class="hint">👈 👉 సైడ్ కి జరపండి - నెక్స్ట్ నెల వస్తుంది</div>
 <div id="cal"></div>
 <div class="nav-row">
@@ -73,13 +85,12 @@ function getEaster(y){
 }
 function addDays(d,n){let x=new Date(d);x.setDate(x.getDate()+n);return x;}
 let MON=["జన","ఫిబ్ర","మార్చి","ఏప్రి","మే","జూన్","జూలై","ఆగ","సెప్","అక్టో","నవం","డిసెం"];
-function getHolidays(y,m){
+function holidayList(y,m){
   let e=[];
-  function add(mm,dd,label,type){ e.push({m:mm,d:dd,label:label,type:type||''}); }
+  function add(mm,dd,label,type){ e.push({m:mm,d:dd,label:label,type:type||'hol'}); }
   function addDate(dt,label,type){ add(dt.getMonth(),dt.getDate(),label,type); }
   let easter=getEaster(y);
   let christmas=new Date(y,11,25); let adv=new Date(christmas); while(adv.getDay()!==0) adv.setDate(adv.getDate()-1); adv.setDate(adv.getDate()-21);
-  // ✝️ క్రిస్టియన్ స్పెషల్ డేస్ - అన్ని సంఘాలు
   add(0,1,"✝️ నూతన సంవత్సరం - ప్రార్థన","chr");
   add(0,6,"✝️ ఎపిఫనీ - జ్ఞానులు యేసును దర్శించిన దినం","chr");
   addDate(addDays(easter,-46),"✝️ లెంట్ డేస్ ప్రారంభం (భస్మ బుధవారం)","chr");
@@ -101,11 +112,9 @@ function getHolidays(y,m){
   add(11,24,"✝️ క్రిస్మస్ ఈవ్","chr");
   add(11,25,"✝️ క్రిస్మస్ - యేసు జననం","chr");
   add(11,31,"✝️ సంవత్సరాంత కృతజ్ఞతా ప్రార్థన","chr");
-  // 🔵 మహా సభలు
   if(y===2027){ add(0,24,"🔵 మహా సభలు - 1వ రోజు","maha"); add(0,25,"🔵 మహా సభలు - 2వ రోజు","maha"); add(0,26,"🔵 మహా సభలు - 3వ రోజు","maha"); }
   if(y===2028) add(0,1,"🔵 మహా సభలు : త్వరలో ప్రకటిస్తాము","maha");
   if(y===2029) add(0,1,"🔵 మహా సభలు : త్వరలో ప్రకటిస్తాము","maha");
-  // సాధారణ సెలవులు - ప్రతి సంవత్సరం
   add(0,26,"గణతంత్ర దినోత్సవం");
   add(3,14,"అంబేద్కర్ జయంతి");
   add(4,1,"మే డే");
@@ -115,21 +124,20 @@ function getHolidays(y,m){
   add(8,5,"ఉపాధ్యాయ దినోత్సవం");
   add(9,2,"గాంధీ జయంతి");
   add(10,14,"బాలల దినోత్సవం");
-  // సాధారణ పండగలు - సంవత్సరం వారీగా (* = చంద్రుణ్ణి చూసి మారవచ్చు)
   let fest={
-    2026:[[11,25,"క్రిస్మస్ సెలవు"]],
+    2026:[],
     2027:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[2,6,"మహాశివరాత్రి"],[2,10,"రంజాన్ *"],[2,22,"హోలీ"],[3,7,"ఉగాది"],[3,15,"శ్రీరామ నవమి"],[4,17,"బక్రీద్ *"],[5,16,"మొహర్రం *"],[8,4,"వినాయక చవితి"],[9,9,"దసరా - విజయదశమి"],[9,29,"దీపావళి"]],
     2028:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[1,26,"మహాశివరాత్రి *"],[1,27,"రంజాన్ *"],[2,11,"హోలీ"],[2,27,"ఉగాది *"],[3,3,"శ్రీరామ నవమి"],[4,5,"బక్రీద్ *"],[5,4,"మొహర్రం *"],[7,24,"వినాయక చవితి *"],[8,27,"దసరా - విజయదశమి"],[9,17,"దీపావళి"]],
     2029:[[0,14,"భోగి"],[0,15,"మకర సంక్రాంతి"],[0,16,"కనుమ"],[1,13,"మహాశివరాత్రి *"],[1,16,"రంజాన్ *"],[2,1,"హోలీ"],[3,15,"ఉగాది *"],[3,22,"శ్రీరామ నవమి *"],[3,24,"బక్రీద్ *"],[4,24,"మొహర్రం *"],[8,12,"వినాయక చవితి *"],[9,16,"దసరా - విజయదశమి"],[10,5,"దీపావళి"]]
   };
   (fest[y]||[]).forEach(f=>add(f[0],f[1],f[2]));
-  let list=e.filter(x=>x.m===m).sort((a,b)=>a.d-b.d);
+  return e.filter(x=>x.m===m).sort((a,b)=>a.d-b.d);
+}
+function getHolidays(y,m){
+  let list=holidayList(y,m);
   if(!list.length) return "• ఈ నెలలో ప్రత్యేక దినాలు లేవు";
-  return list.map(x=>{
-    let t=MON[x.m]+" "+x.d+" : "+x.label;
-    if(x.type) return "<span class='"+x.type+"'>"+t+"</span>";
-    return "• "+t;
-  }).join("<br>")+"<br><small style='color:#666'>* గుర్తు ఉన్నవి చంద్రుణ్ణి చూసి ఒక రోజు మారవచ్చు</small>";
+  return list.map(x=>"<span class='"+x.type+"'>"+MON[x.m]+" "+x.d+" : "+x.label+"</span>").join("<br>")
+    +"<br><small style='color:#666'>* గుర్తు ఉన్నవి చంద్రుణ్ణి చూసి ఒక రోజు మారవచ్చు</small>";
 }
 let today=new Date();
 let telMonths=["జనవరి","ఫిబ్రవరి","మార్చి","ఏప్రిల్","మే","జూన్","జూలై","ఆగస్టు","సెప్టెంబర్","అక్టోబర్","నవంబర్","డిసెంబర్"];
@@ -153,12 +161,23 @@ list.forEach(([y,m])=>{ box.innerHTML+=renderMonth(y,m); labels.push(telMonths[m
 function renderMonth(y,m){
   let days=new Date(y,m+1,0).getDate();
   let start=new Date(y,m,1).getDay();
+  let types={};
+  let rank={hol:1,chr:2,maha:3};
+  holidayList(y,m).forEach(x=>{
+    if(!types[x.d] || rank[x.type]>rank[types[x.d]]) types[x.d]=x.type;
+  });
   let h='<div class="slide"><div class="month"><h3>'+telMonths[m]+' '+y+'</h3><table><tr><th>ఆది</th><th>సోమ</th><th>మంగళ</th><th>బుధ</th><th>గురు</th><th>శుక్ర</th><th>శని</th></tr><tr>';
   for(let k=0;k<start;k++) h+='<td></td>';
   for(let day=1;day<=days;day++){
     let dow=new Date(y,m,day).getDay();
     let isToday=(day===today.getDate() && m===today.getMonth() && y===today.getFullYear());
-    h+='<td class="'+(dow==0?'sun ':'')+(isToday?'today':'')+'">'+day+'</td>';
+    let cls='';
+    if(types[day]==='chr') cls='chrday';
+    else if(types[day]==='maha') cls='mahaday';
+    else if(types[day]==='hol') cls='holday';
+    else if(dow===0) cls='sun';
+    if(isToday) cls+=' today';
+    h+='<td class="'+cls+'"><span>'+day+'</span></td>';
     if(dow==6 && day!=days) h+='</tr><tr>';
   }
   h+='</tr></table><div class="imp"><b>📌 ముఖ్యమైన దినాలు :</b><br>'+getHolidays(y,m)+'</div></div></div>';
