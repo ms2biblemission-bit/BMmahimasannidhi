@@ -730,5 +730,41 @@ loadLast();
 setInterval(loadLast,15000);
 })();
 </script>
+<script>
+/* మరిన్ని: మన Apps పెట్టెలు - బైబిల్ + వెబ్‌సైట్ */
+(function(){
+var btn='display:block;margin:10px 0;padding:14px;background:#7b0d1e;color:#fff;border-radius:28px;text-align:center;text-decoration:none;font-size:17px;font-weight:bold';
+var card='background:#fff;border:1px solid #f0e2c4;border-radius:16px;padding:16px;margin:12px';
+var title='color:#7b0d1e;font-size:22px;font-weight:bold;margin-bottom:8px';
+var desc='color:#222;font-size:16px;line-height:1.6;margin-bottom:6px';
+
+function build(){
+  if(document.getElementById('bmManaApps')) return;
+  var all=document.querySelectorAll('div,section');
+  for(var i=0;i<all.length;i++){
+    var t=all[i].textContent||'';
+    if(t.indexOf('మరిన్ని')>-1 && t.length<3000 && all[i].querySelectorAll('a,button').length>2){
+      var box=document.createElement('div');
+      box.id='bmManaApps';
+      box.innerHTML=
+      '<div style="'+card+'">'+
+        '<div style="'+title+'">📖 BM Bible App</div>'+
+        '<div style="'+desc+'">పాత తెలుగు బైబిల్ - రోజువారీ వాక్యం - ఆడియో + బుక్ మార్క్.</div>'+
+        '<a style="'+btn+'" href="https://ms2biblemission-bit.github.io/bm-bible/">📱 App తెరవండి</a>'+
+        '<a style="'+btn+'" href="https://ms2biblemission-bit.github.io/bm-bible/?install=1">➡️📱 BM Bible Install చేయండి</a>'+
+      '</div>'+
+      '<div style="'+card+'">'+
+        '<div style="'+title+'">🌐 మన వెబ్‌సైట్</div>'+
+        '<div style="'+desc+'">BM మహిమ సన్నిధి - మన సందేశం, వీడియోలు, వివరాలు.</div>'+
+        '<a style="'+btn+'" href="https://sites.google.com/view/bmmahimasannidhi">🌐 వెబ్‌సైట్ తెరవండి</a>'+
+      '</div>';
+      all[i].appendChild(box);
+      return;
+    }
+  }
+}
+setInterval(build,1000);
+})();
+</script>
 </body>
 </html>
