@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ms2biblemission-bit.github.io/BMmahimasannidhi/sitemap.xml
