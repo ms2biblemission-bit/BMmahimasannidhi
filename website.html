@@ -97,6 +97,74 @@ footer{text-align:center;padding:28px;background:#241047;color:#DDD6FE;line-heig
 BM © బైబిల్ మిషన్ మహిమ సన్నిధి<br>
 John Dalli | మరనాత ✝️
 </footer>
-
+<div id="bmWebBox" style="margin:16px;padding:16px;background:#fff;border:2px solid #7b0d1e;border-radius:16px;text-align:center">
+  <div id="bmWebShow" style="font-size:18px;line-height:1.7">లోడ్ అవుతోంది...</div>
+  <button onclick="bmWebEdit()" style="margin-top:12px;padding:12px 22px;background:#7b0d1e;color:#fff;border:0;border-radius:24px;font-size:16px;font-weight:bold">✏️ మెసేజ్ మార్చండి</button>
+  <div id="bmWebForm" style="display:none;text-align:left;margin-top:14px">
+    <label>📖 చిన్న వాక్యం</label>
+    <textarea id="bmVerse" rows="2" style="width:100%;padding:10px;margin:6px 0 12px;border:1px solid #999;border-radius:10px;font-size:16px"></textarea>
+    <label>💬 చిన్న మెసేజ్</label>
+    <textarea id="bmMsg" rows="3" style="width:100%;padding:10px;margin:6px 0 12px;border:1px solid #999;border-radius:10px;font-size:16px"></textarea>
+    <label>🎉 ఈవెంట్</label>
+    <textarea id="bmEvent" rows="2" style="width:100%;padding:10px;margin:6px 0 12px;border:1px solid #999;border-radius:10px;font-size:16px"></textarea>
+    <label>🖼️ ఇమేజ్ (ఫోన్ నుండి ఎంచుకోండి)</label>
+    <input type="file" id="bmImgFile" accept="image/*" style="width:100%;margin:8px 0 12px;font-size:16px">
+    <button onclick="bmWebSave()" style="width:100%;padding:14px;background:#0b5d3b;color:#fff;border:0;border-radius:24px;font-size:17px;font-weight:bold">✅ పెట్టండి</button>
+    <div id="bmWebStatus" style="text-align:center;margin-top:10px;font-size:16px"></div>
+  </div>
+</div>
+<script>
+var BM_WEB_URL='https://mahima-sannidhi-default-rtdb.firebaseio.com/bmWebsiteMessage.json';
+var bmWebData={};
+function bmWebShow(){
+  var h='';
+  if(bmWebData.image) h+='<img src="'+bmWebData.image+'" style="max-width:100%;border-radius:12px;margin-bottom:10px">';
+  if(bmWebData.verse) h+='<div>📖 '+bmWebData.verse+'</div>';
+  if(bmWebData.message) h+='<div>💬 '+bmWebData.message+'</div>';
+  if(bmWebData.event) h+='<div>🎉 '+bmWebData.event+'</div>';
+  document.getElementById('bmWebShow').innerHTML=h||'ఇంకా మెసేజ్ పెట్టలేదు అండీ 🙏';
+}
+function bmWebLoad(){
+  fetch(BM_WEB_URL).then(function(r){return r.json()}).then(function(d){
+    bmWebData=d||{}; bmWebShow();
+  }).catch(function(){});
+}
+function bmWebEdit(){
+  var p=prompt('పాస్‌వర్డ్ పెట్టండి అండీ');
+  if(p!=='bm2026'){ alert('పాస్‌వర్డ్ తప్పు అండీ'); return; }
+  document.getElementById('bmVerse').value=bmWebData.verse||'';
+  document.getElementById('bmMsg').value=bmWebData.message||'';
+  document.getElementById('bmEvent').value=bmWebData.event||'';
+  document.getElementById('bmWebForm').style.display='block';
+}
+function bmWebPut(){
+  fetch(BM_WEB_URL,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(bmWebData)})
+  .then(function(r){
+    document.getElementById('bmWebStatus').textContent=r.ok?'✅ పెట్టేశాను అండీ, యాప్‌లో కూడా వస్తుంది':'❌ అవ్వలేదు అండీ, మళ్ళీ ప్రయత్నించండి';
+    bmWebShow();
+  }).catch(function(){
+    document.getElementById('bmWebStatus').textContent='❌ నెట్ సమస్య అండీ';
+  });
+}
+function bmWebSave(){
+  bmWebData.verse=document.getElementById('bmVerse').value.trim();
+  bmWebData.message=document.getElementById('bmMsg').value.trim();
+  bmWebData.event=document.getElementById('bmEvent').value.trim();
+  var f=document.getElementById('bmImgFile').files[0];
+  if(!f){ bmWebPut(); return; }
+  var img=new Image();
+  img.onload=function(){
+    var c=document.createElement('canvas');
+    var s=Math.min(1,800/img.width);
+    c.width=img.width*s; c.height=img.height*s;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+    bmWebData.image=c.toDataURL('image/jpeg',0.7);
+    bmWebPut();
+  };
+  img.src=URL.createObjectURL(f);
+}
+bmWebLoad();
+setInterval(bmWebLoad,20000);
+</script>
 </body>
 </html>
